@@ -5,6 +5,8 @@ aliases:
   - /about/index.html
 ---
 
+![](assets/images/christopher-daigle.jpg){.about-photo fig-alt="Christopher Daigle"}
+
 I'm Christopher Daigle. I build AI systems and the organizations behind them, mostly in insurance. These days that's at Arch, on agentic AI for underwriting and on helping teams build well with coding agents. Before that I was at The Hartford, where I helped found the generative AI organization, and before that at Pratt & Whitney and a small analytics firm in Boise.
 
 I came to this through economics, at Boise State and then UConn, where I taught and completed doctoral coursework. Before that, I spent nine years flying, first in the Army and then as a civilian.
@@ -13,4 +15,6 @@ Off the clock, it's mostly old film (Ikiru, The Big Sleep, 8½, the original The
 
 I live in the Harrisburg area with my family. If something here is useful, or you want to argue about a movie, I'd like to hear from you.
 
-[Resume (PDF)](assets/docs/261126.pdf) · [LinkedIn](https://www.linkedin.com/in/christopherdaigle/) · [GitHub](https://github.com/christopherdaigle/)
+::: {.link-row}
+[Resume (PDF)](resume.pdf) · [LinkedIn](https://www.linkedin.com/in/christopherdaigle/) · [GitHub](https://github.com/christopherdaigle/)
+:::

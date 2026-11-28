@@ -3,9 +3,11 @@ project:
   output-dir: _site
   resources:
     - assets/**
+    - resume.pdf
   render:
     - "*.qmd"
     - "posts/*.md"
+    - "posts/*.qmd"
     - "projects/*.md"
     - "teaching/*.md"
     - "off-the-clock/*.md"
@@ -14,7 +16,8 @@ website:
   title: "Christopher Daigle"
   site-url: "https://quantchris.com"
   description: "Writing, projects, and teaching by Christopher Daigle."
-  favicon: assets/images/bio-photo.png
+  favicon: assets/images/favicon.svg
+  image: assets/images/share-card.png
   open-graph: true
   search: true
   navbar:
@@ -25,7 +28,11 @@ website:
         text: Projects
       - href: teaching.qmd
         text: Teaching
+      - href: about.qmd
+        text: About
     right:
+      - href: resume.pdf
+        text: Resume
       - icon: linkedin
         href: https://www.linkedin.com/in/christopherdaigle/
         aria-label: LinkedIn
@@ -42,14 +49,21 @@ format:
   html:
     theme:
       light: [cosmo, styles.scss]
+    include-in-header: _includes/head.html
     toc: true
     toc-depth: 3
+    toc-title: "On this page"
     code-copy: true
     code-overflow: wrap
     highlight-style: github
-    html-math-method: katex
+    html-math-method:
+      method: katex
+      url: "/assets/vendor/katex-0.19.1/"
     smooth-scroll: true
+    anchor-sections: true
     link-external-newwindow: false
+    grid:
+      body-width: 760px
 
 execute:
   freeze: auto

@@ -3,4 +3,4 @@ title: "Not here"
 toc: false
 ---
 
-That page doesn't exist, or it moved when the site was rebuilt. Try [Writing](/writing.html) or the [home page](/).
+That page doesn't exist, or it moved when the site was rebuilt. Try [Writing](writing.qmd), [Projects](projects.qmd), or the [home page](index.qmd).
