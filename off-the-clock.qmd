@@ -7,10 +7,17 @@ listing:
   type: default
   fields: [date, title, description, categories]
   date-format: "MMMM D, YYYY"
-  categories: true
+  categories: false  # switch to true once a few pieces are published
   feed: true
   sort-ui: false
   filter-ui: false
 ---
 
 Screen, sound, page, and whatever else is on my mind.
+
+Nothing is published here yet. A preview of what I expect to write about:
+
+- **Screen:** classic and international film, with a soft spot for noir
+- **Sound:** old-time radio detective shows, and music from heavy to experimental
+- **Page:** contemporary literary fiction, and the occasional science fiction classic
+- **Thoughts:** whatever doesn't fit on the other three shelves

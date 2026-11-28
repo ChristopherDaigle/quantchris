@@ -8,6 +8,7 @@ content:
     type: collection
     path: posts
     filename: "{year}-{month}-{day}-{primary}.md"
+    exclude: ["2020-08-08-data-scientist-checklist.md"]
     view:
       primary: title
       sort: date
@@ -85,14 +86,4 @@ content:
           values: [current, earlier]
       - { name: aliases, label: Old addresses (leave as is), type: string, list: true }
       - { name: draft, label: Draft (hidden from the site), type: boolean, default: true }
-      - { name: body, label: Body, type: rich-text, options: { format: markdown } }
-
-  - name: about
-    label: About page
-    type: file
-    path: about.qmd
-    format: yaml-frontmatter
-    fields:
-      - { name: title, label: Title, type: string }
-      - { name: aliases, label: Old addresses (leave as is), type: string, list: true }
       - { name: body, label: Body, type: rich-text, options: { format: markdown } }

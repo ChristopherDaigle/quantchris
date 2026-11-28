@@ -30,8 +30,6 @@ I'm Christopher Daigle. I build AI systems and the organizations behind them, mo
 
 [All writing →](writing.qmd)
 
-<!-- Off the Clock door: uncomment once the first Off the Clock post is published.
 ::: {.quiet-door}
 There's a less serious side to this site, too: [Off the Clock →](off-the-clock.qmd)
 :::
--->
