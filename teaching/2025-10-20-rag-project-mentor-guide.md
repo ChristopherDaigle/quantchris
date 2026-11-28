@@ -13,7 +13,7 @@ This is the companion to the [RAG notebook](2025-10-19-rag-explainer.md): a thre
 ## The three weeks
 
 1. **Close the loop.** Connect retrieval to a language model and get real answers back.
-2. **Measure it.** Build an evaluation framework so students know whether the system works, not just whether it runs.
+2. **Measure it.** Build an evaluation framework so students can tell whether the system works as well as whether it runs.
 3. **Count the cost.** Analyze the trade-offs between quality and resources, which is where an economics background earns its keep.
 
 Students finish with a working system, an evaluation framework, a cost analysis, and a documented repository.
