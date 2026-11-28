@@ -1,0 +1,15 @@
+---
+title: "Teaching"
+toc: false
+listing:
+  contents: "teaching/*.md"
+  sort: "date desc"
+  type: default
+  fields: [date, title, description]
+  date-format: "MMMM YYYY"
+  feed: true
+  sort-ui: false
+  filter-ui: false
+---
+
+Material I've put together for teaching, from university courses to a merit badge session.

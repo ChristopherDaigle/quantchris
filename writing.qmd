@@ -1,0 +1,18 @@
+---
+title: "Writing"
+toc: false
+listing:
+  contents: "posts/*.md"
+  sort: "date desc"
+  type: default
+  fields: [date, title, description, categories]
+  date-format: "MMMM D, YYYY"
+  categories: true
+  feed: true
+  sort-ui: false
+  filter-ui: false
+aliases:
+  - /posts/index.html
+  - /categories/index.html
+  - /year-archive/index.html
+---

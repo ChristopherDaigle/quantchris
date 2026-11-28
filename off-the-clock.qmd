@@ -1,0 +1,16 @@
+---
+title: "Off the Clock"
+toc: false
+listing:
+  contents: "off-the-clock/*.md"
+  sort: "date desc"
+  type: default
+  fields: [date, title, description, categories]
+  date-format: "MMMM D, YYYY"
+  categories: true
+  feed: true
+  sort-ui: false
+  filter-ui: false
+---
+
+Screen, sound, page, and whatever else is on my mind.

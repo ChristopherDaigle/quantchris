@@ -1,0 +1,16 @@
+---
+title: "About"
+toc: false
+aliases:
+  - /about/index.html
+---
+
+I'm Christopher Daigle. I build AI systems and the organizations behind them, mostly in insurance. These days that's at Arch, on agentic AI for underwriting and on helping teams build well with coding agents. Before that I was at The Hartford, where I helped found the generative AI organization, and before that at Pratt & Whitney and a small analytics firm in Boise.
+
+I came to this through economics, at Boise State and then UConn, where I taught and completed doctoral coursework. Before that, I spent nine years flying, first in the Army and then as a civilian.
+
+Off the clock, it's mostly old film (Ikiru, The Big Sleep, 8½, the original The Day the Earth Stood Still), old-time radio (Johnny Dollar, Dragnet, Our Miss Brooks), and music that runs from Iron Maiden and Agriculture to whatever SiriusXMU is playing. I read Vonnegut, Murakami, Hempel, and Klosterman, and lately Camus, McCarthy, and Asimov. I used to skateboard and snowboard; these days the yard gets that attention.
+
+I live in the Harrisburg area with my family. If something here is useful, or you want to argue about a movie, I'd like to hear from you.
+
+[Resume (PDF)](assets/docs/261126.pdf) · [LinkedIn](https://www.linkedin.com/in/christopherdaigle/) · [GitHub](https://github.com/christopherdaigle/)

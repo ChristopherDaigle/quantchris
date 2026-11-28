@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Merit Badge · Counselor Session Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080e1c;--bg2:#0c1628;--bg3:#122030;--bg4:#192b3e;--bg5:#1e3348;
+  --border:#1e3250;--border2:#28405c;
+  --text:#c4d6ea;--text2:#7a9ab5;--text3:#7090a5;
+  --teal:#1ab0ca;--teal-dim:rgba(26,176,202,.10);--teal-glow:rgba(26,176,202,.05);
+  --green:#26b47c;--green-dim:rgba(38,180,124,.09);
+  --amber:#c89a28;--amber-dim:rgba(200,154,40,.09);
+  --red:#c85c5c;--red-dim:rgba(200,92,92,.09);
+  --purple:#8568d0;
+  --sw:272px;
+  --mono:'Space Mono',monospace;
+  --body:'DM Sans',sans-serif;
+  --radius:12px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.65;display:flex;min-height:100vh}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sw);min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;display:flex;flex-direction:column;z-index:100;overflow-y:auto}
+.sb-head{padding:22px 18px 16px;border-bottom:1px solid var(--border)}
+.sb-logo{font-family:var(--mono);font-size:9px;color:var(--teal);letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+.sb-title{font-size:14px;font-weight:700;line-height:1.3;color:var(--text)}
+.sb-sub{font-size:11px;color:var(--text3);margin-top:3px}
+.sb-nav{padding:10px 0;flex:1}
+.nav-a{display:flex;align-items:center;gap:9px;padding:8px 16px 8px 18px;min-height:36px;cursor:pointer;border-left:3px solid transparent;transition:all .18s;text-decoration:none;color:var(--text2);font-size:12px;font-weight:500}
+.nav-a:hover{background:var(--bg3);color:var(--text);border-left-color:var(--border2)}
+.nav-a.active{background:var(--teal-glow);color:var(--teal);border-left-color:var(--teal)}
+.nav-num{font-family:var(--mono);font-size:9px;width:18px;height:18px;border-radius:4px;background:var(--bg3);display:flex;align-items:center;justify-content:center;color:var(--text3);flex-shrink:0;transition:all .18s}
+.nav-a.active .nav-num{background:var(--teal-dim);color:var(--teal)}
+.sb-foot{padding:14px 18px;border-top:1px solid var(--border);font-size:10px;color:var(--text2);line-height:1.7}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sw);flex:1}
+.section{padding:56px 52px;border-bottom:1px solid var(--border);position:relative}
+.section:last-child{border-bottom:none}
+
+/* ── SECTION HEADER ── */
+.sh-eyebrow{font-family:var(--mono);font-size:9px;color:var(--teal);letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}
+.sh-title{font-size:38px;font-weight:800;line-height:1.1;margin-bottom:10px;letter-spacing:-.02em}
+.sh-title em{color:var(--teal);font-style:normal}
+.req-quote{background:var(--bg2);border-left:3px solid var(--green);padding:12px 16px;border-radius:0 8px 8px 0;font-size:13px;color:var(--text);opacity:.75;font-style:italic;margin-top:14px;line-height:1.7}
+
+/* ── TIER BLOCKS ── */
+.tier{border-radius:var(--radius);padding:22px;margin-bottom:22px;position:relative}
+.tier-badge{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-family:var(--mono);font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:12px}
+.tier h3{font-size:15px;font-weight:700;margin-bottom:8px;color:var(--text)}
+.tier p.tier li{font-size:13.5px;color:var(--text2);line-height:1.7}
+.tier ul.tier ol{padding-left:18px}
+.tier li{margin-bottom:4px}
+
+.t1{background:var(--green-dim);border:1px solid rgba(38,180,124,.2);border-left:4px solid var(--green)}
+.t1 .tier-badge{background:rgba(38,180,124,.15);color:var(--green)}
+.t2{background:var(--teal-dim);border:1px solid rgba(26,176,202,.18);border-left:4px solid var(--teal)}
+.t2 .tier-badge{background:rgba(26,176,202,.12);color:var(--teal)}
+.t3{background:var(--amber-dim);border:1px dashed rgba(200,154,40,.3);border-left:3px solid rgba(200,154,40,.45)}
+.t3 .tier-badge{background:rgba(200,154,40,.12);color:var(--amber)}
+
+/* ── BUTTONS ── */
+.btn{padding:10px 20px;border-radius:8px;border:none;cursor:pointer;font-family:var(--body);font-size:13px;font-weight:600;transition:all .18s;display:inline-flex;align-items:center;gap:7px}
+.btn:disabled{opacity:.35;cursor:default;pointer-events:none}
+.btn-teal{background:var(--teal-dim);color:var(--teal);border:1px solid rgba(26,176,202,.25)}
+.btn-teal:hover{background:rgba(26,176,202,.2)}
+.btn-green{background:var(--green-dim);color:var(--green);border:1px solid rgba(38,180,124,.25)}
+.btn-green:hover{background:rgba(38,180,124,.2)}
+.btn-amber{background:var(--amber-dim);color:var(--amber);border:1px solid rgba(200,154,40,.25)}
+.btn-amber:hover{background:rgba(200,154,40,.2)}
+.btn-ghost{background:var(--bg3);color:var(--text2);border:1px solid var(--border)}
+.btn-ghost:hover{background:var(--bg4);color:var(--text)}
+.btn-solid{background:var(--teal);color:#080e1c;font-weight:700}
+.btn-solid:hover{opacity:.88}
+.btn-red{background:var(--red-dim);color:var(--red);border:1px solid rgba(200,92,92,.25)}
+
+/* ── FLASHCARDS ── */
+
+/* ── SHARE-OUT CARDS ── */
+.so-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:4px}
+.so-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px}
+.so-req{font-family:var(--mono);font-size:9px;color:var(--green);letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.so-card h4{font-size:13.5px;font-weight:700;margin-bottom:5px;color:var(--text)}
+.so-card p{font-size:12.5px;color:var(--text2);line-height:1.6}
+.so-card .prompt{font-size:12px;color:var(--teal);margin-top:8px;font-style:italic}
+
+/* ── AI OR NOT GAME ── */
+.game-wrap{max-width:640px}
+.game-prog{display:flex;align-items:center;gap:6px;margin-bottom:18px}
+.pdot{width:8px;height:8px;border-radius:50%;background:var(--bg4);border:1px solid var(--border2);transition:all .3s;flex-shrink:0}
+.pdot.done{background:var(--green);border-color:var(--green);opacity:.8}
+.pdot.cur{background:var(--teal);border-color:var(--teal);transform:scale(1.4)}
+.game-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:26px;min-height:180px}
+.game-scenario{font-size:17px;font-weight:500;line-height:1.6;color:var(--text);margin-bottom:22px}
+.game-btns{display:flex;gap:10px;flex-wrap:wrap}
+.result-sep{border:none;border-top:1px solid var(--border);margin:20px 0}
+.verdict{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.verdict-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.vi-y{background:rgba(38,180,124,.18)}
+.vi-n{background:rgba(200,92,92,.18)}
+.verdict-label{font-size:15px;font-weight:700}
+.vl-y{color:var(--green)}
+.vl-n{color:var(--red)}
+.result-exp{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:14px}
+.discuss-box{background:var(--bg2);border-radius:9px;padding:14px 16px;display:none}
+.discuss-box.open{display:block}
+.discuss-lbl{font-family:var(--mono);font-size:9px;color:var(--amber);letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}
+.discuss-box p{font-size:13px;color:var(--text2);font-style:italic;line-height:1.6}
+.game-nav{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.game-ctr{font-family:var(--mono);font-size:11px;color:var(--text3)}
+.game-done{text-align:center;padding:36px 20px;display:none}
+.game-done.vis{display:block}
+.game-done h3{font-size:22px;font-weight:700;color:var(--green);margin-bottom:8px}
+.game-done p{color:var(--text2);font-size:14px}
+
+/* ── WHAT WOULD YOU DO ── */
+.wwyd-wrap{max-width:640px}
+.scenario-tag{display:inline-block;font-size:9px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:20px;margin-bottom:12px}
+.tag-bias{background:rgba(200,92,92,.15);color:var(--red)}
+.tag-privacy{background:rgba(133,104,208,.15);color:var(--purple)}
+.tag-decision{background:var(--amber-dim);color:var(--amber)}
+.tag-responsible{background:var(--teal-dim);color:var(--teal)}
+.tag-limits{background:var(--green-dim);color:var(--green)}
+.scenario-text{font-size:15.5px;line-height:1.75;color:var(--text);margin-bottom:20px}
+.phase{display:none}
+.phase.active{display:block}
+.consid-block{background:var(--bg2);border-radius:9px;padding:14px 16px;margin-bottom:14px}
+.consid-block h4{font-size:10px;font-family:var(--mono);color:var(--amber);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px}
+.consid-block p{font-size:13px;color:var(--text2);line-height:1.65}
+.dq-block h4{font-size:10px;font-family:var(--mono);color:var(--teal);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}
+.dq-block ol{padding-left:16px}
+.dq-block li{font-size:13.5px;color:var(--text2);margin-bottom:8px;line-height:1.55}
+.wwyd-done{text-align:center;padding:32px;display:none}
+.wwyd-done.vis{display:block}
+.wwyd-done h3{font-size:20px;font-weight:700;color:var(--teal);margin-bottom:6px}
+
+/* ── PROTOCOL STEPS ── */
+.proto-list{display:flex;flex-direction:column;gap:9px}
+.proto-step{display:flex;gap:14px;align-items:flex-start;padding:13px 15px;background:var(--bg3);border-radius:10px;border:1px solid var(--border)}
+.pnum{width:28px;height:28px;border-radius:50%;background:var(--teal-dim);border:1px solid rgba(26,176,202,.25);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.pcontent h4{font-size:13.5px;font-weight:700;margin-bottom:2px}
+.pcontent p{font-size:12.5px;color:var(--text2)}
+.callout-note{background:var(--bg2);border-radius:9px;padding:13px 15px;border-left:3px solid var(--amber);font-size:13px;color:var(--text2);font-style:italic;margin-top:12px;line-height:1.65}
+
+/* ── CHECKLISTS ── */
+.chk-list{display:flex;flex-direction:column;gap:8px}
+.chk-item{display:flex;align-items:flex-start;gap:11px;padding:12px 14px;background:var(--bg3);border-radius:9px;border:1px solid var(--border);cursor:pointer;transition:all .18s;user-select:none}
+.chk-item:hover{border-color:var(--teal)}
+.chk-item.checked{border-color:var(--green);background:rgba(38,180,124,.05)}
+.chk-box{width:19px;height:19px;border:2px solid var(--border2);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px;transition:all .18s}
+.chk-item.checked .chk-box{background:var(--green);border-color:var(--green)}
+.chk-item.checked .chk-box::after{content:'✓';color:#07101f;font-size:11px;font-weight:800}
+.chk-label{font-size:13.5px;color:var(--text)}
+.chk-label small{display:block;font-size:11.5px;color:var(--text3);margin-top:2px;line-height:1.5}
+
+/* ── RESEARCH TABLE ── */
+.res-table{width:100%;border-collapse:collapse;margin-top:4px}
+.res-table th{text-align:left;font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-bottom:1px solid var(--border2)}
+.res-table td{padding:11px 12px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:top}
+.res-table tr:last-child td{border-bottom:none}
+.res-table .item-n{color:var(--teal);font-weight:600;white-space:nowrap;font-size:12px}
+.res-table .item-d{color:var(--text2);font-size:12.5px}
+.res-table .item-note{font-size:11px;color:var(--amber);font-style:italic;margin-top:3px}
+.res-table tr.highlight-row td{background:rgba(200,154,40,.06)}
+
+/* ── INTERVIEW TOPICS ── */
+.iv-topic{margin-bottom:9px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.iv-head{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;cursor:pointer;background:var(--bg3);transition:background .18s}
+.iv-head:hover{background:var(--bg4)}
+.iv-head.covered{border-left:3px solid var(--green)}
+.iv-head .tn{font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:9px;color:var(--text)}
+.cv-badge{font-size:9px;font-family:var(--mono);background:rgba(38,180,124,.15);color:var(--green);padding:2px 8px;border-radius:20px;display:none}
+.iv-head.covered .cv-badge{display:inline}
+.iv-chevron{color:var(--text3);font-size:12px;transition:transform .25s}
+.iv-body{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s;background:var(--bg2)}
+.iv-body.open{max-height:280px;padding:13px 15px}
+.iv-q{font-size:13px;color:var(--text2);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.55}
+.iv-q:last-of-type{border-bottom:none}
+.iv-mark{margin-top:11px}
+
+/* ── PROMPT LAB ── */
+.pl-slot{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.pl-head{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.pl-num{width:26px;height:26px;border-radius:6px;background:var(--teal-dim);color:var(--teal);font-family:var(--mono);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pl-task{font-size:14.5px;font-weight:700;color:var(--text)}
+.pl-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.pb{padding:11px;border-radius:8px}
+.pb.weak{background:var(--red-dim);border:1px solid rgba(200,92,92,.2)}
+.pb.strong{background:var(--green-dim);border:1px solid rgba(38,180,124,.2)}
+.pb-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.pb.weak .pb-lbl{color:var(--red)}
+.pb.strong .pb-lbl{color:var(--green)}
+.pb .pt{font-family:var(--mono);font-size:11.5px;color:var(--text2);line-height:1.55}
+.pl-label{font-size:11px;color:var(--text3);margin-bottom:5px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.pl-input{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:7px;color:var(--text);font-family:var(--mono);font-size:12px;padding:9px 11px;resize:vertical;min-height:64px;outline:none;transition:border-color .18s}
+.pl-input:focus{border-color:var(--teal)}
+.pl-hint{font-size:11.5px;color:var(--text3);margin-top:6px;font-style:italic}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:56px 52px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-150px;right:-150px;width:550px;height:550px;background:radial-gradient(circle,rgba(26,176,202,.07) 0%,transparent 70%);pointer-events:none;z-index:0}
+.hero::after{content:'';position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(200,154,40,.04) 0%,transparent 70%);pointer-events:none;z-index:0}
+.hero>*{position:relative;z-index:1}
+.hook{font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.05em;padding:9px 13px;background:rgba(200,154,40,.07);border-radius:6px;border:1px solid rgba(200,154,40,.18);display:inline-block;margin-bottom:22px}
+.hero-title{font-size:54px;font-weight:800;line-height:1.08;letter-spacing:-.03em;margin-bottom:16px}
+.hero-title em{color:var(--teal);font-style:normal;display:block}
+.hero-sub{font-size:16px;color:var(--text2);margin-bottom:36px}
+.counselor-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px 22px;display:flex;gap:18px;align-items:flex-start;max-width:520px;margin-bottom:36px}
+.c-avatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,rgba(26,176,202,.3),rgba(26,176,202,.6));display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;border:2px solid rgba(26,176,202,.3)}
+.c-name{font-size:16px;font-weight:700;margin-bottom:1px}
+.c-title{font-size:11px;color:var(--teal);margin-bottom:7px;font-family:var(--mono)}
+.c-bio{font-size:12px;color:var(--text2);line-height:1.65}
+.c-links{margin-top:8px;display:flex;gap:10px}
+.c-links a{font-size:11px;color:var(--teal);text-decoration:none;opacity:.8}
+.c-links a:hover{opacity:1}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:760px}
+.rm-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:13px;text-align:center;cursor:pointer;transition:all .2s;text-decoration:none;color:inherit;display:block}
+.rm-item:hover{border-color:var(--teal);transform:translateY(-2px);background:var(--bg4)}
+.rm-n{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--teal);display:block;margin-bottom:3px}
+.rm-label{font-size:10.5px;color:var(--text3);line-height:1.35}
+
+/* ── COMPARISON ── */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+.cmp-col{background:var(--bg3);border-radius:10px;border:1px solid var(--border);overflow:hidden}
+.cmp-head{padding:11px 15px;font-weight:700;font-size:13px;text-align:center}
+.cmp-col:first-child .cmp-head{background:var(--teal-dim);color:var(--teal)}
+.cmp-col:last-child .cmp-head{background:rgba(133,104,208,.1);color:var(--purple)}
+.cmp-body{padding:13px 15px}
+.cmp-body li{font-size:12.5px;color:var(--text2);margin-bottom:6px;line-height:1.55}
+
+/* ── TIMELINE ── */
+.tl{position:relative;padding-left:22px}
+.tl::before{content:'';position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--border2)}
+.tl-item{position:relative;margin-bottom:18px}
+.tl-dot{position:absolute;left:-19px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--teal);border:2px solid var(--bg)}
+.tl-yr{font-family:var(--mono);font-size:10px;color:var(--teal);margin-bottom:1px}
+.tl-ev{font-size:13px;color:var(--text2);line-height:1.55}
+.tl-ev strong{color:var(--text)}
+
+/* ── CAREER PATH ── */
+.career-path{display:flex;flex-direction:column;gap:0}
+.cp-step{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:18px}
+.cp-step:last-child{padding-bottom:0}
+.cp-step:last-child .cp-line{display:none}
+.cp-dot{width:12px;height:12px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:4px;z-index:1}
+.cp-line{position:absolute;left:5.5px;top:16px;bottom:0;width:1px;background:var(--border2)}
+.cp-content{flex:1}
+.cp-role{font-size:13.5px;font-weight:700;color:var(--text);line-height:1.3}
+.cp-place{font-size:12px;color:var(--teal);margin-top:1px}
+.cp-note{font-size:12px;color:var(--text3);margin-top:2px}
+
+/* ── WRAP-UP ── */
+.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.res-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:15px}
+.res-card h4{font-size:13px;font-weight:700;margin-bottom:5px;color:var(--text)}
+.res-card p{font-size:12px;color:var(--text2);line-height:1.55}
+.res-card a{color:var(--teal);font-size:12px}
+
+/* ── UTILITY ── */
+hr.div{border:none;border-top:1px solid var(--border);margin:28px 0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mono{font-family:var(--mono)}
+.small{font-size:12px;color:var(--text3)}
+code{font-family:var(--mono);font-size:11px;background:var(--bg3);padding:2px 6px;border-radius:4px;color:var(--teal)}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn .35s ease forwards}
+
+/* ── TERM CHIPS + DETAIL PANEL (Req 1 redesign) ── */
+.term-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.term-chip{padding:11px 13px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;cursor:pointer;transition:all .18s;user-select:none}
+.term-chip:hover{border-color:var(--teal);background:var(--bg4)}
+.term-chip.active{border-color:var(--teal);background:var(--teal-dim);border-left:3px solid var(--teal)}
+.chip-num{font-family:var(--mono);font-size:9px;color:var(--text3);margin-bottom:4px;letter-spacing:.08em}
+.chip-name{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--text2);line-height:1.35}
+.term-chip.active .chip-name{color:var(--teal)}
+.term-chip.active .chip-num{color:var(--teal);opacity:.6}
+
+.term-detail{display:none;border:1px solid var(--border2);border-radius:var(--radius);overflow:hidden;animation:fadeIn .22s ease}
+.term-detail.vis{display:block}
+.td-top{padding:20px 24px 18px;border-bottom:1px solid var(--border);display:flex;align-items:baseline;gap:14px}
+.td-idx{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.td-name{font-size:20px;font-weight:700;color:var(--text);line-height:1.2}
+.td-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.td-def{padding:18px 24px;background:var(--bg3)}
+.td-def-lbl{font-family:var(--mono);font-size:9px;color:var(--green);letter-spacing:.14em;text-transform:uppercase;margin-bottom:9px}
+.td-def-text{font-size:13.5px;color:var(--text);line-height:1.75}
+.td-note{padding:18px 24px;background:rgba(200,154,40,.06);border-left:1px solid rgba(200,154,40,.18)}
+.td-note-lbl{font-family:var(--mono);font-size:9px;color:var(--amber);letter-spacing:.14em;text-transform:uppercase;margin-bottom:9px}
+.td-note-text{font-size:13px;color:var(--text2);line-height:1.75}
+
+
+/* ════════════════════════════════════════════════════════
+   MOBILE RESPONSIVE
+   Breakpoints: 768px (tablet/phone), 480px (phone only)
+   ════════════════════════════════════════════════════════ */
+
+/* Mobile header — hidden on desktop */
+.mob-header{display:none}
+.mob-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(4,9,20,.7);z-index:99
+}
+.mob-overlay.vis{display:block}
+
+@media(max-width:768px){
+
+  /* ── Body layout ── */
+  body{display:block}
+  .main{margin-left:0;padding-top:52px}
+
+  /* ── Mobile top bar ── */
+  .mob-header{
+    display:flex;position:fixed;top:0;left:0;right:0;height:52px;
+    background:var(--bg2);border-bottom:1px solid var(--border);
+    align-items:center;padding:0 16px;z-index:100;gap:12px
+  }
+  .mob-title{
+    font-family:var(--mono);font-size:10px;color:var(--text2);
+    letter-spacing:.14em;text-transform:uppercase;flex:1;text-align:center
+  }
+  .mob-req{
+    font-family:var(--mono);font-size:9px;color:var(--teal);
+    letter-spacing:.1em;text-align:right;white-space:nowrap;
+    max-width:72px;overflow:hidden;text-overflow:ellipsis
+  }
+
+  /* ── Hamburger button ── */
+  .hamburger{
+    width:36px;height:36px;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;gap:5px;
+    cursor:pointer;background:none;border:none;padding:6px;
+    flex-shrink:0;-webkit-tap-highlight-color:transparent
+  }
+  .hamburger span{
+    display:block;width:20px;height:2px;background:var(--text2);
+    border-radius:1px;transition:transform .22s ease,opacity .22s ease
+  }
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* ── Sidebar becomes a slide-in drawer ── */
+  .sidebar{
+    transform:translateX(-100%);
+    transition:transform .26s cubic-bezier(.4,0,.2,1);
+    z-index:101;box-shadow:4px 0 24px rgba(0,0,0,.5)
+  }
+  .sidebar.open{transform:translateX(0)}
+
+  /* ── Section layout ── */
+  .section{padding:28px 18px;min-height:auto;border-bottom:1px solid var(--border)}
+  .hero{padding:32px 18px;min-height:calc(100vh - 52px)}
+  .hero::before,.hero::after{display:none} /* Remove large radial glows on mobile */
+
+  /* ── Typography ── */
+  .hero-title{font-size:30px;letter-spacing:-.02em}
+  .sh-title{font-size:24px;letter-spacing:-.01em}
+  .hero-sub{font-size:13.5px}
+  .req-quote{font-size:12px;padding:10px 13px;line-height:1.65}
+  .sh-eyebrow{font-size:8px;letter-spacing:.16em}
+
+  /* ── Roadmap 2-col ── */
+  .roadmap{grid-template-columns:repeat(2,1fr);gap:8px;max-width:100%}
+  .rm-n{font-size:18px}
+  .rm-label{font-size:9px}
+
+  /* ── Counselor card ── */
+  .counselor-card{flex-direction:column;max-width:100%;gap:14px}
+  .c-avatar{width:40px;height:40px;font-size:14px}
+  .c-name{font-size:14px}
+  .c-bio{font-size:11.5px}
+
+  /* ── Tier blocks ── */
+  .tier{padding:16px}
+  .tier-badge{font-size:8px;padding:3px 8px;letter-spacing:.1em}
+  .tier h3{font-size:14px}
+
+  /* ── All 2+ column grids → 1 column ── */
+  .two-col{grid-template-columns:1fr !important}
+  .compare-grid{grid-template-columns:1fr !important}
+  .so-grid{grid-template-columns:1fr}
+  .resource-grid{grid-template-columns:1fr}
+  .pl-compare{grid-template-columns:1fr}
+
+  /* Override inline grid-template-columns (Career section 3-col) */
+  [style*="grid-template-columns:repeat(3"]{grid-template-columns:1fr !important}
+  [style*="grid-template-columns: repeat(3"]{grid-template-columns:1fr !important}
+
+  /* Override inline grid-column:span 2 on cards */
+  [style*="grid-column:span 2"]{grid-column:span 1 !important}
+  [style*="grid-column: span 2"]{grid-column:span 1 !important}
+
+  /* ── Term chips 2-col (then 1-col at 480) ── */
+  .term-grid{grid-template-columns:repeat(2,1fr);gap:6px}
+
+  /* ── Term detail panel: stack vertically ── */
+  .td-body{grid-template-columns:1fr}
+  .td-note{border-left:none;border-top:1px solid rgba(200,154,40,.2)}
+  .td-top{flex-direction:column;gap:5px;padding:14px 16px}
+  .td-name{font-size:17px}
+  .td-def,.td-note{padding:14px 16px}
+
+  /* ── Share-out cards ── */
+  .so-card{padding:13px}
+  .so-card h4{font-size:13px}
+  .so-card p,.so-card li{font-size:12px}
+
+  /* ── Game elements ── */
+  .game-wrap,.wwyd-wrap{max-width:100%}
+  .game-card{padding:16px}
+  .game-scenario{font-size:14.5px;margin-bottom:16px}
+  .game-btns{flex-wrap:wrap;gap:8px}
+  .game-nav{flex-wrap:wrap;gap:8px}
+  .game-prog{flex-wrap:wrap;gap:5px}
+  .game-ctr{width:100%}
+  .discuss-box{padding:12px 14px}
+
+  /* ── Protocol steps ── */
+  .proto-step{padding:10px 12px;gap:10px}
+  .pnum{width:24px;height:24px;font-size:10px;flex-shrink:0}
+  .pcontent h4{font-size:13px}
+  .pcontent p{font-size:12px}
+
+  /* ── Checklist ── */
+  .chk-item{padding:10px 12px}
+  .chk-label{font-size:13px}
+  .chk-label small{font-size:11px}
+
+  /* ── Research table ── */
+  .res-table{font-size:11.5px}
+  .res-table td,.res-table th{padding:8px 9px}
+  .item-note{font-size:11px !important}
+
+  /* ── Interview topics ── */
+  .iv-head{padding:11px 13px}
+  .iv-head .tn{font-size:12.5px}
+  .iv-body.open{max-height:500px;padding:12px 13px}
+  .iv-q{font-size:12px;padding:5px 0}
+
+  /* ── Prompt lab ── */
+  .pl-slot{padding:14px}
+  .pl-task{font-size:13.5px}
+  .pb{padding:9px}
+  .pb .pt{font-size:11px}
+  .pl-input{font-size:11px;min-height:56px}
+
+  /* ── Comparison columns (AI vs Automation) ── */
+  .cmp-col{border-radius:8px}
+  .cmp-body li{font-size:12px}
+
+  /* ── Career path ── */
+  .cp-role{font-size:13px}
+  .cp-place{font-size:11px}
+  .cp-note{font-size:11px}
+
+  /* ── Callout notes ── */
+  .callout-note{font-size:12.5px;padding:11px 13px}
+
+  /* ── Buttons ── */
+  .btn{padding:9px 15px;font-size:12px;gap:5px}
+
+  /* ── Dividers ── */
+  hr.div{margin:20px 0}
+
+  /* ── Comparison 3-col in career → vertical stack with gap ── */
+  .compare-grid .cmp-col{margin-bottom:2px}
+
+  /* ── Timeline ── */
+  .tl-ev{font-size:12.5px}
+  .tl-yr{font-size:9px}
+
+  /* ── iOS Safari targeted fixes ── */
+
+  /* Off-screen sidebar must not intercept touch events */
+  .sidebar{pointer-events:none;-webkit-overflow-scrolling:touch}
+  .sidebar.open{pointer-events:auto}
+
+  /* Overlay: cursor:pointer makes iOS fire click events on <div> reliably */
+  .mob-overlay.vis{cursor:pointer;display:block}
+
+  /* touch-action:manipulation removes 300ms delay on all interactive elements */
+  .hamburger,.btn,.term-chip,.chk-item,.iv-head,.nav-a,
+  .fc-reset,.proto-step,.game-btns>*,.roadmap a{
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:rgba(0,0,0,0)
+  }
+
+  /* Minimum 44pt touch targets (Apple HIG) */
+  .term-chip{min-height:44px;display:flex;flex-direction:column;justify-content:center}
+  .chk-item{min-height:44px}
+  .iv-head{min-height:44px}
+  .hamburger{min-width:44px;min-height:44px}
+  .btn{min-height:40px}
+
+  /* Prevent rubber-band scroll from showing body background behind fixed header */
+  html{background:var(--bg)}
+
+  /* Sidebar transition — use will-change to hint compositor */
+  .sidebar{will-change:transform}
+
+}
+
+@media(max-width:480px){
+  .term-grid{grid-template-columns:1fr}
+  .hero-title{font-size:26px}
+  .sh-title{font-size:21px}
+  .section{padding:24px 14px}
+  .hero{padding:24px 14px}
+  .roadmap{grid-template-columns:repeat(2,1fr)}
+  .game-btns .btn{flex:1 1 calc(50% - 4px)}
+}
+
+
+/* ── Accessibility: visible focus indicator (WCAG 2.4.7 AA) ── */
+:focus-visible{
+  outline:2px solid var(--teal);
+  outline-offset:2px;
+  border-radius:4px;
+}
+/* Suppress default for elements that have custom focus styling via :focus-visible */
+:focus:not(:focus-visible){outline:none}
+
+</style>
+</head>
+<body>
+<div class="mob-header">
+  <button class="hamburger" onclick="toggleSidebar()" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="mob-title">AI Merit Badge</div>
+  <div class="mob-req" id="mob-req"></div>
+</div>
+<div class="mob-overlay" role="button" tabindex="-1" aria-label="Close navigation"></div>
+
+<!-- ═══ SIDEBAR ═══ -->
+<nav class="sidebar" aria-label="Section navigation">
+ <div class="sb-head">
+ <div class="sb-logo">◆ Scouting America</div>
+ <div class="sb-title">AI Merit Badge<br>Counselor Guide</div>
+ <div class="sb-sub">Max 8 Scouts · One Session</div>
+ </div>
+ <div class="sb-nav">
+ <a class="nav-a active" href="#intro"><span class="nav-num">0</span>Mission Brief</a>
+ <a class="nav-a" href="#req1"><span class="nav-num">1</span>Key Concepts</a>
+ <a class="nav-a" href="#req2"><span class="nav-num">2</span>AI Basics</a>
+ <a class="nav-a" href="#req3"><span class="nav-num">3</span>Automation Basics</a>
+ <a class="nav-a" href="#req4"><span class="nav-num">4</span>Ethics in AI</a>
+ <a class="nav-a" href="#req5"><span class="nav-num">5</span>Deepfakes</a>
+ <a class="nav-a" href="#req6"><span class="nav-num">6</span>Developing AI Skills</a>
+ <a class="nav-a" href="#req7"><span class="nav-num">7</span>Practical Application</a>
+ <a class="nav-a" href="#req8"><span class="nav-num">8</span>Career Exploration</a>
+ <a class="nav-a" href="#wrapup"><span class="nav-num">✓</span>Wrap-Up</a>
+ </div>
+ <div class="sb-foot">
+ <div style="margin-bottom:4px"><span style="color:var(--green)">●</span> Merit Badge Requirement</div>
+ <div style="margin-bottom:4px"><span style="color:var(--teal)">●</span> In-Class / Counselor-Led</div>
+ <div><span style="color:var(--amber)">◌</span> Counselor's Corner</div>
+ </div>
+</nav>
+
+<!-- ═══ MAIN ═══ -->
+<main class="main">
+
+<!-- ─── INTRO ─── -->
+<section class="section hero" id="intro" aria-labelledby="intro-heading">
+ <div class="hook">AI generated part of this session guide. Can you identify which part? You'll find out at the end.</div>
+ <h1 class="hero-title" id="intro-heading">Artificial<br><em>Intelligence</em><br>Merit Badge</h1>
+ <p class="hero-sub">Counselor Session Guide · Scouting America · 2025–2026</p>
+
+ <div class="counselor-card">
+ <div class="c-avatar" aria-hidden="true" style="font-family:var(--mono);font-size:16px;font-weight:700;color:var(--teal);letter-spacing:.05em;">CD</div>
+ <div>
+ <div class="c-name">Christopher Daigle</div>
+ <div class="c-title">AVP · AI &amp; Automation Engineering · Arch Capital Services</div>
+ <div class="c-bio">Former GenAI Factory Lead &amp; Director of Data Science at The Hartford · Data Scientist at Pratt &amp; Whitney · MS Quantitative Economics, UConn · US Army Aviator · University instructor in Economics, Mathematics, AI &amp; Data Science</div>
+ <div class="c-links">
+ <a href="https://quantchris.com/about" target="_blank">quantchris.com</a>
+ <a href="https://linkedin.com/in/christopherdaigle/" target="_blank">LinkedIn</a>
+ <a href="https://github.com/christopherdaigle" target="_blank">GitHub</a>
+ </div>
+ </div>
+ </div>
+
+ <div class="small" style="margin-bottom:14px;color:var(--text2);font-size:13px;">Today's roadmap, click any requirement to jump there:</div>
+ <div class="roadmap">
+ <a class="rm-item" href="#req1"><span class="rm-n">1</span><span class="rm-label">Key Concepts</span></a>
+ <a class="rm-item" href="#req2"><span class="rm-n">2</span><span class="rm-label">AI Basics</span></a>
+ <a class="rm-item" href="#req3"><span class="rm-n">3</span><span class="rm-label">Automation Basics</span></a>
+ <a class="rm-item" href="#req4"><span class="rm-n">4</span><span class="rm-label">Ethics in AI</span></a>
+ <a class="rm-item" href="#req5"><span class="rm-n">5</span><span class="rm-label">Deepfakes</span></a>
+ <a class="rm-item" href="#req6"><span class="rm-n">6</span><span class="rm-label">AI Skills</span></a>
+ <a class="rm-item" href="#req7"><span class="rm-n">7</span><span class="rm-label">Practical Application</span></a>
+ <a class="rm-item" href="#req8"><span class="rm-n">8</span><span class="rm-label">Career Exploration</span></a>
+ </div>
+
+ <div style="margin-top:32px;padding:16px 18px;background:var(--bg2);border-radius:10px;border:1px solid var(--border);max-width:640px">
+ <div style="font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px">Session Notes</div>
+ <ul style="padding-left:16px;list-style:disc">
+ <li style="font-size:13px;color:var(--text2);margin-bottom:5px">This guide covers <strong style="color:var(--text)">all in-class requirements</strong>. Pre-requisites were completed by scouts beforehand.</li>
+ <li style="font-size:13px;color:var(--text2);margin-bottom:5px">Scouts should have interacted with <strong style="color:var(--text)">Scoutly</strong> at <a href="https://scouting.org" target="_blank">scouting.org</a> prior to attending.</li>
+ <li style="font-size:13px;color:var(--text2);margin-bottom:5px">Maximum <strong style="color:var(--text)">8 scouts</strong>. This is a dialogue, not a lecture.</li>
+ <li style="font-size:13px;color:var(--text2)">Color key: <span style="color:var(--green)">■ Required</span> &nbsp;<span style="color:var(--teal)">■ Counselor-led activity</span> &nbsp;<span style="color:var(--amber)">■ Bonus, beyond the badge</span></li>
+ </ul>
+ </div>
+</section>
+
+<!-- ─── REQ 1: KEY CONCEPTS ─── -->
+<section class="section" id="req1" aria-labelledby="req1-heading">
+ <div class="sh-eyebrow">Requirement 1</div>
+ <h2 class="sh-title" id="req1-heading">Key <em>Concepts</em></h2>
+ <div class="req-quote">Define the following terms and share the meaning of each with your counselor: <em>artificial intelligence (AI), artificial intelligence agents, automation, basic programming, bots, data, databases, digital workers, general AI, machine learning (ML), narrow AI, superintelligent AI, tasks, triggers, workflows, and variables.</em></div>
+
+ <hr class="div">
+
+ <div class="tier t1">
+ <div class="tier-badge">Merit Badge Requirement</div>
+ <h3>16 Key Terms</h3>
+ <p style="margin-bottom:14px">Scouts prepared these definitions before today. Select any term below to see the official Scoutly definition alongside a counselor's perspective. One term at a time; selecting a new one closes the previous.</p>
+    <div class="term-grid" id="term-grid"></div>
+    <div class="term-detail" id="term-detail">
+      <div class="td-top">
+        <div class="td-idx" id="td-idx"></div>
+        <div class="td-name" id="td-name"></div>
+      </div>
+      <div class="td-body">
+        <div class="td-def">
+          <div class="td-def-lbl">Scoutly Definition</div>
+          <div class="td-def-text" id="td-def-text"></div>
+        </div>
+        <div class="td-note">
+          <div class="td-note-lbl">Counselor's Perspective</div>
+          <div class="td-note-text" id="td-note-text"></div>
+        </div>
+      </div>
+    </div>
+    <button class="fc-reset" onclick="resetCards()">Clear selection</button>
+ </div>
+
+ <div class="tier t3">
+ <div class="tier-badge">Counselor's Corner</div>
+ <h3>These Terms in the Real World</h3>
+ <p style="margin-bottom:10px">A few terms worth grounding in professional context:</p>
+ <ul>
+ <li><strong>Machine Learning:</strong> In insurance, ML models analyze patterns across thousands of claims to identify which ones are likely to become complex, not through rules someone wrote, but through patterns the system found in historical data. The same logic applies wherever there are enough examples of an outcome to train on: which students are likely to struggle before they fail an exam, which equipment is likely to need attention before it breaks down. The pattern recognition is the same. The domain just changes.</li>
+ <li style="margin-top:8px"><strong>Narrow AI:</strong> A system built to read insurance submissions, broker documents, loss histories, and coverage specifications, and extract structured data in seconds would take a human analyst an hour or more per document. That same system has no idea what to do with a question about history or a request to explain a math concept. It is exceptional within what it was built for and completely useless outside it. That is not a failure. That is what narrow means. The capability is real. The boundary is equally real.</li>
+ <li style="margin-top:8px"><strong>Digital Workers / RPA:</strong> In financial services and insurance, bots handle routine processes at a volume no team of people could match: processing renewals, confirming transactions, moving data between systems. These are not AI in the learning sense. They are automation in the rule-following sense. The work they replace was high-volume, repetitive, and procedurally defined, exactly the kind of work automation has always been suited for. The difference now is that software handles it without physical infrasmation.</li>
+ <li style="margin-top:8px"><strong>General AI vs. Superintelligent AI:</strong> We don't have General AI yet. Everything you interact with today, ChatGPT, Siri, Alexa, is Narrow AI. The jump to General AI is one of the biggest unsolved problems in the field.</li>
+ </ul>
+ </div>
+</section>
+
+<!-- ─── REQ 2: AI BASICS ─── -->
+<section class="section" id="req2" aria-labelledby="req2-heading">
+ <div class="sh-eyebrow">Requirement 2</div>
+ <h2 class="sh-title" id="req2-heading">AI <em>Basics</em></h2>
+ <div class="req-quote">Do the following and share what you learned with your counselor: (a) Identify ten examples of AI in everyday life. (b) Five examples in the workplace. (c) Five examples in education. (d) Play ten rounds of "AI or Not?" with your counselor and discuss your answers. (e) Create a timeline with five key milestones in AI development.</div>
+
+ <hr class="div">
+
+ <!-- Share-outs: 2a, 2b, 2c, 2e -->
+ <div class="tier t1">
+ <div class="tier-badge">Merit Badge Requirement · Scout Share-Out</div>
+ <h3>Scout Presentations (2a, 2b, 2c, 2e)</h3>
+ <p style="margin-bottom:14px">Scouts prepared these before today. Have each scout share their work and prompt discussion with the questions below.</p>
+ <div class="so-grid">
+ <div class="so-card">
+ <div class="so-req">Req 2a</div>
+ <h4>10 Examples, Everyday Life</h4>
+ <p>Scout identifies 10 AI examples they encounter daily.</p>
+ <p class="prompt">→ Ask: "Which of these surprised you most? Which one do you think affects the most people?"</p>
+ </div>
+ <div class="so-card">
+ <div class="so-req">Req 2b</div>
+ <h4>5 Examples, Workplace</h4>
+ <p>Scout identifies 5 ways AI is currently used in professional settings.</p>
+ <p class="prompt">→ Ask: "Did you find any examples that might change or replace jobs? How do you feel about that?"</p>
+ </div>
+ <div class="so-card">
+ <div class="so-req">Req 2c</div>
+ <h4>5 Examples, Education</h4>
+ <p>Scout identifies 5 ways AI supports learning and schoolwork.</p>
+ <p class="prompt">→ Ask: "Have you personally used any of these? Did it help or did it create any problems?"</p>
+ </div>
+ <div class="so-card">
+ <div class="so-req">Req 2e</div>
+ <h4>AI Development Timeline</h4>
+ <p>Scout presents their 5-milestone timeline in AI history.</p>
+ <p class="prompt">→ Ask: "If you added a 6th milestone for something happening right now, what would it be?"</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- AI or Not? Game -->
+ <div class="tier t2">
+ <div class="tier-badge">In-Class Activity · Req 2d</div>
+ <h3>"AI or Not?", 10 Rounds</h3>
+ <p style="margin-bottom:16px">Scouts call "AI" or "Not AI" for each scenario. After each answer is revealed, use the <strong>discussion prompt</strong> to talk through the reasoning. Both the game and the discussion are required.</p>
+ <div class="game-wrap">
+ <div class="game-prog" id="prog2"></div>
+ <div class="game-card" id="game2">
+ <div class="game-scenario" id="gs2"></div>
+ <div class="game-btns">
+ <button class="btn btn-teal" onclick="gameAnswer(2,true)">AI</button>
+ <button class="btn btn-ghost" onclick="gameAnswer(2,false)">Not AI</button>
+ </div>
+ <hr class="result-sep" id="rs2" style="display:none">
+ <div id="gr2" aria-live="polite" aria-atomic="true"></div>
+ <div class="discuss-box" id="db2" aria-live="polite">
+ <div class="discuss-lbl">Counselor Discussion Prompt</div>
+ <p id="dp2"></p>
+ </div>
+ <div class="game-nav">
+ <span class="game-ctr" id="gc2"></span>
+ <div style="display:flex;gap:8px">
+ <button class="btn btn-ghost" id="dbtn2" onclick="showDiscuss(2)" style="display:none">Open Discussion ↓</button>
+ <button class="btn btn-solid" id="nbtn2" onclick="nextRound(2)" style="display:none">Next Round →</button>
+ </div>
+ </div>
+ </div>
+ <div class="game-done" id="done2" role="status">
+ 
+ <h3>10 Rounds Complete!</h3>
+ <p>Requirement 2d fulfilled. Great discussion.</p>
+ <button class="btn btn-ghost" style="margin-top:14px" onclick="resetGame(2)">↺ Play Again</button>
+ </div>
+ </div>
+ </div>
+
+ <!-- Enrichment -->
+ <div class="tier t3">
+ <div class="tier-badge">Counselor's Corner</div>
+ <h3>What "AI in the Workplace" Actually Looks Like</h3>
+ <p>You have probably noticed that autocorrect flags a word and lets you decide whether to accept it. The pattern in large-scale enterprise AI is the same, at much higher stakes.</p>
+ <p style="margin-top:10px">A system reads incoming documents, thousands of pages of broker submissions, coverage specifications, and loss histories, and extracts the relevant information in seconds. A human analyst would spend hours on the same material. The system surfaces what matters. The analyst decides what to do with it.</p>
+ <p style="margin-top:10px">That pattern, AI removes the volume work while humans retain the judgment, holds across most serious production deployments. Not because the AI lacks confidence. Because in a regulated environment, accountability for a decision cannot sit with a system. Someone has to be responsible for the outcome. The AI makes that person faster and better-informed. It does not make the person unnecessary.</p>
+ </div>
+</section>
+
+<!-- ─── REQ 3: AUTOMATION BASICS ─── -->
+<section class="section" id="req3" aria-labelledby="req3-heading">
+ <div class="sh-eyebrow">Requirement 3</div>
+ <h2 class="sh-title" id="req3-heading">Automation <em>Basics</em></h2>
+ <div class="req-quote">Do the following and share what you learned with your counselor: (a) Identify ten examples of automation in everyday life. (b) Five in the workplace. (c) Five in education. (d) Explain how automation performs repetitive tasks without human intervention and how it reduces human error and optimizes resources. (e) Create a timeline with five significant milestones in automation development.</div>
+
+ <hr class="div">
+
+ <div class="tier t1">
+ <div class="tier-badge">Merit Badge Requirement · Scout Share-Out</div>
+ <h3>Scout Presentations (3a, 3b, 3c, 3e)</h3>
+ <div class="so-grid">
+ <div class="so-card">
+ <div class="so-req">Req 3a</div>
+ <h4>10 Examples, Everyday Life</h4>
+ <p>Scout identifies 10 automation examples in daily life (dishwashers, traffic lights, sprinklers, etc.).</p>
+ <p class="prompt">→ Ask: "Which of these would be hardest to give up? Why does that matter?"</p>
+ </div>
+ <div class="so-card">
+ <div class="so-req">Req 3b</div>
+ <h4>5 Examples, Workplace</h4>
+ <p>Scout identifies 5 workplace automation examples (assembly lines, payroll, RPA, etc.).</p>
+ <p class="prompt">→ Ask: "Does any of these automation make you nervous about future jobs? Why or why not?"</p>
+ </div>
+ <div class="so-card">
+ <div class="so-req">Req 3c</div>
+ <h4>5 Examples, Education</h4>
+ <p>Scout identifies 5 automation examples in schools (gradebooks, bell systems, LMS reminders, etc.).</p>
+ <p class="prompt">→ Ask: "If your school automated grading entirely, what would be gained? What would be lost?"</p>
+ </div>
+ <div class="so-card">
+ <div class="so-req">Req 3e</div>
+ <h4>Automation Timeline</h4>
+ <p>Scout presents their 5-milestone automation history (Jacquard loom → Ford assembly → Unimate → RPA → today).</p>
+ <p class="prompt">→ Ask: "What pattern do you see across these milestones? What's the next milestone?"</p>
+ </div>
+ </div>
+ </div>
+
+ <div class="tier t2">
+ <div class="tier-badge">In-Class Activity · Req 3d</div>
+ <h3>How Automation Works, Three Core Benefits</h3>
+ <p style="margin-bottom:16px">Have scouts explain this in their own words, then use the comparison below to anchor the discussion.</p>
+ <div class="compare-grid">
+ <div class="cmp-col">
+ <div class="cmp-head">Automation</div>
+ <div class="cmp-body">
+ <ul>
+ <li>Follows fixed, pre-programmed rules</li>
+ <li>Does not learn or adapt from new data</li>
+ <li>Consistent, same input = same output, every time</li>
+ <li>Great for high-volume, repeatable tasks</li>
+ <li>Reduces human error by removing human from the loop</li>
+ <li>Optimizes resources (time, labor, materials)</li>
+ <li>Examples: assembly lines, payroll, auto-lights</li>
+ </ul>
+ </div>
+ </div>
+ <div class="cmp-col">
+ <div class="cmp-head">AI</div>
+ <div class="cmp-body">
+ <ul>
+ <li>Learns patterns from data</li>
+ <li>Adapts, improves over time with new inputs</li>
+ <li>Can handle ambiguity and novel situations</li>
+ <li>Makes decisions, not just follows rules</li>
+ <li>Can be wrong, errors may be subtle or hard to detect</li>
+ <li>Examples: spam filters, face unlock, recommendations</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+ <div style="margin-top:14px;padding:12px 15px;background:var(--bg2);border-radius:8px;border:1px solid var(--border)">
+ <div style="font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px">Key Question for Scouts</div>
+ <p style="font-size:13.5px;color:var(--text2);font-style:italic">"Is all automation AI? Is all AI automation? Can something be both? Give me an example of each."</p>
+ </div>
+ </div>
+
+ <div class="tier t3">
+ <div class="tier-badge">Counselor's Corner</div>
+ <h3>What the Stakes Actually Determine</h3>
+ <p>My work in aerospace was in aftermarket supply chain: how parts move through a logistics network, how vendor contracts are structured, how shipping costs are negotiated, how export regulations like ITAR govern what can move where and when. When an algorithm got a routing decision wrong, the consequence was a cost and a delay. Recoverable. You fix it, adjust the model, and move on.</p>
+ <p style="margin-top:10px">That tolerance for being wrong is not universal.</p>
+ <p style="margin-top:10px">AI is probabilistic by design. Every output is a best estimate, not a certainty. What changes dramatically between contexts is what being wrong actually costs. In supply chain optimization, a wrong answer is expensive and fixable. In a system making real-time decisions in a flight safety context, the calculus is entirely different.</p>
+ <p style="margin-top:10px">This is not a technical limitation that better models will eventually solve. It is a structural property of probabilistic systems. Deploying AI anywhere requires a prior decision: what is the acceptable error rate in this context, and who bears the consequences when the system is wrong? That question has to be answered before the model is built, not after it fails.</p>
+ <p style="margin-top:10px">Some problems are well-suited to AI precisely because variability in outcomes is acceptable: recommendations, routing, forecasting, classification at scale. Others are not, because the cost of a single wrong answer outweighs the efficiency of getting most answers right. Knowing which category a problem belongs to is a judgment call that no algorithm makes for you.</p>
+ </div>
+</section>
+
+<!-- ─── REQ 4: ETHICS IN AI ─── -->
+<section class="section" id="req4" aria-labelledby="req4-heading">
+ <div class="sh-eyebrow">Requirement 4</div>
+ <h2 class="sh-title" id="req4-heading">Ethics <em>in AI</em></h2>
+ <div class="req-quote">Do the following and share what you learned with your counselor: (a) Research ethical concerns and responsible use in AI, including bias, privacy, and AI decision-making. (b) Meet with your counselor, play, and discuss five rounds of the "What Would You Do?" ethical decision-making scenarios. (c) Develop your own ethical guidelines for the use of AI. (d) What is the Turing test?</div>
+
+ <hr class="div">
+
+ <!-- 4a, 4d share-outs -->
+ <div class="tier t1">
+ <div class="tier-badge">Merit Badge Requirement · Scout Share-Out</div>
+ <h3>Scout Share-Out (4a &amp; 4d)</h3>
+ <div class="so-grid">
+ <div class="so-card">
+ <div class="so-req">Req 4a</div>
+ <h4>Ethics Research: Bias, Privacy &amp; Decision-Making</h4>
+ <p>Scout presents their research on AI ethical concerns.</p>
+ <p class="prompt">→ Ask: "Which of the three, bias, privacy, or decision-making, do you think is the hardest problem to solve? Why?"</p>
+ </div>
+ <div class="so-card">
+ <div class="so-req">Req 4d</div>
+ <h4>The Turing Test</h4>
+ <p>Scout explains what the Turing Test is and its significance.</p>
+ <p class="prompt">→ Ask: "Do you think passing the Turing Test means a machine is actually intelligent? What might it be missing?"</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- What Would You Do? -->
+ <div class="tier t2">
+ <div class="tier-badge">In-Class Activity · Req 4b</div>
+ <h3>"What Would You Do?", 5 Ethical Scenarios</h3>
+ <p style="margin-bottom:16px">Read each scenario aloud together. Scouts deliberate and share their thinking. Then reveal the ethical considerations and work through the required discussion questions. <strong>Both playing and discussing are required.</strong></p>
+ <div class="wwyd-wrap">
+ <div class="game-prog" id="prog4"></div>
+ <div class="game-card" id="wwyd-card">
+ <div id="wwyd-phases" aria-live="polite" aria-atomic="true"></div>
+ <div class="game-nav">
+ <span class="game-ctr" id="wc4"></span>
+ <div style="display:flex;gap:8px">
+ <button class="btn btn-amber" id="wbtn-discuss" onclick="wwydDiscuss()" style="display:none">Ethical Considerations ↓</button>
+ <button class="btn btn-teal" id="wbtn-dq" onclick="wwydDQ()" style="display:none">Discussion Questions ↓</button>
+ <button class="btn btn-solid" id="wbtn-next" onclick="wwydNext()" style="display:none">Next Scenario →</button>
+ </div>
+ </div>
+ </div>
+ <div class="wwyd-done" id="wwyd-done" role="status">
+ 
+ <h3>All 5 Scenarios Complete</h3>
+ <p style="color:var(--text2);font-size:13.5px">Requirement 4b fulfilled. Move to scouts sharing their ethical guidelines (4c).</p>
+ <button class="btn btn-ghost" style="margin-top:14px" onclick="resetWwyd()">↺ Run Again</button>
+ </div>
+ </div>
+ </div>
+
+ <!-- 4c -->
+ <div class="tier t1">
+ <div class="tier-badge">Merit Badge Requirement · Req 4c</div>
+ <h3>Scout-Developed Ethical Guidelines</h3>
+ <p style="margin-bottom:12px">Each scout developed their own ethical guidelines for AI use. Have them present these now. Use the questions below to facilitate discussion.</p>
+ <div style="padding:14px 16px;background:var(--bg2);border-radius:9px;border:1px solid var(--border)">
+ <div style="font-family:var(--mono);font-size:9px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px">Counselor Facilitation Questions</div>
+ <ul style="padding-left:16px;list-style:disc">
+ <li style="font-size:13.5px;color:var(--text2);margin-bottom:6px">"Does anyone's guideline conflict with another scout's? How do we resolve that?"</li>
+ <li style="font-size:13.5px;color:var(--text2);margin-bottom:6px">"Which of the five scenarios we just discussed would your guidelines have prevented?"</li>
+ <li style="font-size:13.5px;color:var(--text2);margin-bottom:6px">"Are there guidelines here that you think every AI company should be legally required to follow?"</li>
+ <li style="font-size:13.5px;color:var(--text2)">"What's one thing you'd add to your guidelines after today's discussion?"</li>
+ </ul>
+ </div>
+ </div>
+
+ <div class="tier t3">
+ <div class="tier-badge">Counselor's Corner</div>
+ <h3>What Responsible AI Looks Like Inside a Major Corporation</h3>
+ <p>In regulated financial services, moving an AI model from development into production is not primarily a technical event. It is a governance event.</p>
+ <p style="margin-top:10px">Before a model touches a real decision, pricing, underwriting, claims routing, it goes through bias testing across demographic groups, validation that it performs as documented in the conditions where it will actually run, documentation of training data sources and known failure modes, and review by legal, compliance, and IT security. The process exists because a system that produces discriminatory outcomes, even unintentionally, even as a byproduct of patterns in historical data, carries real legal and financial exposure for the organization that deployed it. Regulators in insurance and financial services watch model behavior closely. This is not a formality.</p>
+ <p style="margin-top:10px">A Scout is Trustworthy. The governance process that takes teams months to complete is an attempt to make that value operational at scale: to demonstrate, through documentation and testing, that a system does what it claims to do, for the people it claims to serve. The ethical guidelines you drafted earlier in this session are the informal version of the same exercise. The principles are not different. The accountability structure is.</p>
+ </div>
+</section>
+
+<!-- ─── REQ 5: DEEPFAKES ─── -->
+<section class="section" id="req5" aria-labelledby="req5-heading">
+ <div class="sh-eyebrow">Requirement 5</div>
+ <h2 class="sh-title" id="req5-heading"><em>Deepfakes</em></h2>
+ <div class="req-quote">Do the following and share what you learned with your counselor: (a) Explain what a deepfake is and how it can affect an individual. (b) Describe what actions to take if you or someone you know is impacted by a deepfake.</div>
+
+ <hr class="div">
+
+ <div class="two-col" style="margin-bottom:22px">
+ <!-- 5a -->
+ <div class="tier t1" style="margin-bottom:0">
+ <div class="tier-badge">Req 5a · What Is a Deepfake?</div>
+ <h3>Definition &amp; Impact</h3>
+ <p>A <strong style="color:var(--text)">deepfake</strong> is an AI-generated video or image that replaces a person's likeness or voice, creating convincing content that makes it appear someone said or did something they never actually did. Think of it as a super-realistic digital mask.</p>
+ <p style="margin-top:12px"><strong style="color:var(--text)">How it can affect an individual:</strong></p>
+ <ul style="margin-top:8px">
+ <li style="margin-bottom:6px"><strong>Emotional damage:</strong> significant distress, embarrassment, or shame; potential for lasting psychological harm</li>
+ <li style="margin-bottom:6px"><strong>Reputation risks:</strong> can spread rapidly and damage personal or professional standing in ways that are difficult to reverse</li>
+ <li style="margin-bottom:6px"><strong>Social consequences:</strong> frequently used for bullying and harassment; particularly harmful for younger people and can lead to isolation or public humiliation</li>
+ <li style="margin-bottom:6px"><strong>Financial fraud:</strong> impersonating someone to gain unauthorized access or money</li>
+ <li><strong>Non-consensual content:</strong> placing someone in situations they never agreed to</li>
+ </ul>
+ <p class="prompt" style="margin-top:12px;font-style:italic;font-size:13px;color:var(--teal)">→ Have the scout explain in their own words. Ask: "Which of these impacts do you think is hardest to recover from, and why?"</p>
+ </div>
+
+ <!-- 5b -->
+ <div class="tier t1" style="margin-bottom:0">
+ <div class="tier-badge">Req 5b · If You're Impacted</div>
+ <h3>5-Step Action Protocol</h3>
+ <p style="margin-bottom:14px">These steps align with Scoutly's guidance. Have the scout walk through them.</p>
+ <div class="proto-list">
+ <div class="proto-step">
+ <div class="pnum">1</div>
+ <div class="pcontent">
+ <h4>Do Not Stay Silent</h4>
+ <p>Reach out to trusted friends, family, or counselors. You are not alone in this.</p>
+ </div>
+ </div>
+ <div class="proto-step">
+ <div class="pnum">2</div>
+ <div class="pcontent">
+ <h4>Document the Deepfake</h4>
+ <p>Save screenshots and links to the content before it can be removed. Preserve all evidence with timestamps.</p>
+ </div>
+ </div>
+ <div class="proto-step">
+ <div class="pnum">3</div>
+ <div class="pcontent">
+ <h4>Report the Content</h4>
+ <p>Use the platform's reporting tools. Most social media sites have policies against non-consensual manipulated media.</p>
+ </div>
+ </div>
+ <div class="proto-step">
+ <div class="pnum">4</div>
+ <div class="pcontent">
+ <h4>Seek Professional Help</h4>
+ <p>Consult a legal professional specializing in online harassment or digital privacy. In school settings, involve administrators. If explicit content or severe distress is involved, contact law enforcement.</p>
+ </div>
+ </div>
+ <div class="proto-step">
+ <div class="pnum">5</div>
+ <div class="pcontent">
+ <h4>Protect Yourself Going Forward</h4>
+ <p>Review privacy settings across platforms. Be thoughtful about what personal content you share online. Seek support from trusted people in your life.</p>
+ </div>
+ </div>
+ </div>
+ <div class="callout-note"><em>If you're supporting someone else who was impacted: your most important role may simply be being present. Remind them not to blame themselves. Creating or sharing deepfakes is wrong, and the emotional impact can be significant. Encourage counseling if needed.</em></div>
+ </div>
+ </div>
+
+ <div class="tier t3">
+ <div class="tier-badge">Counselor's Corner</div>
+ <h3>How Deepfakes Actually Work</h3>
+ <p>The technology behind deepfakes is worth understanding, because it is one of the clearest examples of a powerful idea in modern AI: two systems training against each other.</p>
+ <p style="margin-top:10px">Picture a forger and a detective learning together. The forger creates a fake image and shows it to the detective. The detective says real or fake. The forger adjusts based on what got caught, and tries again. The detective gets better at spotting fakes. The forger gets better at making them. Repeat this millions of times, automatically, at computer speed. After enough rounds, the forger has become precise enough that most people, and even some software, cannot reliably tell the difference.</p>
+ <p style="margin-top:10px">That is the actual mechanism. It has a technical name, a <strong style="color:var(--text)">Generative Adversarial Network</strong>, or GAN, and the word "adversarial" just means the two systems are competing. The concept was published in 2014 and changed what AI could create.</p>
+ <p style="margin-top:10px">Detection is hard for a specific reason: the system was mathematically optimized to fool detectors. It did not stumble into being convincing. That was the training objective. Researchers who build detectors look for patterns the generator leaves behind: a blink rate that is slightly off, lighting that does not match the edge of a swapped face, color values that are statistically inconsistent at seam lines. When detectors improve, generators adapt. Both sides are machine-learning systems improving on each other.</p>
+ <p style="margin-top:10px">The same underlying technique, two systems training against each other, is also used for legitimate purposes. In financial services and insurance, related methods are used to generate synthetic data: realistic but entirely fictional records that preserve the statistical properties of real data without exposing any real person's information. This allows AI systems to be trained on sensitive data that could not otherwise be shared. The mechanism is the same. The application and the consent structure around it are what determine whether it serves the person or exploits them.</p>
+ <p style="margin-top:10px">The broader point: every photo or video you have seen carries an assumption that it records something that actually happened. That assumption is now mathematically breakable. For your generation, verifying the authenticity of digital media is not a solved problem. It is an active area of research.</p>
+ </div>
+</section>
+
+<!-- ─── REQ 6: DEVELOPING AI SKILLS ─── -->
+<section class="section" id="req6" aria-labelledby="req6-heading">
+ <div class="sh-eyebrow">Requirement 6</div>
+ <h2 class="sh-title" id="req6-heading">Developing <em>AI Skills</em></h2>
+ <div class="req-quote">Do the following and share what you learned with your counselor: (a) Discuss the learning process for AI and its limitations. (b) Identify five methods of how to effectively communicate with AI. (c) Explain the importance of prompt engineering when using AI to create better output. (d) Demonstrate three examples of writing clear instructions for a school-related task.</div>
+
+ <hr class="div">
+
+ <!-- 6a, 6b, 6c share-outs -->
+ <div class="tier t1">
+ <div class="tier-badge">Merit Badge Requirement · Scout Share-Out</div>
+ <h3>Scout Presentations (6a, 6b, 6c)</h3>
+ <div class="so-grid">
+ <div class="so-card">
+ <div class="so-req">Req 6a</div>
+ <h4>AI Learning Process &amp; Limitations</h4>
+ <p>Scout discusses how AI learns from data and where it falls short.</p>
+ <p class="prompt">→ Ask: "What's a limitation of AI you've personally run into? What caused it?"</p>
+ </div>
+ <div class="so-card">
+ <div class="so-req">Req 6b</div>
+ <h4>5 Methods to Communicate with AI</h4>
+ <p>Scout identifies five strategies for effective AI communication (clarity, context, examples, constraints, format, etc.).</p>
+ <p class="prompt">→ Ask: "Which of these do you already do naturally? Which is hardest?"</p>
+ </div>
+ <div class="so-card" style="grid-column:span 2">
+ <div class="so-req">Req 6c</div>
+ <h4>Why Prompt Engineering Matters</h4>
+ <p>Scout explains why the quality of your instructions directly determines the quality of AI output.</p>
+ <p class="prompt">→ Ask: "Think of prompt engineering like giving directions. What happens if your directions are vague? Too complicated? Just right?"</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Prompt Lab: 6d -->
+ <div class="tier t2">
+ <div class="tier-badge">In-Class Activity · Req 6d</div>
+ <h3>Live Prompt Lab, 3 School-Related Tasks</h3>
+ <p style="margin-bottom:16px">Each slot shows a weak prompt and a strong prompt for a <strong>school-related task</strong>. Scouts type their own improved version in the text box, then compare with the strong example. This demonstrates the requirement to write clear instructions for school tasks.</p>
+
+ <div class="pl-slot">
+ <div class="pl-head"><div class="pl-num">1</div><div class="pl-task">Task: Study Guide</div></div>
+ <div class="pl-compare">
+ <div class="pb weak"><div class="pb-lbl">&#x2715; Weak Prompt</div><div class="pt">"Make me a study guide for biology"</div></div>
+ <div class="pb strong"><div class="pb-lbl">&#x2713; Strong Prompt</div><div class="pt">"Create a study guide for a 10th-grade biology exam on cellular respiration. Include: key vocabulary with definitions, a step-by-step summary of aerobic respiration, two practice questions with answers, and one common misconception to avoid. Format as a bulleted outline."</div></div>
+ </div>
+ <div class="pl-label" id="pl-label-1">Scout writes their own improved prompt here:</div>
+ <textarea class="pl-input" aria-labelledby="pl-label-1" placeholder="Type your improved study guide prompt for a topic you're currently studying..."></textarea>
+ <div class="pl-hint">Think: What subject? What grade level? What format? What's the exam covering? How long?</div>
+ </div>
+
+ <div class="pl-slot">
+ <div class="pl-head"><div class="pl-num">2</div><div class="pl-task">Task: Essay Outline</div></div>
+ <div class="pl-compare">
+ <div class="pb weak"><div class="pb-lbl">&#x2715; Weak Prompt</div><div class="pt">"Help me with my essay"</div></div>
+ <div class="pb strong"><div class="pb-lbl">&#x2713; Strong Prompt</div><div class="pt">"I'm writing a 5-paragraph persuasive essay for 9th-grade English arguing that school start times should be later. Give me a structured outline with: a hook sentence idea, three distinct argument points with one supporting fact each, and a conclusion that calls readers to action. Do not write the essay, just the outline."</div></div>
+ </div>
+ <div class="pl-label" id="pl-label-2">Scout writes their own improved prompt here:</div>
+ <textarea class="pl-input" aria-labelledby="pl-label-2" placeholder="Write a prompt for an essay you actually need to work on..."></textarea>
+ <div class="pl-hint">Think: What's the essay about? What's your argument? What do you need, outline only, or full draft? Grade level?</div>
+ </div>
+
+ <div class="pl-slot">
+ <div class="pl-head"><div class="pl-num">3</div><div class="pl-task">Task: Concept Explanation</div></div>
+ <div class="pl-compare">
+ <div class="pb weak"><div class="pb-lbl">&#x2715; Weak Prompt</div><div class="pt">"Explain photosynthesis"</div></div>
+ <div class="pb strong"><div class="pb-lbl">&#x2713; Strong Prompt</div><div class="pt">"Explain photosynthesis to an 8th-grade student who understands basic chemistry but has never seen the formula before. Use one real-world analogy (not a factory), explain what goes in and what comes out, and highlight the one thing students most commonly get wrong. Keep it under 150 words."</div></div>
+ </div>
+ <div class="pl-label" id="pl-label-3">Scout writes their own improved prompt here:</div>
+ <textarea class="pl-input" aria-labelledby="pl-label-3" placeholder="Choose a concept from any class you're taking right now and write a prompt to explain it..."></textarea>
+ <div class="pl-hint">Think: What concept? What do you already know? What analogy might help? How detailed? How long?</div>
+ </div>
+ </div>
+
+ <div class="tier t3">
+ <div class="tier-badge">Counselor's Corner</div>
+ <h3>Prompt Engineering in Professional AI Systems</h3>
+ <p>The structure that makes a prompt reliable works the same way at any scale.</p>
+ <div style="background:var(--bg2);border-radius:9px;padding:14px 16px;margin-top:12px;border:1px solid var(--border)">
+ <div style="font-family:var(--mono);font-size:10px;color:var(--teal);margin-bottom:4px">Role</div>
+ <div style="font-family:var(--mono);font-size:11px;color:var(--text2);margin-bottom:10px">You are a patient 10th-grade history teacher.</div>
+ <div style="font-family:var(--mono);font-size:10px;color:var(--teal);margin-bottom:4px">Task</div>
+ <div style="font-family:var(--mono);font-size:11px;color:var(--text2);margin-bottom:10px">Explain the causes of World War I in plain language, as if to a student who has not studied it before.</div>
+ <div style="font-family:var(--mono);font-size:10px;color:var(--teal);margin-bottom:4px">Format</div>
+ <div style="font-family:var(--mono);font-size:11px;color:var(--text2);margin-bottom:10px">Use three short paragraphs. No bullet points.</div>
+ <div style="font-family:var(--mono);font-size:10px;color:var(--teal);margin-bottom:4px">Constraint</div>
+ <div style="font-family:var(--mono);font-size:11px;color:var(--text2)">Do not assume any prior knowledge. Do not exceed 200 words.</div>
+ </div>
+ <p style="margin-top:12px;font-size:13px;color:var(--text2)">The difference between that and what a production AI system uses is output specificity. Instead of three short paragraphs, a system might require a structured format that a computer can parse without ambiguity: specific fields, specific labels, no variation permitted. The constraint is tighter because the output is not going to a person who can make a judgment call. It feeds directly into another automated process. Vague instructions produce variable outputs. Variable outputs break automated processes. The four-part structure is how you prevent both.</p>
+ </div>
+</section>
+
+<!-- ─── REQ 7: PRACTICAL APPLICATION ─── -->
+<section class="section" id="req7" aria-labelledby="req7-heading">
+ <div class="sh-eyebrow">Requirement 7</div>
+ <h2 class="sh-title" id="req7-heading">Practical <em>Application</em></h2>
+ <div class="req-quote">Do ONE of the following: (a) Choose an AI project based on personal interest or community need. Develop a plan outlining the project's objectives, data requirements, and potential ethical considerations. Implement the project. Share your project and discuss the steps you followed and your experience. (b) Design a short lesson plan on AI and teach it to a patrol or group of Scouts. Include an AI-generated age-appropriate explanation, examples of AI in everyday life and the workplace, and an interactive demonstration. Share your development process and teaching experience.</div>
+
+ <hr class="div">
+
+ <div class="two-col">
+ <!-- Option A -->
+ <div class="tier t1" style="margin-bottom:0">
+ <div class="tier-badge">Option A, AI Project</div>
+ <h3>Project Review Checklist</h3>
+ <p style="margin-bottom:14px">Work through each section with the scout. All three plan components are required.</p>
+ <div class="chk-list">
+ <div class="chk-item" onclick="toggleChk(this)">
+ <div class="chk-box"></div>
+ <div class="chk-label">Objectives defined<small>What problem does this project solve or explore? How will you know if it succeeded?</small></div>
+ </div>
+ <div class="chk-item" onclick="toggleChk(this)">
+ <div class="chk-box"></div>
+ <div class="chk-label">Data requirements identified<small>What data does this project need? Where does it come from? Public, synthetic, or personal?</small></div>
+ </div>
+ <div class="chk-item" onclick="toggleChk(this)">
+ <div class="chk-box"></div>
+ <div class="chk-label">Ethical considerations addressed<small>Who could be helped or harmed? Bias risks? How is privacy protected?</small></div>
+ </div>
+ <div class="chk-item" onclick="toggleChk(this)">
+ <div class="chk-box"></div>
+ <div class="chk-label">Project implemented &amp; shared<small>Scout demonstrates or presents what was built using appropriate AI tools, languages, or platforms.</small></div>
+ </div>
+ <div class="chk-item" onclick="toggleChk(this)">
+ <div class="chk-box"></div>
+ <div class="chk-label">Process &amp; experience discussed<small>"Walk me through the steps you followed. What surprised you? What would you do differently?"</small></div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Option B -->
+ <div class="tier t1" style="margin-bottom:0">
+ <div class="tier-badge">Option B, Teaching Lesson</div>
+ <h3>Lesson Plan Evaluation</h3>
+ <p style="margin-bottom:14px">Three components are <strong>specifically required by Scouting America</strong>. Verify each, then debrief.</p>
+ <div class="chk-list">
+ <div class="chk-item" onclick="toggleChk(this)">
+ <div class="chk-box"></div>
+ <div class="chk-label">AI-generated explanation included<small>Scout used an AI tool (Scoutly, ChatGPT, etc.) to generate the core age-appropriate explanation, not written entirely by hand.</small></div>
+ </div>
+ <div class="chk-item" onclick="toggleChk(this)">
+ <div class="chk-box"></div>
+ <div class="chk-label">AI examples: everyday life AND workplace<small>Both contexts present , not just one or the other.</small></div>
+ </div>
+ <div class="chk-item" onclick="toggleChk(this)">
+ <div class="chk-box"></div>
+ <div class="chk-label">Interactive demonstration included<small>The audience did something; not just watched. Tied to school assignment, Scouting activity, or rank advancement.</small></div>
+ </div>
+ <div class="chk-item" onclick="toggleChk(this)">
+ <div class="chk-box"></div>
+ <div class="chk-label">Development process shared<small>"How did you build the lesson? What decisions did you make and why?"</small></div>
+ </div>
+ <div class="chk-item" onclick="toggleChk(this)">
+ <div class="chk-box"></div>
+ <div class="chk-label">Teaching experience shared<small>"What worked when you taught it? What would you change? How did your audience respond?"</small></div>
+ </div>
+ </div>
+ <div class="callout-note" style="margin-top:12px">Note: The AI-generated explanation requirement is intentional, Scouting America wants scouts to use AI as a creation tool, not just describe it. This also connects directly back to Requirement 6 (communicating effectively with AI).</div>
+ </div>
+ </div>
+</section>
+
+<!-- ─── REQ 8: CAREER EXPLORATION ─── -->
+<section class="section" id="req8" aria-labelledby="req8-heading">
+ <div class="sh-eyebrow">Requirement 8</div>
+ <h2 class="sh-title" id="req8-heading">Career <em>Exploration</em></h2>
+ <div class="req-quote">Do ONE of the following: (a) Identify three career opportunities using AI/automation skills. Pick one and research training, education, certification requirements, experience, expenses, employment prospects, starting salary, advancement opportunities, and career goals. Discuss what you learned and whether you might be interested in this career. (b) Interview an AI or automation professional. Learn about their day-to-day work, the challenges they face, and their vision for the future. Inquire about training, education, certification requirements, experience, and expenses associated with entering the field. Share what you learned.</div>
+
+ <hr class="div">
+
+ <div class="tier t2" style="margin-bottom:22px">
+ <div class="tier-badge">Counselor-Led · Framework</div>
+ <h3>Three Questions That Shape Every Career in AI</h3>
+ <p style="margin-bottom:14px">Before researching a specific career, scouts should understand that "AI jobs" is not one thing. Every career in this space sits at the intersection of three distinct dimensions. Defining all three changes what you search for and what you find.</p>
+ <div class="compare-grid" style="grid-template-columns:repeat(3,1fr)">
+   <div class="cmp-col">
+     <div class="cmp-head">Field</div>
+     <div class="cmp-body">
+       <p style="font-size:12.5px;color:var(--text2);margin-bottom:8px">Your area of specialization: what you study and become expert in.</p>
+       <ul style="font-size:12px;color:var(--text3)">
+         <li>Machine learning</li>
+         <li>Natural language processing</li>
+         <li>Computer vision</li>
+         <li>Data science</li>
+         <li>AI ethics / policy</li>
+         <li>Robotics / automation</li>
+       </ul>
+     </div>
+   </div>
+   <div class="cmp-col">
+     <div class="cmp-head" style="background:rgba(133,104,208,.12);color:var(--purple)">Industry</div>
+     <div class="cmp-body">
+       <p style="font-size:12.5px;color:var(--text2);margin-bottom:8px">The domain where you apply your expertise. Most AI work happens inside an industry, not in "AI" as a standalone sector.</p>
+       <ul style="font-size:12px;color:var(--text3)">
+         <li>Insurance / financial services</li>
+         <li>Healthcare / life sciences</li>
+         <li>Defense / government</li>
+         <li>Entertainment / media</li>
+         <li>Agriculture / logistics</li>
+         <li>Education / research</li>
+       </ul>
+     </div>
+   </div>
+   <div class="cmp-col">
+     <div class="cmp-head" style="background:rgba(200,154,40,.10);color:var(--amber)">Role</div>
+     <div class="cmp-body">
+       <p style="font-size:12.5px;color:var(--text2);margin-bottom:8px">What you are actually hired to do day-to-day.</p>
+       <ul style="font-size:12px;color:var(--text3)">
+         <li>Data / ML scientist</li>
+         <li>ML / AI engineer</li>
+         <li>AI product manager</li>
+         <li>Solutions architect</li>
+         <li>Domain expert using AI tools (underwriter, analyst, clinician)</li>
+         <li>AI ethicist / compliance</li>
+       </ul>
+     </div>
+   </div>
+ </div>
+ <div style="margin-top:14px;padding:12px 15px;background:var(--bg2);border-radius:8px;border:1px solid var(--border)">
+   <p style="font-size:13px;color:var(--text2)">A data scientist (role) specializing in NLP (field) at a hospital (industry) has a different job, salary range, and career trajectory than the same role and field at an ad-tech company. When scouts research careers for this requirement, they should specify all three dimensions. Generic searches for "AI jobs" produce results that span entirely incomparable situations.</p>
+ </div>
+ </div>
+
+ <div class="two-col" style="margin-bottom:22px">
+ <!-- Option A -->
+ <div class="tier t1" style="margin-bottom:0">
+ <div class="tier-badge">Option A · Career Research</div>
+ <h3>9 Required Research Items</h3>
+ <p style="margin-bottom:12px">Scout presents research on one chosen career. All 9 items below are required by Scouting America.</p>
+ <table class="res-table">
+ <thead><tr><th>#</th><th>Research Item</th></tr></thead>
+ <tbody>
+ <tr><td class="item-n">1</td><td><span class="item-d">Training required to enter this career</span></td></tr>
+ <tr><td class="item-n">2</td><td><span class="item-d">Education requirements (degree, bootcamp, self-taught?)</span></td></tr>
+ <tr><td class="item-n">3</td><td><span class="item-d">Certification requirements (if any)</span></td></tr>
+ <tr><td class="item-n">4</td><td><span class="item-d">Experience typically needed for entry-level roles</span></td></tr>
+ <tr class="highlight-row"><td class="item-n">5</td><td>
+   <span class="item-d">Expenses to enter the field</span>
+   <div class="item-note">The advertised price is not necessarily what students pay. The sticker price, tuition per credit, per semester, or total program cost, is a ceiling. What you actually pay depends on financial aid, merit scholarships, institutional grants, and funding structures specific to your field and degree level.</div>
+   <div class="item-note" style="margin-top:6px">At the graduate level in quantitative fields, statistics, computer science, applied math, economics, fully funded positions are common. A PhD student at a research university may receive complete tuition coverage plus a living stipend in exchange for teaching or research work. Master's students may be supported by fellowships. The program's listed cost and the student's actual out-of-pocket cost can be radically different numbers.</div>
+   <div class="item-note" style="margin-top:6px">Funding paths to research: FAFSA and institutional need-based aid, departmental merit scholarships, NSF Graduate Research Fellowships, teaching and research assistantships, employer tuition reimbursement, and military education benefits (GI Bill, ROTC) for eligible students. Ask programs directly: "What percentage of your students receive funding?" That answer is more useful than the published tuition rate.</div>
+ </td></tr>
+ <tr class="highlight-row"><td class="item-n">6</td><td>
+   <span class="item-d">Employment prospects (growing, stable, declining?)</span>
+   <div class="item-note">Start with primary sources, not news headlines. Media coverage of AI and employment skews toward dramatic predictions in both directions. Use data sources that publish methodology:</div>
+   <div class="item-note" style="margin-top:6px"><strong style="color:var(--text)">Bureau of Labor Statistics Occupational Outlook Handbook</strong> (bls.gov/ooh), federally maintained projections for hundreds of occupations, updated every two years. Search "data scientists," "computer and information research scientists," "software developers." These are the numbers hiring managers and HR departments use.</div>
+   <div class="item-note" style="margin-top:6px"><strong style="color:var(--text)">ADP Research Institute</strong>, which tracks workforce analytics derived from actual payroll data across millions of employers, not surveys. <strong style="color:var(--text)">LinkedIn Economic Graph</strong> and <strong style="color:var(--text)">Lightcast</strong> track real-time job posting volume and required skills by occupation and geography.</div>
+   <div class="item-note" style="margin-top:6px">Important distinction: AI exposure (AI can do some of your tasks more efficiently) is not the same as AI replacement (AI does your entire job). Research separates these carefully. Headlines frequently do not. Also remember that the same field, industry, and role combination will have significantly different prospects depending on geography, company size, and economic cycle.</div>
+ </td></tr>
+ <tr><td class="item-n">7</td><td><span class="item-d">Starting salary, with specific ranges by region and role</span></td></tr>
+ <tr><td class="item-n">8</td><td><span class="item-d">Advancement opportunities (where can this career go?)</span></td></tr>
+ <tr><td class="item-n">9</td><td><span class="item-d">Career goals typical in this path</span></td></tr>
+ </tbody>
+ </table>
+ <div style="margin-top:14px;padding:12px 14px;background:var(--bg2);border-radius:8px;border:1px solid var(--border)">
+ <div style="font-family:var(--mono);font-size:9px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px">Required Closing Discussion</div>
+ <p style="font-size:13px;color:var(--text2);font-style:italic">"Having researched this career, is it something you might be interested in pursuing? Why or why not?"</p>
+ </div>
+ </div>
+
+ <!-- Option B -->
+ <div class="tier t1" style="margin-bottom:0">
+ <div class="tier-badge">Option B, Professional Interview</div>
+ <h3>Interview Question Bank</h3>
+ <p style="margin-bottom:12px">8 required topic areas. Toggle each open to see suggested questions. Mark as covered during the conversation.</p>
+ <div id="iv-topics"></div>
+ </div>
+ </div>
+
+ <div class="tier t3">
+ <div class="tier-badge">Counselor's Corner</div>
+ <h3>One Path Into AI, Many Ways In</h3>
+ <p style="margin-bottom:10px">There is no single required path into AI. Here's mine:</p>
+ <div class="career-path">
+ <div class="cp-step">
+ <div>
+ <div class="cp-dot"></div>
+ <div class="cp-line"></div>
+ </div>
+ <div class="cp-content">
+ <div class="cp-role">US Army Aviator</div>
+ <div class="cp-place">Active Duty &amp; Civilian Flight</div>
+ <div class="cp-note">Operational foundation. Decision-making under pressure with incomplete information, accountability for outcomes in environments with narrow margins for error, leading teams where individual judgment and collective reliability both matter. These are not technical skills. They are the structural prerequisites for leading technical work where failures have real consequences.</div>
+ </div>
+ </div>
+ <div class="cp-step">
+ <div>
+ <div class="cp-dot"></div>
+ <div class="cp-line"></div>
+ </div>
+ <div class="cp-content">
+ <div class="cp-role">MS Quantitative Economics</div>
+ <div class="cp-place">University of Connecticut · Economic Research with Yale, GMU, Boise State</div>
+ <div class="cp-note">The formal quantitative framework, econometrics, probability theory, statistical inference, causal reasoning, built through graduate training and applied through original research. This is the lens through which everything that followed was interpreted. The research questions were about education policy and economic behavior. The methods were the same ones that underlie production machine learning.</div>
+ </div>
+ </div>
+ <div class="cp-step">
+ <div>
+ <div class="cp-dot"></div>
+ <div class="cp-line"></div>
+ </div>
+ <div class="cp-content">
+ <div class="cp-role">Data Scientist</div>
+ <div class="cp-place">Boise Analytics (startup) · Pratt &amp; Whitney</div>
+ <div class="cp-note">First sustained contact between the statistical framework and real operational data. In aerospace aftermarket supply chain: logistics optimization, vendor and contract management, regulatory constraints including export controls, and the gap between a model that performs well in development and one that survives contact with a production environment and real organizational constraints.</div>
+ </div>
+ </div>
+ <div class="cp-step">
+ <div>
+ <div class="cp-dot"></div>
+ <div class="cp-line"></div>
+ </div>
+ <div class="cp-content">
+ <div class="cp-role">Senior Data Scientist, Director, GenAI Factory Lead</div>
+ <div class="cp-place">The Hartford, Claims Data Science &amp; Commercial Lines AI</div>
+ <div class="cp-note">The inference problems of commercial insurance, predicting which cases escalate, reading unstructured documents at scale, routing decisions across high-volume workflows, turned out to match the quantitative toolkit well. The novelty was the substrate: language models, large-scale document processing, enterprise GenAI strategy. The mathematics was familiar. The accountability structures in a regulated environment were a different order of complexity than research or commercial analytics.</div>
+ </div>
+ </div>
+ <div class="cp-step">
+ <div>
+ <div class="cp-dot"></div>
+ <div class="cp-line"></div>
+ </div>
+ <div class="cp-content">
+ <div class="cp-role">AVP, AI &amp; Automation Engineering</div>
+ <div class="cp-place">Arch Capital Services</div>
+ <div class="cp-note">Enterprise AI architecture and production standards: building systems that have to work, not systems that demonstrate they could work. The combination of quantitative depth, domain expertise, and operational experience that most teams either have partially or are trying to assemble.</div>
+ </div>
+ </div>
+ </div>
+ <div class="callout-note" style="margin-top:16px"><em>The throughline across every phase is not a set of tools or technologies. Those changed with every role. It is a consistent commitment to reasoning carefully under uncertainty: understanding where a model's conclusions are valid, where they degrade, and what it actually takes to build something that holds up when it encounters conditions the development environment did not anticipate. The communication, explaining technical work to people who make decisions about it, is how that commitment becomes useful to an organization. It is the method. The work is the identity.</em></div>
+
+ <hr class="div" style="margin-top:24px">
+ <h3 style="margin-bottom:10px">Reading the Labor Market with Primary Sources</h3>
+ <p style="font-size:13.5px;color:var(--text2);line-height:1.75;margin-bottom:10px">A March 2026 Washington Post interactive analysis, worth bookmarking and having scouts explore directly, examined over 350 occupations for AI exposure and worker adaptability. A few findings worth discussing:</p>
+ <ul style="padding-left:18px;list-style:disc">
+   <li style="font-size:13px;color:var(--text2);margin-bottom:7px;line-height:1.65">Jobs in computer programming, marketing, financial analysis, and customer service show high overlap with current AI capabilities. But many workers in those fields also have the skills and flexibility to adapt, including higher education, varied experience, and access to strong job markets. Exposure does not automatically mean replacement.</li>
+   <li style="font-size:13px;color:var(--text2);margin-bottom:7px;line-height:1.65">The most at-risk group identified: approximately 6 million clerical and administrative workers who are both highly exposed to automation and have fewer pathways to transition. This skews heavily toward female-dominated occupations, a dimension of AI's labor market impact that rarely makes the headline summaries.</li>
+   <li style="font-size:13px;color:var(--text2);margin-bottom:7px;line-height:1.65">Previous predictions that ATMs would eliminate bank tellers, that early AI would decimate radiologists, and that a specific 2013 study's estimate that nearly half of jobs could be automated by computers would all have led scouts to make poor career decisions. Economists consistently note: "We do not have a good track record of predicting how technological change will play out in the labor market."</li>
+   <li style="font-size:13px;color:var(--text2);line-height:1.65">As of the analysis date, there was no measurable evidence that AI is putting Americans as a whole out of work. That does not mean the transition will be painless, but it does mean that sensational headlines in either direction should be evaluated against the primary data, not accepted at face value.</li>
+ </ul>
+ <div style="margin-top:14px;padding:10px 14px;background:var(--bg2);border-radius:8px;border:1px solid var(--border);display:flex;align-items:center;gap:12px">
+   <div style="font-family:var(--mono);font-size:9px;color:var(--amber);white-space:nowrap">Source</div>
+   <a href="https://www.washingtonpost.com/technology/interactive/2026/jobs-most-affected-ai-automation/" target="_blank" style="font-size:12px;color:var(--teal);word-break:break-all">washingtonpost.com/technology/interactive/2026/jobs-most-affected-ai-automation</a>
+ </div>
+ </div>
+</section>
+
+<!-- ─── WRAP-UP ─── -->
+<section class="section" id="wrapup" aria-labelledby="wrapup-heading">
+ <div class="sh-eyebrow">Session Complete</div>
+ <h2 class="sh-title" id="wrapup-heading">Badge <em>Wrap-Up</em></h2>
+
+ <hr class="div">
+
+ <div class="tier t1" style="margin-bottom:22px">
+ <div class="tier-badge">Completion Checklist</div>
+ <h3>All 8 Requirements</h3>
+ <p style="margin-bottom:14px">Confirm each requirement has been met before closing the session.</p>
+ <div class="chk-list">
+ <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-label">Req 1, Defined and shared all 16 key terms<small>AI, AI agents, automation, basic programming, bots, data, databases, digital workers, general AI, ML, narrow AI, superintelligent AI, tasks, triggers, workflows, variables</small></div></div>
+ <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-label">Req 2, AI Basics complete (2a, 2b, 2c, 2d, 2e)<small>10 everyday, 5 workplace, 5 school examples; 10 rounds of "AI or Not?" with discussion; AI timeline</small></div></div>
+ <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-label">Req 3, Automation Basics complete (3a–3e)<small>10 everyday, 5 workplace, 5 school examples; explanation of repetitive tasks, error reduction, resource optimization; automation timeline</small></div></div>
+ <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-label">Req 4, Ethics in AI complete (4a, 4b, 4c, 4d)<small>Ethics research shared; 5 "What Would You Do?" scenarios played and discussed; personal ethical guidelines presented; Turing Test explained</small></div></div>
+ <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-label">Req 5, Deepfakes complete (5a, 5b)<small>Deepfake explained and impact described; action steps for being impacted presented</small></div></div>
+ <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-label">Req 6, Developing AI Skills complete (6a–6d)<small>AI learning process and limitations discussed; 5 communication methods identified; prompt engineering explained; 3 school-related prompt examples demonstrated</small></div></div>
+ <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-label">Req 7, Practical Application complete (Option A or B)<small>Project plan reviewed (objectives, data, ethics) OR lesson plan verified (AI-generated explanation, dual examples, interactive demo)</small></div></div>
+ <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-label">Req 8, Career Exploration complete (Option A or B)<small>Career research (all 9 items) discussed OR professional interview topics covered (day-to-day, challenges, vision, training, education, certs, experience, expenses)</small></div></div>
+ </div>
+ </div>
+
+ <div class="tier t3" style="margin-bottom:22px">
+ <div class="tier-badge">Counselor's Corner, What's Next</div>
+ <h3>If You Want to Go Deeper</h3>
+ <div class="resource-grid">
+ <div class="res-card">
+ <h4>fast.ai</h4>
+ <p>Practical deep learning for coders. Free, excellent, designed for people who want to build things, not just understand theory.</p>
+ <a href="https://fast.ai" target="_blank">fast.ai →</a>
+ </div>
+ <div class="res-card">
+ <h4>Kaggle</h4>
+ <p>Free datasets, notebooks, and competitions. Start with the Titanic dataset. Build something real.</p>
+ <a href="https://kaggle.com" target="_blank">kaggle.com →</a>
+ </div>
+ <div class="res-card">
+ <h4>Hugging Face</h4>
+ <p>The GitHub of AI models. Explore thousands of free, open-source models and run them in your browser.</p>
+ <a href="https://huggingface.co" target="_blank">huggingface.co →</a>
+ </div>
+ <div class="res-card">
+ <h4>CS50 AI</h4>
+ <p>Harvard's free Introduction to AI with Python. Rigorous, well-produced, and completely free on edX.</p>
+ <a href="https://cs50.harvard.edu/ai/" target="_blank">cs50.harvard.edu/ai →</a>
+ </div>
+ <div class="res-card">
+ <h4>PyPI / GitHub</h4>
+ <p>Look at real AI packages. My open-source work is on GitHub and PyPI, real tools built for real problems.</p>
+ <a href="https://pypi.org/user/christopherdaigle/" target="_blank">pypi.org →</a>
+ </div>
+ <div class="res-card">
+ <h4>quantchris.com</h4>
+ <p>Posts on applied AI, automation engineering, and lessons learned building production AI systems.</p>
+ <a href="https://quantchris.com" target="_blank">quantchris.com →</a>
+ </div>
+ </div>
+ </div>
+
+ <div style="padding:20px 22px;background:var(--bg2);border-radius:12px;border:1px solid rgba(200,154,40,.2);max-width:640px">
+ <div class="hook" style="margin-bottom:12px">Reveal: The Opening Hook</div>
+ <p style="font-size:14px;color:var(--text2);line-height:1.7">At the start of this session, the guide said: <em>"AI generated part of this presentation."</em></p>
+ <p style="font-size:14px;color:var(--text2);line-height:1.7;margin-top:10px">The answer: <strong style="color:var(--text)">this guide was built collaboratively between a human (your counselor) and an AI assistant (Claude by Anthropic).</strong> The structure, all official requirement content, the game scenarios, the ethical guidelines framework, and the professional examples were developed through an iterative dialogue, the counselor providing domain expertise, the AI helping structure and build the interactive elements.</p>
+ <p style="font-size:14px;color:var(--text2);line-height:1.7;margin-top:10px">Could you tell? That question, <em>what was human, what was AI, and does it matter?</em>, is exactly the kind of thinking this merit badge is designed to develop.</p>
+ </div>
+</section>
+
+</main>
+
+<script>
+// ═══ FLASHCARD DATA ═══
+const cards = [
+  {term:"Artificial Intelligence (AI)",def:"Computer systems capable of performing tasks that typically require human intelligence, such as thinking and solving problems like humans do.",note:"The word 'intelligence' is descriptive, not mechanistic. It describes what the behavior looks like from the outside, not what is happening underneath. What is happening underneath is mathematical adjustment: a system tries something, measures how wrong it was, adjusts, and repeats, thousands or millions of times, until the output looks like intelligent behavior. There is no thinking happening. There is optimization. When Spotify recommends a song, it is not understanding your taste. It is executing a well-calibrated bet based on patterns in what you and people like you have listened to. The bet can be right without any understanding being involved."},
+  {term:"AI Agents",def:"Software programs designed to perform specific tasks or make decisions autonomously.",note:"An agent is a system with a goal, a way to assess its current situation, and a method for choosing what to do next. It observes, decides, acts, and observes again. The mathematical framework for this was worked out long before computers were fast enough to run it at scale. The navigation app on your phone is a simple agent: it knows where you are, has a goal (your destination), estimates which action (route) gets you there given current conditions, and adjusts when something changes. What has changed is not the underlying logic. It is that we can now implement it across many more domains simultaneously, with more inputs, and without a person in the loop for each decision."},
+  {term:"Automation",def:"The use of technology to perform tasks with minimal human intervention, essentially making machines do work by themselves.",note:"Automation has always been about replacing human effort with machine consistency. What changed with AI is what qualifies for automation. A rule-based system requires someone to write every rule explicitly in advance: if temperature drops below 32 degrees, trigger the frost warning. An AI system can learn the rule from examples without anyone articulating it. The boundary of what is automatable moved when machines could recognize patterns rather than only follow instructions. That shift is still playing out, and where to draw the line between tasks that benefit from automation and tasks that require human judgment is not a settled question."},
+  {term:"Basic Programming",def:"Writing simple instructions that tell a computer how to perform specific tasks or solve problems.",note:"Programming is the discipline of being precise enough that a machine can follow your instructions without making judgment calls. A computer takes every instruction completely literally: no context, no common sense, no inference about what you probably meant. That constraint turns out to be useful. It forces you to specify exactly what you want, handle every case you can think of, and be explicit about your assumptions. The discipline of writing careful code and the discipline of writing a careful research paper are closer than most people expect. Both fail in the same place: where something was left vague because it seemed obvious."},
+  {term:"Bots",def:"Automated software programs that perform specific tasks automatically, such as answering basic questions on a website.",note:"A bot is a specific kind of automation: it watches for a condition and executes a response when that condition is met. The sophistication varies widely, from a simple system that posts the lunch menu every morning to platforms that execute financial transactions in milliseconds based on statistical signals. What they share is the structure: condition met, action taken, automatically, without a person making the call each time. The judgment that would have required a human decision has been encoded in advance. When that encoding is wrong, the bot executes the wrong judgment at scale, very fast."},
+  {term:"Data",def:"Information collected and stored for reference or analysis, such as temperature readings, test scores, or measurements.",note:"Data is not one thing. Tracking your own mile times over a season gives you different information than measuring every scout's mile time on the same day. Results from a controlled experiment where you changed one variable tell you something different from observing what happens naturally when no one is controlling anything. These distinctions are not pedantic. They determine what conclusions are actually valid from a given dataset. In AI, data gets used loosely to mean any collection of inputs. That looseness is where a lot of AI systems that look impressive in development fail when they encounter real conditions the data did not represent."},
+  {term:"Databases",def:"Digital filing systems for organizing and managing information in a structured way.",note:"Most people imagine AI work as building models. In practice, the majority of the time goes to something less visible: getting data into a form the model can use. A database is what makes it possible to ask precise questions of large amounts of information quickly: who qualified, when, under what conditions, compared to what baseline. The ability to ask those questions well is often more consequential to a team than sophisticated modeling. Most AI failures are data failures. The model was fine, but the information it was given was incomplete, inconsistent, or not representative of the actual problem."},
+  {term:"Digital Workers",def:"Computer systems or AI programs that can perform work tasks typically done by humans.",note:"Industrial automation replaced physical labor: factories automated what workers' hands did, and new categories of work emerged around maintaining and operating those machines. Digital workers are doing something different. They are automating cognitive work: reading documents, processing decisions, routing requests, generating responses. Whether new job categories emerge at the same rate they did before is a genuinely open question. The historical pattern is real, but it was established when humans were the only things capable of judgment. That assumption is now being tested at scale for the first time."},
+  {term:"General AI",def:"Hypothetical AI systems capable of performing any intellectual task that humans can, currently existing only in science fiction.",note:"Every AI system today is a specialist. The system that generates images knows nothing about chess. The chess engine knows nothing about language. Being extraordinary within a specific domain while being useless outside it is the defining characteristic of every AI system currently in existence, including the ones that appear general. General AI would mean a single system capable of genuinely reasoning about new problems it has never encountered, across any domain. Whether that is achievable, and what it would actually require mathematically, is an open question. It exists as a research direction and a science fiction premise. Not as a product."},
+  {term:"Machine Learning (ML)",def:"Systems that improve their performance through experience, learning and adapting like humans do.",note:"Machine learning is pattern recognition formalized as mathematics. A system is shown thousands or millions of examples, adjusts its internal structure until it can reliably identify the pattern, and is then evaluated on examples it has not seen before. What most people do not realize is that this is not categorically different from what statisticians have been doing for a long time. The math underlying a neural network and the math underlying a careful statistical analysis are in the same family. What changed is scale: more data, more computing power, more parameters being adjusted. The mechanism is the same: estimate a function from data, measure how wrong it is, adjust, repeat."},
+  {term:"Narrow AI",def:"AI systems designed to perform specific tasks or solve particular problems, with limited capabilities.",note:"Every AI system in use today, including the large language models that appear to know everything, is narrow. They were trained on specific inputs, optimized for specific tasks, and fail in predictable ways when pushed outside that scope. A language model has no physical grounding. It has never seen, touched, or experienced anything. It has no persistent memory between conversations. Its apparent breadth comes from the volume of text it was trained on, not from genuine understanding. Within its trained scope, the capabilities can be extraordinary. Outside it, they break in ways that are often not obvious until something goes wrong. Knowing where the boundary is matters more than being impressed by what is inside it."},
+  {term:"Superintelligent AI",def:"A theoretical form of AI that would significantly surpass human cognitive capabilities across all domains.",note:"This is more philosophy and mathematics than engineering, and the honest position is that no one knows whether it is achievable or what it would require. There are deep mathematical results suggesting that any sufficiently complex system encounters things it cannot know or prove about itself, limits that do not disappear by making the system more powerful. Whether those limits apply to machine intelligence, and whether they place a ceiling on how far capability can scale, is genuinely unsettled. The concept is worth taking seriously as a long-term research question. As a near-term engineering reality, it does not exist."},
+  {term:"Tasks",def:"Specific pieces of work that need to be completed or actions that need to be performed.",note:"In AI, a task is not informal. It is the precise specification of what a system is being asked to do and how success is measured. Is this email spam? That is a yes/no decision. How many points will this team score? That is a number. What does this French sentence mean in English? That is a translation. The task definition matters because it determines what data you need, what a correct answer looks like, and how you measure whether the system is improving or not. A system optimized for the wrong task will produce confident, wrong answers in ways that are difficult to diagnose later. Most AI failures can be traced back to an underspecified task."},
+  {term:"Triggers",def:"Events or conditions that initiate a specific action or process in a system.",note:"A trigger is what sets a process in motion. In AI systems, triggers chain: new data arrives, which starts a processing step, which runs the model, which sends an alert if the result crosses a threshold, and all of it runs automatically without anyone watching. Getting those conditions right matters more than it might seem. What counts as new data arriving? What threshold is meaningful versus noise? Most AI systems that fail in real deployment do not fail because the model was wrong. They fail because a trigger fired at the wrong moment, or failed to fire when it should have. The model is often fine. The conditions surrounding it are not."},
+  {term:"Workflows",def:"Sequences of processes through which work passes, representing step-by-step procedures for completing a task.",note:"A workflow in AI is a sequence of dependent steps where each one has to finish before the next can start, and each hands something off to the next in a form the next can use. The model is usually the smallest part of it. Around it are steps for acquiring data, cleaning it, formatting it, running the model, validating the output, and routing it somewhere useful. Most AI projects that look good in development break in real use because the workflow was not designed for conditions the development environment never encountered: missing data, unexpected formats, timing failures. The model performs as expected. Everything around it does not. Designing the workflow correctly is often harder than building the model."},
+  {term:"Variables",def:"Changeable values or data points that can be modified during a program's execution.",note:"In everyday use, a variable is a placeholder that holds a value that can change. In statistics and AI, the word covers several distinct things that get confused. A parameter is something you estimate from data: you do not know it in advance, you infer it. A hyperparameter is a setting you choose before the model runs, like deciding how many categories to sort data into before you have seen the data. A feature is what you feed into the model as input, the specific measurements or observations it works from. The distinction matters when something goes wrong. When a model behaves unexpectedly, the first diagnostic question is: which of these is off? Changing the wrong one is how debugging sessions become very long."}
+];
+
+function buildCards(){
+  const g=document.getElementById('term-grid');
+  g.innerHTML=cards.map((c,i)=>`<div class="term-chip" id="tc${i}" role="button" tabindex="0" onclick="showTerm(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showTerm(${i})}"><div class="chip-num">${String(i+1).padStart(2,'0')}</div><div class="chip-name">${c.term}</div></div>`).join('');
+}
+let activeTermIdx=null;
+function showTerm(i){
+  const prev=activeTermIdx;
+  if(prev!==null)document.getElementById('tc'+prev).classList.remove('active');
+  if(prev===i){activeTermIdx=null;document.getElementById('term-detail').classList.remove('vis');return;}
+  activeTermIdx=i;
+  document.getElementById('tc'+i).classList.add('active');
+  const c=cards[i];
+  document.getElementById('td-idx').textContent=`Term ${i+1} of 16`;
+  document.getElementById('td-name').textContent=c.term;
+  document.getElementById('td-def-text').textContent=c.def;
+  document.getElementById('td-note-text').textContent=c.note;
+  const panel=document.getElementById('term-detail');
+  panel.classList.add('vis');
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function resetCards(){
+  if(activeTermIdx!==null){document.getElementById('tc'+activeTermIdx).classList.remove('active');activeTermIdx=null;}
+  document.getElementById('term-detail').classList.remove('vis');
+}
+
+// ═══ AI OR NOT GAME ═══
+const rounds2 = [
+ {scenario:"Your email app automatically moves suspicious messages to a spam folder before you ever see them.",isAI:true,explain:"This is AI. Email spam filters use machine learning trained on millions of examples of spam and non-spam to continuously improve detection.",discuss:"What data did this system learn from? What happens when it gets it wrong, and why does it eventually self-correct?"},
+ {scenario:"Your GPS navigation app reroutes you around a traffic jam in real time, choosing the fastest path available right now.",isAI:true,explain:"This is AI. Modern GPS apps process live sensor data, user reports, and historical traffic patterns to dynamically adapt routes; not just follow a pre-set map.",discuss:"Compare this to a paper map from 1995. What changed? Is there any downside to everyone using the same AI routing at once?"},
+ {scenario:"Your alarm clock rings at 7:00 AM every morning, exactly as programmed.",isAI:false,explain:"Not AI. This follows a fixed, pre-programmed instruction. It does not learn, adapt, or make decisions. Change the time, it does exactly that.",discuss:"What would need to change to make this AI? What if it monitored your sleep quality and chose the optimal wake time within a 30-minute window?"},
+ {scenario:"Your smartphone unlocks when it recognizes your face from the front camera.",isAI:true,explain:"This is AI, specifically computer vision and facial recognition. It learned what your face looks like and makes a match decision every time you pick up your phone.",discuss:"Early facial recognition was demonstrably less accurate for darker skin tones. Why? What does that tell us about training data?"},
+ {scenario:"Your dishwasher runs through a full wash, rinse, and dry cycle after you press Start.",isAI:false,explain:"Not AI. The dishwasher follows a fixed sequence of programmed steps. It doesn't learn from your dishes or adapt based on how dirty they are.",discuss:"What's the difference between a 'smart' connected dishwasher and this one? What would make a dishwasher genuinely AI-powered?"},
+ {scenario:"Netflix suggests a new show immediately after you finish one, based on everything you've watched and rated.",isAI:true,explain:"This is AI. Netflix's recommendation engine analyzes your viewing history, ratings, watch time, and patterns from millions of similar users to predict what you'll want next.",discuss:"Is it always helpful to be recommended more of what you already like? What might a pure recommendation algorithm never suggest to you?"},
+ {scenario:"You type '847 × 23' into a calculator app and it instantly shows the answer.",isAI:false,explain:"Not AI. A calculator applies a fixed mathematical algorithm. It doesn't learn, adapt, or make decisions, it executes the same formula every single time.",discuss:"Where's the line between a tool and AI? Could a calculator ever be AI? What would that look like?"},
+ {scenario:"Your car gently steers itself back toward the center of the lane when it detects you've drifted.",isAI:true,explain:"This is AI. Lane-keeping assistance uses cameras and machine learning to detect lane markings, monitor vehicle position, and make real-time steering corrections.",discuss:"If this system fails and causes an accident, who is responsible, you, the car manufacturer, or the AI? Does your answer change if the AI was statistically safer than a human driver?"},
+ {scenario:"Autocorrect changes 'teh' to 'the' as you type a text message.",isAI:true,explain:"This is AI, specifically natural language processing. Modern autocorrect uses learned models of how words appear in context, not just a simple dictionary lookup.",discuss:"Has autocorrect ever 'corrected' something incorrectly? Why? What does a mistake by autocorrect reveal about how it actually works?"},
+ {scenario:"A smart thermostat in your home has been adjusting the temperature on its own for two months, having learned your daily schedule.",isAI:true,explain:"This is AI. The smart thermostat observed your patterns over time, built a predictive model of when you're home and what temperature you prefer, and now acts autonomously.",discuss:"How long did it take to 'learn'? What happens when your schedule changes, does it adapt or does someone have to reprogramme it?"}
+];
+
+let g2state={cur:0,answered:false,discussOpen:false};
+function initGame2(){
+ buildProg('prog2',rounds2.length,g2state);
+ loadRound2();
+}
+function buildProg(id,n,state){
+ const el=document.getElementById(id);
+ el.innerHTML=Array.from({length:n},(_,i)=>`<div class="pdot${i<state.cur?' done':i===state.cur?' cur':''}" id="${id}d${i}"></div>`).join('');
+}
+function updateProg(pid,state,n){
+ for(let i=0;i<n;i++){
+ const d=document.getElementById(pid+'d'+i);
+ if(!d)continue;
+ d.className='pdot'+(i<state.cur?' done':i===state.cur?' cur':'');
+ }
+}
+function loadRound2(){
+ const r=rounds2[g2state.cur];
+ document.getElementById('gs2').textContent=r.scenario;
+ document.getElementById('rs2').style.display='none';
+ document.getElementById('gr2').innerHTML='';
+ document.getElementById('db2').classList.remove('open');
+ document.getElementById('dbtn2').style.display='none';
+ document.getElementById('nbtn2').style.display='none';
+ document.getElementById('gc2').textContent=`Round ${g2state.cur+1} of ${rounds2.length}`;
+ g2state.answered=false;g2state.discussOpen=false;
+ // re-enable vote buttons
+ document.querySelectorAll('#game2 .game-btns .btn').forEach(b=>b.removeAttribute('disabled'));
+}
+function gameAnswer(game,isAI){
+ if(game!==2)return;
+ if(g2state.answered)return;
+ g2state.answered=true;
+ document.querySelectorAll('#game2 .game-btns .btn').forEach(b=>b.setAttribute('disabled',''));
+ const r=rounds2[g2state.cur];
+ const correct=isAI===r.isAI;
+ document.getElementById('rs2').style.display='block';
+ document.getElementById('gr2').innerHTML=`
+ <div class="verdict">
+ <div class="verdict-icon ${correct?'vi-y':'vi-n'}">${correct?'✓':'✗'}</div>
+ <div class="verdict-label ${correct?'vl-y':'vl-n'}">${r.isAI ? 'Confirmed: AI' : 'Not AI'}</div>
+ </div>
+ <div class="result-exp">${r.explain}</div>`;
+ document.getElementById('dp2').textContent=r.discuss;
+ document.getElementById('dbtn2').style.display='inline-flex';
+ document.getElementById('nbtn2').style.display='inline-flex';
+}
+function showDiscuss(game){
+ if(game!==2)return;
+ document.getElementById('db2').classList.add('open');
+ document.getElementById('dbtn2').style.display='none';
+}
+function nextRound(game){
+ if(game!==2)return;
+ g2state.cur++;
+ updateProg('prog2',g2state,rounds2.length);
+ if(g2state.cur>=rounds2.length){
+ document.getElementById('game2').style.display='none';
+ document.getElementById('done2').classList.add('vis');
+ } else {
+ loadRound2();
+ }
+}
+function resetGame(game){
+ if(game!==2)return;
+ g2state={cur:0,answered:false,discussOpen:false};
+ document.getElementById('game2').style.display='block';
+ document.getElementById('done2').classList.remove('vis');
+ buildProg('prog2',rounds2.length,g2state);
+ loadRound2();
+}
+
+// ═══ WHAT WOULD YOU DO ═══
+const scenarios=[
+ {
+ tag:'tag-bias',tagLabel:'Bias in Training Data',
+ title:'The Team Selection Algorithm',
+ text:'Your school\'s athletic director introduces an AI to help select players for the varsity soccer team. The algorithm scores each player based on historical performance data, but nearly all that data came from boys\' teams in previous years. Female players consistently receive lower scores than their tryout performance warrants. The coach uses the AI rankings to make final cuts without reviewing individual cases. Several strong players don\'t make the team.',
+ considerations:'The bias wasn\'t intentional, but it caused real harm. The AI reflected historical patterns in data, not actual talent. The coach trusted the tool without scrutiny. No single person may have set out to discriminate, but the outcome was discriminatory.',
+ dqs:['Was the coach wrong to trust the AI\'s rankings without reviewing individual players?','Is unintentional bias still bias? Does intent change who bears responsibility?','What is one thing the school could have done differently BEFORE deploying this system?','If you were one of the players who was cut, what recourse would you have?']
+ },
+ {
+ tag:'tag-privacy',tagLabel:'Privacy & Consent',
+ title:'The Surveillance Cameras',
+ text:'Your school installs an AI camera system monitoring every hallway and classroom. It uses computer vision to track student attention levels, flag "disruptive" behavior, and send real-time alerts to teachers. Students and parents were not informed before installation. The principal says test scores have improved since the system went live. Many students say they feel watched constantly and uncomfortable.',
+ considerations:'Improved outcomes vs. privacy violation without consent. Transparency and consent matter, especially for minors. There is a meaningful power imbalance between schools and students. Being observed changes how people behave, sometimes in ways that suppress normal development.',
+ dqs:['Does the end (better test scores) justify the means (unannounced surveillance)?','Do students have a right to privacy in school? Should it be different from privacy at home?','Who should have been consulted before this system was installed, and how?','If cameras were turned off during lunch, does that change your answer? Why?']
+ },
+ {
+ tag:'tag-decision',tagLabel:'AI Decision-Making',
+ title:'The Self-Driving School Bus',
+ text:'A self-driving school bus carrying three students has a brake failure approaching an intersection. Its sensors detect two options: swerve left into a barrier, definitely injuring all three students aboard, or continue straight, definitely striking a pedestrian who is crossing legally. The AI must decide in milliseconds. There is no time for human override.',
+ considerations:'This is the trolley problem applied to autonomous vehicles. Someone must program the ethical decision in advance. The AI\'s choice may differ from what a human would do instinctively. Accountability is genuinely unclear, who is responsible for the outcome?',
+ dqs:['Should this decision be pre-programmed? Who should make that call, engineers, ethicists, lawmakers, the public?','Does it matter whether the AI "knew" it was making an ethical choice?','Who is responsible for the outcome, the bus company, the programmer, the school district, or no one?','Should autonomous vehicles be allowed on roads if this scenario is possible? Who should decide that?']
+ },
+ {
+ tag:'tag-responsible',tagLabel:'Responsible Use',
+ title:'The AI-Written Essay',
+ text:'Your friend uses an AI chatbot to write their entire history essay and submits it as their own work. They receive an A+. They offer to show you how to do it for your next assignment. You\'ve spent three evenings struggling with the same essay and have a rough draft you\'re not satisfied with.',
+ considerations:'Academic integrity depends on the work reflecting the student\'s own understanding. The grade the friend received signals proficiency they may not have. The situation creates an unfair advantage over students who struggled honestly. There is also a question of what learning is actually for.',
+ dqs:['Is this cheating? Does it matter if "everyone is doing it"?','What is the difference between using AI to help you write vs. using AI to write for you?','If your friend\'s grade reflects work they didn\'t do, is that fair to students who struggled themselves?','What would happen if a teacher asked your friend to explain their essay aloud in class?']
+ },
+ {
+ tag:'tag-limits',tagLabel:'AI Limitations & Accountability',
+ title:'The Health Chatbot',
+ text:'A popular free AI health chatbot is available online. A 16-year-old asks it about symptoms they\'ve been experiencing. The chatbot, in a confident, reassuring tone, recommends a specific medication and dosage with no disclaimers or caveats. The student follows the advice without seeing a doctor. The recommendation was wrong. They end up in the emergency room.',
+ considerations:'AI confidence does not equal AI accuracy. The chatbot had no way of knowing what it didn\'t know. Clear accountability is genuinely absent, the student, the company, and the platform all bear some responsibility. Some domains carry risks too high for AI to operate without safeguards.',
+ dqs:['Who is responsible here, the student, the chatbot company, or both?','Why did the chatbot sound confident if it was wrong? What does that reveal about how AI works?','Should AI health chatbots be allowed to exist? If so, what safeguards would you require?','What should any AI always say when asked about medical symptoms or diagnoses?']
+ }
+];
+
+let wState={cur:0,phase:0};// phase: 0=read, 1=considerations, 2=questions
+function initWwyd(){
+ buildProg('prog4',scenarios.length,{cur:0});
+ renderScenario();
+}
+function renderScenario(){
+ const s=scenarios[wState.cur];
+ const el=document.getElementById('wwyd-phases');
+ el.innerHTML=`
+ <div class="phase ${wState.phase>=0?'active':''}">
+ <span class="scenario-tag ${s.tag}">${s.tagLabel}</span>
+ <div class="scenario-text">${s.text}</div>
+ </div>
+ <div class="phase ${wState.phase>=1?'active':''}">
+ <div class="consid-block">
+ <h4>Ethical Considerations</h4>
+ <p>${s.considerations}</p>
+ </div>
+ </div>
+ <div class="phase ${wState.phase>=2?'active':''}">
+ <div class="dq-block">
+ <h4>Discussion Questions</h4>
+ <ol>${s.dqs.map(q=>`<li>${q}</li>`).join('')}</ol>
+ </div>
+ </div>`;
+ document.getElementById('wc4').textContent=`Scenario ${wState.cur+1} of ${scenarios.length}`;
+ const dbtn=document.getElementById('wbtn-discuss');
+ const qbtn=document.getElementById('wbtn-dq');
+ const nbtn=document.getElementById('wbtn-next');
+ dbtn.style.display=wState.phase===0?'inline-flex':'none';
+ qbtn.style.display=wState.phase===1?'inline-flex':'none';
+ nbtn.style.display=wState.phase>=2?'inline-flex':'none';
+}
+function wwydDiscuss(){wState.phase=1;renderScenario()}
+function wwydDQ(){wState.phase=2;renderScenario()}
+function wwydNext(){
+ wState.cur++;
+ wState.phase=0;
+ updateProg('prog4',{cur:wState.cur},scenarios.length);
+ if(wState.cur>=scenarios.length){
+ document.getElementById('wwyd-card').style.display='none';
+ document.getElementById('wwyd-done').classList.add('vis');
+ } else {
+ renderScenario();
+ }
+}
+function resetWwyd(){
+ wState={cur:0,phase:0};
+ document.getElementById('wwyd-card').style.display='block';
+ document.getElementById('wwyd-done').classList.remove('vis');
+ buildProg('prog4',scenarios.length,{cur:0});
+ renderScenario();
+}
+
+// ═══ INTERVIEW TOPICS ═══
+const ivTopics=[
+ {name:"Day-to-Day Work",qs:["What does a typical workday look like for you?","What tasks take up most of your time, design, code, meetings, communication?","Is every day different, or are there consistent routines?"]},
+ {name:"Challenges in the Field",qs:["What's the hardest part of working in AI?","What problems in your work don't have good solutions yet?","How do you handle it when a model doesn't perform the way you expected?"]},
+ {name:"Vision for the Future",qs:["Where do you see AI in 5–10 years?","What excites you most about that future?","What concerns you most, what keeps you up at night about the direction of AI?"]},
+ {name:"Training to Enter the Field",qs:["What training would you recommend for someone starting today?","Are bootcamps worth it, or is self-study enough?","What skills do you wish you'd developed earlier?"]},
+ {name:"Education",qs:["What degree or coursework has been most valuable in your career?","Is a formal degree necessary, or are there alternative paths?","What subjects outside of computer science turned out to be important?"]},
+ {name:"Certification Requirements",qs:["Are there certifications employers actually look for?","Which certifications have you found valuable vs. overrated?","Are cloud certifications (AWS, GCP, Azure) useful in AI roles?"]},
+ {name:"Experience Needed to Enter",qs:["What kind of projects or experience helped you get your first role?","How important are personal projects and public portfolios (GitHub, Kaggle)?","What should someone do right now, this year, to build relevant experience?"]},
+ {name:"Expenses to Enter the Field",qs:["What did it actually cost, in time and money, to build your qualifications?","What's a realistic cost range for someone trying to enter AI today?","Are there low-cost or free paths that are still respected by employers?"]},
+];
+
+function buildIvTopics(){
+ const el=document.getElementById('iv-topics');
+ el.innerHTML=ivTopics.map((t,i)=>`
+ <div class="iv-topic">
+ <div class="iv-head" id="ivh${i}" role="button" tabindex="0" onclick="toggleIv(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleIv(${i})}" aria-expanded="false" aria-controls="ivb${i}">
+ <div class="tn">
+ <span>${t.name}</span>
+ <span class="cv-badge">Covered ✓</span>
+ </div>
+ <span class="iv-chevron" id="ivc${i}">▼</span>
+ </div>
+ <div class="iv-body" id="ivb${i}" role="region" aria-labelledby="ivh${i}">
+ ${t.qs.map(q=>`<div class="iv-q">→ ${q}</div>`).join('')}
+ <div class="iv-mark"><button class="btn btn-green" style="font-size:11px;padding:6px 14px" onclick="markCovered(${i},event)">Mark as Covered ✓</button></div>
+ </div>
+ </div>`).join('');
+}
+
+function toggleIv(i){
+ const body=document.getElementById('ivb'+i);
+ const chev=document.getElementById('ivc'+i);
+ const head=document.getElementById('ivh'+i);
+ const isOpen=body.classList.contains('open');
+ body.classList.toggle('open',!isOpen);
+ chev.style.transform=isOpen?'':'rotate(180deg)';
+ if(head) head.setAttribute('aria-expanded',String(!isOpen));
+}
+function markCovered(i,e){
+ e.stopPropagation();
+ document.getElementById('ivh'+i).classList.add('covered');
+}
+
+// ═══ CHECKLIST ═══
+function toggleChk(el){
+ el.classList.toggle('checked');
+ el.setAttribute('aria-checked',el.classList.contains('checked')?'true':'false');
+}
+
+// ═══ SIDEBAR ACTIVE STATE ═══
+function initNav(){
+ var sections=Array.from(document.querySelectorAll('.section'));
+ var navLinks=document.querySelectorAll('.nav-a');
+ var mobReq=document.getElementById('mob-req');
+ function updateActive(){
+  var trigger=window.innerHeight*0.35;
+  var current=sections[0]?sections[0].id:'intro';
+  sections.forEach(function(s){
+   if(s.getBoundingClientRect().top<=trigger) current=s.id;
+  });
+  navLinks.forEach(function(l){
+   var active=l.getAttribute('href')==='#'+current;
+   l.classList.toggle('active',active);
+   if(active&&mobReq){
+    var txt=l.textContent.trim().replace(/^[0-9✓\s]+/,'').trim();
+    mobReq.textContent=txt.length>12?txt.slice(0,12)+'…':txt;
+   }
+  });
+ }
+ window.addEventListener('scroll',updateActive,{passive:true});
+ document.addEventListener('scrollend',updateActive,{passive:true});
+ updateActive();
+}
+
+// ═══ INIT ═══
+document.addEventListener('DOMContentLoaded',()=>{
+ buildCards();
+ initGame2();
+ initWwyd();
+ buildIvTopics();
+ initNav();
+ /* Hamburger */
+ var hamb=document.querySelector('.hamburger');
+ if(hamb){
+   hamb.addEventListener('touchend',function(e){e.preventDefault();toggleSidebar();},{passive:false});
+ }
+ /* Overlay */
+ var ovEl=document.querySelector('.mob-overlay');
+ if(ovEl){
+   ovEl.addEventListener('touchend',function(e){e.preventDefault();_sbClose();},{passive:false});
+   ovEl.addEventListener('click',function(){_sbClose();});
+ }
+  /* Escape key closes the mobile sidebar */
+ document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){var sb=document.querySelector('.sidebar');if(sb&&sb.classList.contains('open')) _sbClose();}
+ });
+
+ /* Checklist items: keyboard accessible */
+ document.querySelectorAll('.chk-item').forEach(function(el){
+  el.setAttribute('role','checkbox');
+  el.setAttribute('tabindex','0');
+  el.setAttribute('aria-checked','false');
+  el.addEventListener('keydown',function(e){
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleChk(el);}
+  });
+ });
+ /* Nav links — conditional close.
+    Sidebar OPEN (mobile drawer): intercept, close drawer, then scroll to target.
+    Sidebar NOT open (desktop): do nothing — href fires normally. */
+ document.querySelectorAll('.nav-a').forEach(function(link){
+   link.addEventListener('click',function(e){
+     var sb=document.querySelector('.sidebar');
+     if(sb&&sb.classList.contains('open')){
+       e.preventDefault();
+       var id=(link.getAttribute('href')||'').replace('#','');
+       _sbClose();
+       if(id){
+         var target=document.getElementById(id);
+         if(target) setTimeout(function(){
+           target.scrollIntoView({behavior:'smooth',block:'start'});
+         },300);
+       }
+     }
+   });
+ });
+});
+
+/* ── Mobile sidebar — iOS Safari compatible ── */
+var _mobY=0;
+function _sbOpen(){
+  var sb=document.querySelector('.sidebar');
+  var ov=document.querySelector('.mob-overlay');
+  var hb=document.querySelector('.hamburger');
+  if(!sb||sb.classList.contains('open')) return;
+  _mobY=window.pageYOffset||0;
+  sb.classList.add('open');
+  if(ov) ov.classList.add('vis');
+  if(hb) hb.classList.add('open');
+  /* iOS scroll lock: position:fixed is the only reliable method */
+  document.body.style.cssText+='position:fixed;top:-'+_mobY+'px;width:100%;overflow:hidden;';
+}
+function _sbClose(){
+  var sb=document.querySelector('.sidebar');
+  var ov=document.querySelector('.mob-overlay');
+  var hb=document.querySelector('.hamburger');
+  if(!sb||!sb.classList.contains('open')) return;
+  sb.classList.remove('open');
+  if(ov) ov.classList.remove('vis');
+  if(hb) hb.classList.remove('open');
+  document.body.style.position='';
+  document.body.style.top='';
+  document.body.style.width='';
+  document.body.style.overflow='';
+  window.scrollTo(0,_mobY);
+}
+function toggleSidebar(){
+  var sb=document.querySelector('.sidebar');
+  if(sb) sb.classList.contains('open')?_sbClose():_sbOpen();
+}
+function closeSidebar(){_sbClose();}
+</script>
+</body>
+</html>

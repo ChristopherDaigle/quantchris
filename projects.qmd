@@ -1,0 +1,37 @@
+---
+title: "Projects"
+toc: false
+listing:
+  - id: projects
+    contents: "projects/*.md"
+    include:
+      group: current
+    sort: "date desc"
+    type: default
+    fields: [date, title, description]
+    date-format: "YYYY"
+    sort-ui: false
+    filter-ui: false
+  - id: earlier
+    contents: "projects/*.md"
+    include:
+      group: earlier
+    sort: "date desc"
+    type: table
+    fields: [date, title]
+    date-format: "YYYY"
+    sort-ui: false
+    filter-ui: false
+---
+
+::: {#projects}
+:::
+
+## Earlier work
+
+Course projects and small packages from earlier years, kept here for the record.
+
+::: {#earlier}
+:::
+
+- [daigle-dist](https://pypi.org/project/daigle-dist/), a small Python package for Gaussian and binomial distributions (2020)

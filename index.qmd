@@ -1,0 +1,33 @@
+---
+pagetitle: "Christopher Daigle"
+toc: false
+listing:
+  - id: recent
+    contents:
+      - "posts/*.md"
+      - "teaching/*.md"
+    sort: "date desc"
+    type: default
+    max-items: 5
+    fields: [date, title, description]
+    date-format: "MMMM YYYY"
+    sort-ui: false
+    filter-ui: false
+---
+
+::: {.home-intro}
+I'm Christopher Daigle. I build AI systems and the organizations behind them, mostly in insurance. I came to it through the math, and the engineering is what turns that math into something people can use. Both matter to me. What ends up here is whatever I find interesting or useful.
+:::
+
+## Recent writing {.home-section}
+
+::: {#recent}
+:::
+
+[All writing →](writing.qmd)
+
+<!-- Off the Clock door: uncomment once the first Off the Clock post is published.
+::: {.quiet-door}
+There's a less serious side to this site, too: [Off the Clock →](off-the-clock.qmd)
+:::
+-->

@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Quarto
+/.quarto/
+/_site/
+/_freeze/
+
+# macOS
+.DS_Store
+
+**/*.quarto_ipynb

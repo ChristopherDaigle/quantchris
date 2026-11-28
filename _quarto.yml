@@ -1,0 +1,55 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - assets/**
+  render:
+    - "*.qmd"
+    - "posts/*.md"
+    - "projects/*.md"
+    - "teaching/*.md"
+    - "off-the-clock/*.md"
+
+website:
+  title: "Christopher Daigle"
+  site-url: "https://quantchris.com"
+  description: "Writing, projects, and teaching by Christopher Daigle."
+  favicon: assets/images/bio-photo.png
+  open-graph: true
+  search: true
+  navbar:
+    left:
+      - href: writing.qmd
+        text: Writing
+      - href: projects.qmd
+        text: Projects
+      - href: teaching.qmd
+        text: Teaching
+    right:
+      - icon: linkedin
+        href: https://www.linkedin.com/in/christopherdaigle/
+        aria-label: LinkedIn
+      - icon: github
+        href: https://github.com/christopherdaigle/
+        aria-label: GitHub
+  page-footer:
+    left: "© 2026 Christopher Daigle. All rights reserved."
+    right:
+      - text: "Writing feed"
+        href: writing.xml
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles.scss]
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    code-overflow: wrap
+    highlight-style: github
+    html-math-method: katex
+    smooth-scroll: true
+    link-external-newwindow: false
+
+execute:
+  freeze: auto

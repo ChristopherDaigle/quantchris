@@ -1,0 +1,98 @@
+media:
+  input: assets/images
+  output: assets/images
+
+content:
+  - name: writing
+    label: Writing
+    type: collection
+    path: posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      primary: title
+      sort: date
+      order: desc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: description, label: One-line teaser, type: string }
+      - { name: categories, label: Categories, type: string, list: true }
+      - { name: aliases, label: Old addresses (leave as is), type: string, list: true }
+      - { name: draft, label: Draft (hidden from the site), type: boolean, default: true }
+      - { name: body, label: Body, type: rich-text, options: { format: markdown } }
+
+  - name: teaching
+    label: Teaching
+    type: collection
+    path: teaching
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      primary: title
+      sort: date
+      order: desc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: description, label: One-line teaser, type: string }
+      - { name: categories, label: Categories, type: string, list: true }
+      - { name: aliases, label: Old addresses (leave as is), type: string, list: true }
+      - { name: draft, label: Draft (hidden from the site), type: boolean, default: true }
+      - { name: body, label: Body, type: rich-text, options: { format: markdown } }
+
+  - name: off-the-clock
+    label: Off the Clock
+    type: collection
+    path: off-the-clock
+    filename: "{year}-{month}-{day}-{primary}.md"
+    exclude: [".gitkeep"]
+    view:
+      primary: title
+      sort: date
+      order: desc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: description, label: One-line teaser, type: string }
+      - name: categories
+        label: Shelf
+        type: select
+        list: true
+        options:
+          values: [Screen, Sound, Page, Thoughts]
+      - { name: aliases, label: Old addresses (leave as is), type: string, list: true }
+      - { name: draft, label: Draft (hidden from the site), type: boolean, default: true }
+      - { name: body, label: Body, type: rich-text, options: { format: markdown } }
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: projects
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      primary: title
+      sort: date
+      order: desc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: description, label: One-line teaser, type: string }
+      - { name: categories, label: Categories, type: string, list: true }
+      - name: group
+        label: Group
+        type: select
+        default: current
+        options:
+          values: [current, earlier]
+      - { name: aliases, label: Old addresses (leave as is), type: string, list: true }
+      - { name: draft, label: Draft (hidden from the site), type: boolean, default: true }
+      - { name: body, label: Body, type: rich-text, options: { format: markdown } }
+
+  - name: about
+    label: About page
+    type: file
+    path: about.qmd
+    format: yaml-frontmatter
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: aliases, label: Old addresses (leave as is), type: string, list: true }
+      - { name: body, label: Body, type: rich-text, options: { format: markdown } }
