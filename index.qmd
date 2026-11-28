@@ -15,6 +15,10 @@ listing:
     filter-ui: false
 ---
 
+::: {.tagline}
+Work, interests, and considered thoughts, mostly.
+:::
+
 ::: {.home-intro}
 I'm Christopher Daigle. I build AI systems and the organizations behind them, mostly in insurance. I came to it through the math, and the engineering is what turns that math into something people can use. Both matter to me. What ends up here is whatever I find interesting or useful.
 :::

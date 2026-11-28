@@ -15,7 +15,7 @@ project:
 website:
   title: "Christopher Daigle"
   site-url: "https://quantchris.com"
-  description: "Writing, projects, and teaching by Christopher Daigle."
+  description: "Work, interests, and considered thoughts, mostly. Writing, projects, and teaching by Christopher Daigle."
   favicon: assets/images/favicon.svg
   image: assets/images/share-card.png
   open-graph: true

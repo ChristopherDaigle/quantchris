@@ -65,3 +65,13 @@ hr { opacity: 0.25; }
 @media (max-width: 575px) {
   .navbar-brand .navbar-title { font-size: 1.05rem; }
 }
+
+// Tagline on the home page
+.tagline { font-family: $font-family-sans-serif; color: #6b665e; font-size: 1rem; letter-spacing: 0.01em; margin: 0.5rem 0 0.25rem; }
+
+// Resume on the About page: embedded on wider screens, link-first on phones
+.resume-embed iframe { width: 100%; height: 1050px; border: 1px solid #e4e0d8; border-radius: 6px; background: #fff; }
+.resume-link { font-family: $font-family-sans-serif; font-size: 0.95rem; }
+@media (max-width: 767px) {
+  .resume-embed { display: none; }
+}
