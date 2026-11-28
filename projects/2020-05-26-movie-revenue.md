@@ -1,12 +1,15 @@
 ---
-title: "Do You Have to Make a Good Movie to Make Money?"
-date: "2020-05-26"
-group: "current"
-description: "Pulling movie data from the TMDB API to ask whether ratings and revenue move together, and what can actually be predicted."
+title: Do You Have to Make a Good Movie to Make Money?
+date: 2020-05-26
+description: Pulling movie data from the TMDB API to ask whether ratings and
+  revenue move together, and what can actually be predicted.
 categories:
-  - "Machine learning"
-  - "Python"
+  - Machine learning
+  - Python
+group: current
+draft: true
 ---
+# TEST
 
 I wanted a media project and some practice pulling data from a public API, so I asked a simple question: is a movie's rating related to how much money it makes, and can either one be predicted from what's available before release?
 
@@ -19,6 +22,8 @@ I wanted a media project and some practice pulling data from a public API, so I 
 ## What came out
 
 Predicting exact revenue or exact rating went poorly. Predicting whether a film's revenue would land above that year's average worked much better, with test accuracy around 94%, though that number likely reflects some overfitting.
+
+### DOUBLE TEST
 
 ## Links
 
