@@ -15,10 +15,11 @@ Through the collection of data related to the US Financial System, I evaluate ch
 
 * [Full writeup with code](../assets/ml/sup_ss/ss_ml.pdf)
 * [R Code](../assets/ml/sup_ss/ss_ml.R)
+* [Project folder on GitHub](https://github.com/ChristopherDaigle/MachineLearningAndBigDataWithR/tree/master/Project), with the data assembly notebooks
 
 ## Models & Methods
 * Logistic Regression
-* Hypothesis Testing - Augmented Dicky Fuller
+* Hypothesis Testing - Augmented Dickey-Fuller
 * Greedy Selection Methods (Exhaustive, Forward, Backward)
 
 ### Performance
