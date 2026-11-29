@@ -2,9 +2,9 @@
 title: "Off the Clock"
 toc: false
 listing:
-  - id: screen
+  - id: seen
     contents: "off-the-clock/*.md"
-    include: {categories: "Screen"}
+    include: {categories: "Seen"}
     type: grid
     grid-columns: 4
     image-height: 170px
@@ -13,9 +13,9 @@ listing:
     sort-ui: false
     filter-ui: false
     feed: true
-  - id: sound
+  - id: heard
     contents: "off-the-clock/*.md"
-    include: {categories: "Sound"}
+    include: {categories: "Heard"}
     type: grid
     grid-columns: 4
     image-height: 170px
@@ -23,9 +23,9 @@ listing:
     sort: "date desc"
     sort-ui: false
     filter-ui: false
-  - id: books
+  - id: read
     contents: "off-the-clock/*.md"
-    include: {categories: "Books"}
+    include: {categories: "Read"}
     type: grid
     grid-columns: 4
     image-height: 170px
@@ -33,9 +33,9 @@ listing:
     sort: "date desc"
     sort-ui: false
     filter-ui: false
-  - id: thoughts
+  - id: thought
     contents: "off-the-clock/*.md"
-    include: {categories: "Thoughts"}
+    include: {categories: "Thought"}
     type: grid
     grid-columns: 4
     image-height: 170px
@@ -45,30 +45,46 @@ listing:
     filter-ui: false
 ---
 
-Screen, sound, books, and whatever else is on my mind.
+What I've been watching, listening to, reading, and thinking about.
 
 ::::: {.panel-tabset .shelves}
-## Screen
+## <i class="bi bi-eye" aria-hidden="true"></i> Seen
 [Classic and international film, with a soft spot for noir.]{.shelf-note}
 
-::: {#screen}
+::: {#seen}
 :::
 
-## Sound
+## <i class="bi bi-ear" aria-hidden="true"></i> Heard
 [Old-time radio detective shows, and music from heavy to experimental.]{.shelf-note}
 
-::: {#sound}
+::: {#heard}
 :::
 
-## Books
+## <i class="bi bi-book" aria-hidden="true"></i> Read
 [Contemporary literary fiction, and the occasional science fiction classic.]{.shelf-note}
 
-::: {#books}
+::: {#read}
 :::
 
-## Thoughts
+## <i class="bi bi-chat-left-dots" aria-hidden="true"></i> Thought
 [Whatever doesn't fit on the other three shelves.]{.shelf-note}
 
-::: {#thoughts}
+::: {#thought}
 :::
 :::::
+
+```{=html}
+<script>
+// Open the shelf named in the address (off-the-clock.html#heard), and keep
+// the address in step when a shelf is chosen, so a shelf can be linked to.
+document.addEventListener("DOMContentLoaded", function () {
+  var links = document.querySelectorAll(".shelves .nav-link");
+  function name(a) { return a.textContent.trim().toLowerCase(); }
+  var want = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  links.forEach(function (a) {
+    if (want && name(a) === want && window.bootstrap) bootstrap.Tab.getOrCreateInstance(a).show();
+    a.addEventListener("shown.bs.tab", function () { history.replaceState(null, "", "#" + name(a)); });
+  });
+});
+</script>
+```

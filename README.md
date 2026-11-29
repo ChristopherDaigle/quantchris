@@ -9,7 +9,7 @@ Source for [quantchris.com](https://quantchris.com), built with [Quarto](https:/
 | `posts/` | Essays and notes | Writing, and the home page |
 | `teaching/` | Teaching material | Teaching, and the home page |
 | `projects/` | Projects (`group: current` or `earlier`) | Projects, and the home page |
-| `off-the-clock/` | Screen, Sound, Books, Thoughts | Off the Clock, and the home page |
+| `off-the-clock/` | Seen, Heard, Read, Thought (the Shelf field) | Off the Clock only; the home page shows the four shelves |
 | `assets/` | Images, PDFs, exported notebooks (uploads from Pages CMS go in `assets/images/uploads/`) | Linked from pages |
 
 Name new files `YYYY-MM-DD-short-title.md`. Notebooks (`.ipynb`) and `.qmd` files can go in the same folders.
@@ -22,8 +22,13 @@ Name new files `YYYY-MM-DD-short-title.md`. Notebooks (`.ipynb`) and `.qmd` file
 ## Home page
 
 - **Start here** shows up to three entries marked `featured: true` (the "Feature in Start here" switch in Pages CMS). Keep three switched on.
-- Below it, each section shows its newest entries that aren't already featured. The home page shows no dates.
+- Below it, Writing, Teaching, and Projects show their newest entries that aren't already featured, and Off the Clock shows its four shelves. The home page shows no dates.
+- A post marked `in-progress: true` ("Working draft" in Pages CMS) is published with a note at the top saying it may change. Switch it off when the piece is final.
 - An `image` becomes the entry's card. Without one, the card gets a colored tile for its section or shelf.
+
+## Off the Clock
+
+Each shelf is a tab, and `off-the-clock.html#heard` (or `#seen`, `#read`, `#thought`) opens that shelf directly.
 
 ## Interactive pages
 

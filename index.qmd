@@ -41,15 +41,6 @@ listing:
     sort: "date desc"
     sort-ui: false
     filter-ui: false
-  - id: offclock
-    contents: "off-the-clock/*.md"
-    type: default
-    max-items: 5
-    fields: [image, title, categories]
-    image-placeholder: assets/images/tile.svg
-    sort: "date desc"
-    sort-ui: false
-    filter-ui: false
 ---
 
 :::: {.home-hero}
@@ -87,8 +78,13 @@ I'm Christopher Daigle. I build AI systems and the organizations behind them, mo
 [All projects →](projects.qmd){.more}
 
 ### Off the Clock
-::: {#offclock}
+[Film, radio, music, books, and the odd stray thought.]{.index-note}
+
+::: {.shelf-tiles}
+[<i class="bi bi-eye" aria-hidden="true"></i><span>Seen</span>](off-the-clock.qmd#seen){.shelf-tile .tile-seen}
+[<i class="bi bi-ear" aria-hidden="true"></i><span>Heard</span>](off-the-clock.qmd#heard){.shelf-tile .tile-heard}
+[<i class="bi bi-book" aria-hidden="true"></i><span>Read</span>](off-the-clock.qmd#read){.shelf-tile .tile-read}
+[<i class="bi bi-chat-left-dots" aria-hidden="true"></i><span>Thought</span>](off-the-clock.qmd#thought){.shelf-tile .tile-thought}
 :::
-[Screen, sound, books, and thoughts →](off-the-clock.qmd){.more}
 ::::
 :::::

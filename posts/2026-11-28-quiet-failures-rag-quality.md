@@ -6,7 +6,8 @@ categories:
   - "Generative AI"
   - "Evaluation"
 featured: true
-draft: true
+in-progress: true
+draft: false
 ---
 
 <!-- Lens: practitioner. Companion piece (leadership lens): posts/2026-11-28-before-the-model-upgrade.md -->
