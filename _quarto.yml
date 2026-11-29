@@ -4,6 +4,7 @@ project:
   resources:
     - assets/**
     - resume.pdf
+    - CNAME
   render:
     - "*.qmd"
     - "posts/*.md"
