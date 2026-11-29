@@ -27,7 +27,7 @@ There is nothing ignoble about pursuing a path purely because it pays well. We a
 
 ___
 
-## <a id='what_ds'>1: What is a data scientist</a>
+## 1: What is a data scientist {#what_ds}
 *What's a scientist?*
 
 A person who applies the scientific method to evaluate problem
@@ -41,8 +41,7 @@ A person who applies the scientific method to evaluate problem
 
 If we take the idea that this person is a scientist and they focus on data, then we can conclude they apply the scientific method to problems that are data centric.
 
-## <a id='what_skills'>2: What skills are expected of a data scientist</a>
-
+## 2: What skills are expected of a data scientist {#what_skills}
 <h3>Math:</h3>
 A data scientist is expected to use quantitative methods to examine problems.
 
@@ -92,7 +91,7 @@ Once you feel comfortable, bring those approaches into the office or wherever yo
 To get good at this, do it a lot. Put your head in the space to think of the problem in such a way that you can apply technology to data with your theory as often as possible.
 
 
-## <a id='acquire'>3: Suggested sources to build the expected skills</a>
+## 3: Suggested sources to build the expected skills {#acquire}
 <h3>Math:</h3>
 
 The best way I know to fill this gap is with a college education. If taking these classes in college is not an option, then here's some suggestions. Mileage may vary...
@@ -149,4 +148,4 @@ The best way I know to fill this gap is with a college education. If taking thes
 
 
 
-## <a id='demonstrate'>4: How to showcase those skills</a>
+## 4: How to showcase those skills {#demonstrate}
