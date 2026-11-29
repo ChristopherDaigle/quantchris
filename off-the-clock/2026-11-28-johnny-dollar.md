@@ -1,11 +1,11 @@
 ---
-title: "Yours Truly, Johnny Dollar"
-date: "2026-11-28"
-description: ""
+title: Yours Truly, Johnny Dollar
+date: 2026-11-28
 categories:
-  - "Sound"
-draft: true
+  - Sound
+draft: false
 ---
+# TEST - TRYING TO SEE IF SUPERIOR DIVIDERS APPEAR WITH MORE THAN ONE OFF THE CLOCK POST MOVED FROM DRAFT
 
 *Placeholder prompts. The writing is yours; delete these as you go.*
 
