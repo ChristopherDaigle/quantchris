@@ -3,21 +3,21 @@ pagetitle: "Christopher Daigle"
 toc: false
 listing:
   - id: start
-    contents: ["posts/*.md", "projects/*.md", "teaching/*.md"]
+    contents: ["posts/*.md", "projects/*.md"]
     include: {featured: true}
     type: grid
     grid-columns: 3
     image-height: 140px
     max-items: 3
     fields: [image, title, description]
-    sort: "date desc"
+    sort: ["date desc", "title"]
     sort-ui: false
     filter-ui: false
   - id: writing
     contents: "posts/*.md"
     exclude: {featured: true}
     type: default
-    max-items: 3
+    max-items: 4
     fields: [title, description]
     sort: "date desc"
     sort-ui: false
@@ -25,15 +25,6 @@ listing:
   - id: projects
     contents: "projects/*.md"
     include: {group: "current"}
-    exclude: {featured: true}
-    type: default
-    max-items: 3
-    fields: [title, description]
-    sort: "date desc"
-    sort-ui: false
-    filter-ui: false
-  - id: teaching
-    contents: "teaching/*.md"
     exclude: {featured: true}
     type: default
     max-items: 3
@@ -64,11 +55,6 @@ I'm Christopher Daigle. I build AI systems and the organizations behind them, mo
 ::: {#writing}
 :::
 [All writing →](writing.qmd){.more}
-
-### Teaching
-::: {#teaching}
-:::
-[All teaching →](teaching.qmd){.more}
 ::::
 
 :::: {.index-col}

@@ -79,8 +79,6 @@ a[href*="posts/"] .listing-item-img-placeholder { background: #4d5b6a; }
 a[href*="posts/"] .listing-item-img-placeholder::after { content: "Writing"; }
 a[href*="projects/"] .listing-item-img-placeholder { background: #8a4b1f; }
 a[href*="projects/"] .listing-item-img-placeholder::after { content: "Project"; }
-a[href*="teaching/"] .listing-item-img-placeholder { background: #3f5a4a; }
-a[href*="teaching/"] .listing-item-img-placeholder::after { content: "Teaching"; }
 #listing-seen .listing-item-img-placeholder { background: #3d4a5c; }
 #listing-heard .listing-item-img-placeholder { background: #2f3b33; }
 #listing-read .listing-item-img-placeholder { background: #6e5a3e; }
@@ -101,7 +99,7 @@ a[href*="teaching/"] .listing-item-img-placeholder::after { content: "Teaching";
 }
 .link-row { font-family: $font-family-sans-serif; font-size: 0.95rem; margin-top: 2rem; }
 
-// Project and teaching pages
+// Project pages
 .resource-list li { font-family: $font-family-sans-serif; font-size: 0.97rem; }
 
 @media (max-width: 575px) {

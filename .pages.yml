@@ -25,27 +25,6 @@ content:
       - { name: draft, label: Draft (hidden from the site), type: boolean, default: true }
       - { name: body, label: Body, type: rich-text, options: { format: markdown } }
 
-  - name: teaching
-    label: Teaching
-    type: collection
-    path: teaching
-    filename: "{year}-{month}-{day}-{primary}.md"
-    view:
-      primary: title
-      sort: date
-      order: desc
-    fields:
-      - { name: title, label: Title, type: string, required: true }
-      - { name: date, label: Date, type: date, required: true }
-      - { name: description, label: One-line teaser, type: string }
-      - { name: image, label: Image (card and cover art), type: image }
-      - { name: featured, label: Feature in "Start here" on the home page, type: boolean, default: false }
-      - { name: in-progress, label: Working draft (published with a note at the top), type: boolean, default: false }
-      - { name: categories, label: Categories, type: string, list: true }
-      - { name: aliases, label: Old addresses (leave as is), type: string, list: true }
-      - { name: draft, label: Draft (hidden from the site), type: boolean, default: true }
-      - { name: body, label: Body, type: rich-text, options: { format: markdown } }
-
   - name: off-the-clock
     label: Off the Clock
     type: collection
@@ -94,7 +73,7 @@ content:
         type: select
         default: current
         options:
-          values: [current, earlier]
+          values: [current, explainers, earlier]
       - { name: aliases, label: Old addresses (leave as is), type: string, list: true }
       - { name: draft, label: Draft (hidden from the site), type: boolean, default: true }
       - { name: body, label: Body, type: rich-text, options: { format: markdown } }

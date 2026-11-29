@@ -16,3 +16,5 @@ aliases:
   - /categories/index.html
   - /year-archive/index.html
 ---
+
+Essays and notes: what I think, and why.

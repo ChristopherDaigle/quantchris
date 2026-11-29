@@ -6,7 +6,6 @@ description: "Did Idaho's 2008 to 2013 cut in state K-12 funding show up in math
 categories:
   - "Econometrics"
   - "Education policy"
-featured: true
 draft: false
 ---
 

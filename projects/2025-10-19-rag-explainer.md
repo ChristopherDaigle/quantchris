@@ -1,11 +1,13 @@
 ---
 title: "Retrieval-Augmented Generation from First Principles"
+group: "explainers"
 date: "2025-10-19"
 description: "An interactive notebook for UConn MS Quantitative Economics students: chunking, embeddings, similarity search, and prompt construction, built from scratch."
 categories:
   - "Generative AI"
   - "UConn"
-featured: true
+aliases:
+  - "/teaching/2025-10-19-rag-explainer.html"
 draft: false
 ---
 

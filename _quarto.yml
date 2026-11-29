@@ -9,13 +9,12 @@ project:
     - "posts/*.md"
     - "posts/*.qmd"
     - "projects/*.md"
-    - "teaching/*.md"
     - "off-the-clock/*.md"
 
 website:
   title: "Christopher Daigle"
   site-url: "https://quantchris.com"
-  description: "Work, interests, and considered thoughts, mostly. Writing, projects, and teaching by Christopher Daigle."
+  description: "Work, interests, and considered thoughts, mostly. Writing and projects by Christopher Daigle."
   favicon: assets/images/favicon.svg
   image: assets/images/share-card.png
   open-graph: true
@@ -26,8 +25,6 @@ website:
         text: Writing
       - href: projects.qmd
         text: Projects
-      - href: teaching.qmd
-        text: Teaching
       - href: about.qmd
         text: About
     right:
