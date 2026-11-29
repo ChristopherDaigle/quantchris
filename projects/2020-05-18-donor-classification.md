@@ -8,6 +8,7 @@ categories:
   - "Python"
 aliases:
   - "/project/Donor-Classification/index.html"
+draft: false
 ---
 
 ## Summary

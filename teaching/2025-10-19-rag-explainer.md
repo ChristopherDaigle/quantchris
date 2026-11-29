@@ -5,6 +5,7 @@ description: "An interactive notebook for UConn MS Quantitative Economics studen
 categories:
   - "Generative AI"
   - "UConn"
+draft: false
 ---
 
 I put this notebook together for graduate students in UConn's MS in Quantitative Economics program. It builds a retrieval-augmented generation (RAG) system from scratch so students can see each piece instead of calling a framework.

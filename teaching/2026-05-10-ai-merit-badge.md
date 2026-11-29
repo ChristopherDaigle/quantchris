@@ -7,6 +7,7 @@ categories:
   - "Teaching"
 aliases:
   - "/blog/ai-merit-badge/index.html"
+draft: false
 ---
 
 AI merit badge for Scouting America Merit Badge Counselor

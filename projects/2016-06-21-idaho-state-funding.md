@@ -6,6 +6,7 @@ description: "Did Idaho's 2008 to 2013 cut in state K-12 funding show up in math
 categories:
   - "Econometrics"
   - "Education policy"
+draft: false
 ---
 
 From 2008 to 2013, Idaho cut state funding for K-12 education by about 17%, one of the largest cuts in the country. I wanted to know whether that cut showed up in student outcomes.

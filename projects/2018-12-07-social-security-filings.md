@@ -8,6 +8,7 @@ categories:
   - "R"
 aliases:
   - "/project/sup-ss-move/index.html"
+draft: false
 ---
 
 ## Summary

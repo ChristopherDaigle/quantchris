@@ -6,6 +6,7 @@ categories:
   - "Generative AI"
   - "UConn"
   - "Evaluation"
+draft: false
 ---
 
 This is the companion to the [RAG notebook](2025-10-19-rag-explainer.md): a three-week project for the same students, written as a checklist mentors can use to track progress. It runs on free and local tools, so cost is never a barrier to finishing.

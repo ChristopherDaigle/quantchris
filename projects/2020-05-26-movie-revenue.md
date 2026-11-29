@@ -7,9 +7,8 @@ categories:
   - Machine learning
   - Python
 group: current
-draft: true
+draft: false
 ---
-# TEST
 
 I wanted a media project and some practice pulling data from a public API, so I asked a simple question: is a movie's rating related to how much money it makes, and can either one be predicted from what's available before release?
 
@@ -22,8 +21,6 @@ I wanted a media project and some practice pulling data from a public API, so I 
 ## What came out
 
 Predicting exact revenue or exact rating went poorly. Predicting whether a film's revenue would land above that year's average worked much better, with test accuracy around 94%, though that number likely reflects some overfitting.
-
-### DOUBLE TEST
 
 ## Links
 

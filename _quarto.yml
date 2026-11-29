@@ -31,6 +31,8 @@ website:
       - href: about.qmd
         text: About
     right:
+      - href: off-the-clock.qmd
+        text: Off the Clock
       - href: resume.pdf
         text: Resume
       - icon: linkedin
