@@ -1,4 +1,5 @@
-// Interactive figures for posts/2026-11-29-is-it-possible-and-is-it-worth-it.md
+// Interactive figures for the "Is It Possible, and Is It Worth It?" series.
+// #fig-routing: routing explorer. #fig-designs (optional): designs compared across separation.
 // Plain script, loaded from the site itself after d3 and Plot (assets/vendor/observable).
 // Needs no 'unsafe-eval', so the page keeps the site's strict security policy.
 (function () {
@@ -55,14 +56,14 @@
     var wrongThru = (1 - a) - wrongRev;
     var ev = rightThru * V
       - wrongThru * p.k
-      + rightRev * (V - p.r)
+      + rightRev * ((1 - p.o) * (V - p.r) - p.o * (p.k + p.r))
       + wrongRev * (p.c * (V - p.f) - (1 - p.c) * (p.k + p.r))
       - p.b;
     var R = rightRev + wrongRev;
     return {
       t: t, R: R, ev: ev,
       errQueue: R > 1e-9 ? wrongRev / R : 0,
-      errOut: wrongThru + wrongRev * (1 - p.c)
+      errOut: wrongThru + wrongRev * (1 - p.c) + rightRev * p.o
     };
   }
 
@@ -103,7 +104,7 @@
   }
 
   // ---------- parameters and controls ----------
-  var defaults = { a: 0.8, d: 1.5, k: 3, s: 0.6, r: 0.15, f: 0.4, c: 0.9, kappa: 0.4, b: 0.05 };
+  var defaults = { a: 0.8, d: 1.5, k: 3, s: 0.6, r: 0.15, f: 0.4, c: 0.9, o: 0.02, kappa: 0.4, b: 0.05 };
   var p = Object.assign({}, defaults);
   var pct = d3.format(".0%"), num = d3.format(".2f");
 
@@ -120,7 +121,8 @@
       { key: "f", label: "Cost of fixing a wrong draft", min: 0, max: 1, step: 0.01, fmt: num }
     ]},
     { name: "The people", items: [
-      { key: "c", label: "Reviewer catch rate", min: 0, max: 1, step: 0.01, fmt: pct },
+      { key: "c", label: "Reviewer catch rate: wrong drafts caught", min: 0, max: 1, step: 0.01, fmt: pct },
+      { key: "o", label: "Overturn rate: correct drafts changed to wrong", min: 0, max: 0.2, step: 0.005, fmt: d3.format(".1%") },
       { key: "kappa", label: "Review capacity: share of items people can review", min: 0, max: 1, step: 0.01, fmt: pct }
     ]}
   ];
@@ -283,7 +285,7 @@
   function drawDesigns(hand) {
     var rows = [], seps = d3.range(0, 4.0001, 0.05);
     var auto = p.a * V - (1 - p.a) * p.k - p.b;
-    var all = p.a * (V - p.r) + (1 - p.a) * (p.c * (V - p.f) - (1 - p.c) * (p.k + p.r)) - p.b;
+    var all = p.a * ((1 - p.o) * (V - p.r) - p.o * (p.k + p.r)) + (1 - p.a) * (p.c * (V - p.f) - (1 - p.c) * (p.k + p.r)) - p.b;
     var allFeasible = p.kappa >= 0.999;
     seps.forEach(function (d) {
       var b = bestFeasible(curve(p, d), p.kappa, p, d);
