@@ -6,6 +6,7 @@ categories:
   - "Generative AI"
   - "Evaluation"
 featured: true
+start-order: 3
 in-progress: true
 draft: false
 ---

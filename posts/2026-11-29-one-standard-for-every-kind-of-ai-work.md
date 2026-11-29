@@ -5,7 +5,6 @@ description: "Traditional models, language models, and agents raise the same que
 categories:
   - "Standards"
   - "Evaluation"
-featured: true
 in-progress: true
 draft: false
 ---

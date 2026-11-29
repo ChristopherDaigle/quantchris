@@ -10,7 +10,7 @@ listing:
     image-height: 140px
     max-items: 3
     fields: [image, title, description]
-    sort: ["date desc", "title"]
+    sort: ["start-order", "date desc"]
     sort-ui: false
     filter-ui: false
   - id: writing

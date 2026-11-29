@@ -20,7 +20,7 @@ Name new files `YYYY-MM-DD-short-title.md`. Notebooks (`.ipynb`) and `.qmd` file
 
 ## Home page
 
-- **Start here** shows up to three entries marked `featured: true` (the "Feature in Start here" switch in Pages CMS). Keep three switched on.
+- **Start here** shows up to three entries marked `featured: true` (the "Feature in Start here" switch in Pages CMS). Keep three switched on, and set "Position in Start here" (`start-order`: 1, 2, 3) to choose their order.
 - Below it, Writing and Projects show their newest entries that aren't already featured, and Off the Clock shows its four shelves. The home page shows no dates.
 - A post marked `in-progress: true` ("Working draft" in Pages CMS) is published with a note at the top saying it may change. Switch it off when the piece is final.
 - An `image` becomes the entry's card. Without one, the card gets a colored tile for its section or shelf.

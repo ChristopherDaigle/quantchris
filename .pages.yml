@@ -19,6 +19,7 @@ content:
       - { name: description, label: One-line teaser, type: string }
       - { name: image, label: Image (card and cover art), type: image }
       - { name: featured, label: Feature in "Start here" on the home page, type: boolean, default: false }
+      - { name: start-order, label: Position in "Start here" (1 is first), type: number }
       - { name: in-progress, label: Working draft (published with a note at the top), type: boolean, default: false }
       - { name: categories, label: Categories, type: string, list: true }
       - { name: aliases, label: Old addresses (leave as is), type: string, list: true }
@@ -66,6 +67,7 @@ content:
       - { name: description, label: One-line teaser, type: string }
       - { name: image, label: Image (card and cover art), type: image }
       - { name: featured, label: Feature in "Start here" on the home page, type: boolean, default: false }
+      - { name: start-order, label: Position in "Start here" (1 is first), type: number }
       - { name: in-progress, label: Working draft (published with a note at the top), type: boolean, default: false }
       - { name: categories, label: Categories, type: string, list: true }
       - name: group
