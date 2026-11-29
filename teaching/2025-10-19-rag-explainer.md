@@ -5,6 +5,7 @@ description: "An interactive notebook for UConn MS Quantitative Economics studen
 categories:
   - "Generative AI"
   - "UConn"
+featured: true
 draft: false
 ---
 

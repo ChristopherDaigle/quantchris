@@ -54,6 +54,8 @@ format:
     theme:
       light: [cosmo, styles.scss]
     include-in-header: _includes/head.html
+    template-partials:
+      - _partials/metadata.html
     toc: true
     toc-depth: 3
     toc-title: "On this page"
@@ -71,3 +73,6 @@ format:
 
 execute:
   freeze: auto
+
+filters:
+  - _filters/site.lua

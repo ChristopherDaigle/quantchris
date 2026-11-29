@@ -2,34 +2,93 @@
 pagetitle: "Christopher Daigle"
 toc: false
 listing:
-  - id: recent
-    contents:
-      - "posts/*.md"
-      - "teaching/*.md"
+  - id: start
+    contents: ["posts/*.md", "projects/*.md", "teaching/*.md"]
+    include: {featured: true}
+    type: grid
+    grid-columns: 3
+    image-height: 140px
+    max-items: 3
+    fields: [image, title, description]
     sort: "date desc"
+    sort-ui: false
+    filter-ui: false
+  - id: writing
+    contents: "posts/*.md"
+    exclude: {featured: true}
+    type: default
+    max-items: 3
+    fields: [title, description]
+    sort: "date desc"
+    sort-ui: false
+    filter-ui: false
+  - id: projects
+    contents: "projects/*.md"
+    include: {group: "current"}
+    exclude: {featured: true}
+    type: default
+    max-items: 3
+    fields: [title, description]
+    sort: "date desc"
+    sort-ui: false
+    filter-ui: false
+  - id: teaching
+    contents: "teaching/*.md"
+    exclude: {featured: true}
+    type: default
+    max-items: 3
+    fields: [title, description]
+    sort: "date desc"
+    sort-ui: false
+    filter-ui: false
+  - id: offclock
+    contents: "off-the-clock/*.md"
     type: default
     max-items: 5
-    fields: [date, title, description]
-    date-format: "MMMM YYYY"
+    fields: [image, title, categories]
+    image-placeholder: assets/images/tile.svg
+    sort: "date desc"
     sort-ui: false
     filter-ui: false
 ---
 
-::: {.tagline}
-Work, interests, and considered thoughts, mostly.
-:::
+:::: {.home-hero}
+![](assets/images/christopher-daigle.jpg){.hero-photo fig-alt="Christopher Daigle"}
 
-::: {.home-intro}
+::: {.hero-text}
+[Work, interests, and considered thoughts, mostly.]{.tagline}
+
 I'm Christopher Daigle. I build AI systems and the organizations behind them, mostly in insurance. I came to it through the math, and the engineering is what turns that math into something people can use. Both matter to me. What ends up here is whatever I find interesting or useful.
 :::
+::::
 
-## Recent writing {.home-section}
+## Start here {.home-section}
 
-::: {#recent}
+::: {#start}
 :::
 
-[All writing →](writing.qmd)
-
-::: {.quiet-door}
-There's a less serious side to this site, too: [Off the Clock →](off-the-clock.qmd)
+::::: {.home-index}
+:::: {.index-col}
+### Writing
+::: {#writing}
 :::
+[All writing →](writing.qmd){.more}
+
+### Teaching
+::: {#teaching}
+:::
+[All teaching →](teaching.qmd){.more}
+::::
+
+:::: {.index-col}
+### Projects
+::: {#projects}
+:::
+[All projects →](projects.qmd){.more}
+
+### Off the Clock
+::: {#offclock}
+:::
+[Screen, sound, books, and thoughts →](off-the-clock.qmd){.more}
+::::
+:::::

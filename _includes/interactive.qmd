@@ -1,0 +1,16 @@
+<!-- Interactive charts, loaded from the site itself (no outside servers).
+     Use on a page that also sets `interactive: true` in its front matter,
+     by including this file near the top (see README, "Interactive pages").
+     Libraries: assets/vendor/observable (checksums checked against npm). -->
+
+```{ojs}
+//| echo: false
+//| output: false
+siteRequire = require.alias({
+  "d3@7.8.5/dist/d3.min.js": "/assets/vendor/observable/d3-7.8.5.min.js",
+  "htl@0.3.1/dist/htl.min.js": "/assets/vendor/observable/htl-0.3.1.min.js"
+})
+d3 = siteRequire("d3@7.8.5/dist/d3.min.js")
+Plot = siteRequire("/assets/vendor/observable/plot-0.6.11.umd.min.js")
+Inputs = siteRequire("/assets/vendor/observable/inputs-0.10.6.min.js")
+```

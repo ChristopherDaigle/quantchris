@@ -7,6 +7,7 @@ categories:
   - Machine learning
   - Python
 group: current
+featured: true
 draft: false
 ---
 

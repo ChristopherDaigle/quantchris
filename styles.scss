@@ -37,20 +37,77 @@ hr { opacity: 0.25; }
 .nav-footer a { color: #6b665e; }
 
 // Home page
-.home-intro { max-width: 40rem; font-size: 1.15rem; margin: 1rem 0 2.5rem; }
-.home-section { margin-top: 2.5rem; }
+.home-hero { display: flex; gap: 1.75rem; align-items: center; margin: 1.25rem 0 0.5rem; }
+.home-hero > p { flex: 0 0 140px; margin: 0; }
+.home-hero img.hero-photo { width: 140px; height: 140px; max-width: none; border-radius: 50%; object-fit: cover; }
+.hero-text { font-size: 1.12rem; }
+.hero-text p { margin-bottom: 0.6rem; }
+.hero-text .tagline { display: block; margin: 0 0 0.4rem; }
+@media (max-width: 575px) {
+  .home-hero { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .home-hero > p { flex-basis: auto; }
+}
+.home-section { margin-top: 2.25rem; }
+.more { font-family: $font-family-sans-serif; font-size: 0.9rem; }
+.home-index { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; margin-top: 1.5rem; }
+.home-index h3 { font-size: 1.2rem; border-bottom: 1px solid #e4e0d8; padding-bottom: 0.35rem; margin: 1.75rem 0 0.75rem; }
+.home-index .quarto-listing-default .quarto-post { margin-bottom: 0.6rem; padding-bottom: 0.6rem; }
+.home-index .listing-title { font-size: 1.02rem !important; }
+.home-index .listing-description { font-size: 0.92rem; color: #55514a; }
+.home-index .listing-description p { margin-bottom: 0; }
+.home-index .card-title { font-size: 0.85rem; }
+@media (max-width: 767px) { .home-index { grid-template-columns: 1fr; } }
 .quiet-door { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #e4e0d8; color: #6b665e; }
 .quiet-door a { color: #6b665e; text-decoration: underline; }
 
-// Listings: date on the left, title and teaser on the right
-.quarto-listing-default .quarto-post { display: grid !important; grid-template-columns: 8rem 1fr; gap: 1.25rem; padding-bottom: 1.1rem; margin-bottom: 1.1rem; }
-.quarto-listing-default .quarto-post .metadata { order: -1; padding-top: 0.4rem; font-size: 0.85rem; color: #6b665e; }
-.quarto-listing-default .quarto-post .metadata a { color: #6b665e; }
-.quarto-listing-default .quarto-post .listing-title { font-size: 1.25rem; margin-bottom: 0.25rem; }
+// Listings: title first; the date is a quiet note underneath, not a headline
+.quarto-listing-default .quarto-post { display: flex !important; flex-direction: column; gap: 0.15rem; padding-bottom: 1rem; margin-bottom: 1rem; }
+.quarto-listing-default .quarto-post .body { order: 1; }
+.quarto-listing-default .quarto-post .metadata { order: 2; font-family: $font-family-sans-serif; font-size: 0.8rem; color: #8a857c; }
+.quarto-listing-default .quarto-post .metadata a { color: #8a857c; }
+.quarto-listing-default .quarto-post .listing-title { font-size: 1.2rem; margin-bottom: 0.2rem; }
 .quarto-listing-default .quarto-post .listing-description p { margin-bottom: 0; }
-@media (max-width: 575px) {
-  .quarto-listing-default .quarto-post { grid-template-columns: 1fr; gap: 0.2rem; }
+.quarto-listing-default .quarto-post .listing-categories { margin-top: 0.2rem; }
+
+// Cards without an image get a colored tile, tinted by section or shelf
+.listing-item-img-placeholder { background: #d9d3c7; position: relative; }
+.listing-item-img-placeholder::after {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: $font-family-sans-serif; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.85);
 }
+a[href*="posts/"] .listing-item-img-placeholder { background: #4d5b6a; }
+a[href*="posts/"] .listing-item-img-placeholder::after { content: "Writing"; }
+a[href*="projects/"] .listing-item-img-placeholder { background: #8a4b1f; }
+a[href*="projects/"] .listing-item-img-placeholder::after { content: "Project"; }
+a[href*="teaching/"] .listing-item-img-placeholder { background: #3f5a4a; }
+a[href*="teaching/"] .listing-item-img-placeholder::after { content: "Teaching"; }
+#listing-screen .listing-item-img-placeholder { background: #3d4a5c; }
+#listing-sound .listing-item-img-placeholder { background: #2f3b33; }
+#listing-books .listing-item-img-placeholder { background: #6e5a3e; }
+#listing-thoughts .listing-item-img-placeholder { background: #6b665e; }
+// Home: Off the Clock as a compact list, small cover on the left
+#listing-offclock .quarto-post { flex-direction: row !important; align-items: center; gap: 0.9rem; margin-bottom: 0.6rem; padding-bottom: 0.6rem; }
+#listing-offclock .thumbnail { order: 0; flex: 0 0 56px; width: 56px; height: 56px; background: #6b665e; border-radius: 3px; overflow: hidden; }
+#listing-offclock .thumbnail p { margin: 0; }
+#listing-offclock .thumbnail img { width: 56px; height: 56px; object-fit: cover; display: block; }
+#listing-offclock .body { order: 1; }
+#listing-offclock .metadata { display: none; }
+#listing-offclock .listing-title { margin-bottom: 0.1rem !important; }
+.home-index .listing-category { pointer-events: none; border: none; padding: 0; font-family: $font-family-sans-serif; font-size: 0.78rem; color: #8a857c; text-transform: none; }
+#listing-offclock [data-categories="U2NyZWVu"] .thumbnail { background: #3d4a5c; }
+#listing-offclock [data-categories="U291bmQ="] .thumbnail { background: #2f3b33; }
+#listing-offclock [data-categories="Qm9va3M="] .thumbnail { background: #6e5a3e; }
+#listing-offclock [data-categories="VGhvdWdodHM="] .thumbnail { background: #6b665e; }
+.quarto-grid-item img.card-img-top, .quarto-grid-item .card-img-top img { object-fit: cover; }
+
+// Off the Clock: shelves as tabs, so no shelf crowds out the others
+.shelves .nav-tabs { font-family: $font-family-sans-serif; border-bottom-color: #e4e0d8; }
+.shelves .nav-tabs .nav-link { color: #55514a; }
+.shelves .nav-tabs .nav-link.active { color: #8a4b1f; background: transparent; border-color: #e4e0d8 #e4e0d8 #fbfaf7; }
+.shelves .tab-content { border: none; padding: 1rem 0 0; }
+.shelf-note { display: block; color: #6b665e; margin-bottom: 1rem; }
+.shelves .listing-no-matching { color: #8a857c; font-style: italic; }
+.source-link { margin-top: 2rem; font-family: $font-family-sans-serif; font-size: 0.9rem; color: #6b665e; }
 
 // About page
 .about-photo { float: right; width: 190px; height: 190px; border-radius: 50%; object-fit: cover; margin: 0.3rem 0 1rem 1.5rem; }
@@ -75,3 +132,5 @@ hr { opacity: 0.25; }
 @media (max-width: 767px) {
   .resume-embed { display: none; }
 }
+.home-index .quarto-listing { padding-bottom: 0; }
+.home-index .quarto-post:last-child { margin-bottom: 0.4rem !important; border-bottom: none; }

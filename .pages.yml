@@ -1,6 +1,6 @@
 media:
-  input: assets/images
-  output: assets/images
+  input: assets/images/uploads
+  output: /assets/images/uploads
 
 content:
   - name: writing
@@ -17,6 +17,8 @@ content:
       - { name: title, label: Title, type: string, required: true }
       - { name: date, label: Date, type: date, required: true }
       - { name: description, label: One-line teaser, type: string }
+      - { name: image, label: Image (card and cover art), type: image }
+      - { name: featured, label: Feature in "Start here" on the home page, type: boolean, default: false }
       - { name: categories, label: Categories, type: string, list: true }
       - { name: aliases, label: Old addresses (leave as is), type: string, list: true }
       - { name: draft, label: Draft (hidden from the site), type: boolean, default: true }
@@ -35,6 +37,8 @@ content:
       - { name: title, label: Title, type: string, required: true }
       - { name: date, label: Date, type: date, required: true }
       - { name: description, label: One-line teaser, type: string }
+      - { name: image, label: Image (card and cover art), type: image }
+      - { name: featured, label: Feature in "Start here" on the home page, type: boolean, default: false }
       - { name: categories, label: Categories, type: string, list: true }
       - { name: aliases, label: Old addresses (leave as is), type: string, list: true }
       - { name: draft, label: Draft (hidden from the site), type: boolean, default: true }
@@ -54,12 +58,14 @@ content:
       - { name: title, label: Title, type: string, required: true }
       - { name: date, label: Date, type: date, required: true }
       - { name: description, label: One-line teaser, type: string }
+      - { name: image, label: Image (card and cover art), type: image }
+      - { name: source-link, label: Where to find it (optional https link), type: string }
       - name: categories
         label: Shelf
         type: select
         list: true
         options:
-          values: [Screen, Sound, Page, Thoughts]
+          values: [Screen, Sound, Books, Thoughts]
       - { name: aliases, label: Old addresses (leave as is), type: string, list: true }
       - { name: draft, label: Draft (hidden from the site), type: boolean, default: true }
       - { name: body, label: Body, type: rich-text, options: { format: markdown } }
@@ -77,6 +83,8 @@ content:
       - { name: title, label: Title, type: string, required: true }
       - { name: date, label: Date, type: date, required: true }
       - { name: description, label: One-line teaser, type: string }
+      - { name: image, label: Image (card and cover art), type: image }
+      - { name: featured, label: Feature in "Start here" on the home page, type: boolean, default: false }
       - { name: categories, label: Categories, type: string, list: true }
       - name: group
         label: Group

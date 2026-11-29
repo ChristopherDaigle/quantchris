@@ -2,22 +2,73 @@
 title: "Off the Clock"
 toc: false
 listing:
-  contents: "off-the-clock/*.md"
-  sort: "date desc"
-  type: default
-  fields: [date, title, description, categories]
-  date-format: "MMMM D, YYYY"
-  categories: false  # switch to true once a few pieces are published
-  feed: true
-  sort-ui: false
-  filter-ui: false
+  - id: screen
+    contents: "off-the-clock/*.md"
+    include: {categories: "Screen"}
+    type: grid
+    grid-columns: 4
+    image-height: 170px
+    fields: [image, title, description]
+    sort: "date desc"
+    sort-ui: false
+    filter-ui: false
+    feed: true
+  - id: sound
+    contents: "off-the-clock/*.md"
+    include: {categories: "Sound"}
+    type: grid
+    grid-columns: 4
+    image-height: 170px
+    fields: [image, title, description]
+    sort: "date desc"
+    sort-ui: false
+    filter-ui: false
+  - id: books
+    contents: "off-the-clock/*.md"
+    include: {categories: "Books"}
+    type: grid
+    grid-columns: 4
+    image-height: 170px
+    fields: [image, title, description]
+    sort: "date desc"
+    sort-ui: false
+    filter-ui: false
+  - id: thoughts
+    contents: "off-the-clock/*.md"
+    include: {categories: "Thoughts"}
+    type: grid
+    grid-columns: 4
+    image-height: 170px
+    fields: [image, title, description]
+    sort: "date desc"
+    sort-ui: false
+    filter-ui: false
 ---
 
-Screen, sound, page, and whatever else is on my mind.
+Screen, sound, books, and whatever else is on my mind.
 
-Nothing is published here yet. A preview of what I expect to write about:
+::::: {.panel-tabset .shelves}
+## Screen
+[Classic and international film, with a soft spot for noir.]{.shelf-note}
 
-- **Screen:** classic and international film, with a soft spot for noir
-- **Sound:** old-time radio detective shows, and music from heavy to experimental
-- **Page:** contemporary literary fiction, and the occasional science fiction classic
-- **Thoughts:** whatever doesn't fit on the other three shelves
+::: {#screen}
+:::
+
+## Sound
+[Old-time radio detective shows, and music from heavy to experimental.]{.shelf-note}
+
+::: {#sound}
+:::
+
+## Books
+[Contemporary literary fiction, and the occasional science fiction classic.]{.shelf-note}
+
+::: {#books}
+:::
+
+## Thoughts
+[Whatever doesn't fit on the other three shelves.]{.shelf-note}
+
+::: {#thoughts}
+:::
+:::::

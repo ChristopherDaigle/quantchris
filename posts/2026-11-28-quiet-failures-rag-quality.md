@@ -5,6 +5,7 @@ description: "The costliest failures in retrieval-augmented generation never thr
 categories:
   - "Generative AI"
   - "Evaluation"
+featured: true
 draft: true
 ---
 
