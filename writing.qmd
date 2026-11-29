@@ -2,19 +2,41 @@
 title: "Writing"
 toc: false
 listing:
-  contents: "posts/*.md"
-  sort: "date desc"
-  type: default
-  fields: [date, title, description, categories]
-  date-format: "MMMM D, YYYY"
-  categories: true
-  feed: true
-  sort-ui: false
-  filter-ui: false
+  - id: essays
+    contents: "posts/*.md"
+    exclude: {explainer: true}
+    sort: "date desc"
+    type: default
+    fields: [date, title, description, categories]
+    date-format: "MMMM D, YYYY"
+    categories: false
+    feed: true
+    sort-ui: false
+    filter-ui: false
+  - id: explainers
+    contents: "posts/*.md"
+    include: {explainer: true}
+    sort: "date"
+    type: default
+    fields: [date, title, description]
+    date-format: "YYYY"
+    sort-ui: false
+    filter-ui: false
 aliases:
+  - /teaching.html
   - /posts/index.html
   - /categories/index.html
   - /year-archive/index.html
 ---
 
-Essays and notes: what I think, and why.
+Essays, notes, and explainers: what I think, and how things work.
+
+::: {#essays}
+:::
+
+## Explainers
+
+Notebooks and guides that walk through a method from the ground up.
+
+::: {#explainers}
+:::

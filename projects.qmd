@@ -1,58 +1,26 @@
 ---
 title: "Projects"
 toc: false
-aliases:
-  - /teaching.html
 listing:
   - id: projects
     contents: "projects/*.md"
     include:
       group: current
-    sort: "date desc"
+    sort: ["position", "date desc"]
     type: default
     fields: [date, title, description]
-    date-format: "YYYY"
-    sort-ui: false
-    filter-ui: false
-  - id: explainers
-    contents: "projects/*.md"
-    include:
-      group: explainers
-    sort: "date"
-    type: default
-    fields: [date, title, description]
-    date-format: "YYYY"
-    sort-ui: false
-    filter-ui: false
-  - id: earlier
-    contents: "projects/*.md"
-    include:
-      group: earlier
-    sort: "date desc"
-    type: table
-    fields: [date, title]
     date-format: "YYYY"
     sort-ui: false
     filter-ui: false
 ---
 
-Research, analysis, and things I've built, plus a few explainers.
+Research, analysis, and things I've built.
 
 ::: {#projects}
 :::
 
-## Explainers
-
-Notebooks and guides that walk through a method from the ground up.
-
-::: {#explainers}
-:::
-
 ## Earlier work
 
-Course projects and small packages from earlier years, kept here for the record.
-
-::: {#earlier}
-:::
+A small package from earlier years, kept here for the record.
 
 - [daigle-dist](https://pypi.org/project/daigle-dist/), a small Python package for Gaussian and binomial distributions (2020)

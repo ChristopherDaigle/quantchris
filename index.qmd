@@ -15,21 +15,21 @@ listing:
     filter-ui: false
   - id: writing
     contents: "posts/*.md"
-    exclude: {featured: true}
+    exclude: {featured: true, in-progress: true, home: false}
     type: default
-    max-items: 4
+    max-items: 3
     fields: [title, description]
-    sort: "date desc"
+    sort: ["position", "date desc"]
     sort-ui: false
     filter-ui: false
   - id: projects
     contents: "projects/*.md"
     include: {group: "current"}
-    exclude: {featured: true}
+    exclude: {featured: true, in-progress: true, home: false}
     type: default
     max-items: 3
     fields: [title, description]
-    sort: "date desc"
+    sort: ["position", "date desc"]
     sort-ui: false
     filter-ui: false
 ---
@@ -62,15 +62,18 @@ I'm Christopher Daigle. I build AI systems and the organizations behind them, mo
 ::: {#projects}
 :::
 [All projects →](projects.qmd){.more}
+::::
+:::::
 
+:::: {.offclock-band}
 ### Off the Clock
 [Film, radio, music, books, and the odd stray thought.]{.index-note}
 
-::: {.shelf-tiles}
+::: {.shelf-tiles .band-tiles}
 [<i class="bi bi-eye" aria-hidden="true"></i><span>Seen</span>](off-the-clock.qmd#seen){.shelf-tile .tile-seen}
 [<i class="bi bi-ear" aria-hidden="true"></i><span>Heard</span>](off-the-clock.qmd#heard){.shelf-tile .tile-heard}
 [<i class="bi bi-book" aria-hidden="true"></i><span>Read</span>](off-the-clock.qmd#read){.shelf-tile .tile-read}
 [<i class="bi bi-chat-left-dots" aria-hidden="true"></i><span>Thought</span>](off-the-clock.qmd#thought){.shelf-tile .tile-thought}
 :::
+
 ::::
-:::::

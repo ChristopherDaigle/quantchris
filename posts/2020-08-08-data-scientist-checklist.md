@@ -7,6 +7,7 @@ categories:
   - "Careers"
 aliases:
   - "/blog/Data-Scientist-Mentorship/index.html"
+position: 1
 draft: false
 ---
 

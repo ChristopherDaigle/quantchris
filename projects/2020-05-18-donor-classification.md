@@ -1,8 +1,9 @@
 ---
 title: "Donor Classification"
 date: "2020-05-18"
-group: "earlier"
-description: "Supervised learning course project: classifying likely donors from census income data."
+group: "current"
+position: 2
+description: "Predicting likely donors from census income data: seven supervised models compared, then tuned for precision."
 categories:
   - "Course project"
   - "Python"
@@ -12,7 +13,7 @@ draft: false
 ---
 
 ## Summary
-In this project, I help CharityML maximize the likelihood of receiving donations through constructing a model that predicts if a person receives income exceeding 50k/yr; a level known to indicate being a good candidate for donations.
+In this project, I help CharityML maximize the likelihood of receiving donations through constructing a model that predicts if a person receives income exceeding 50k/yr; a level known to indicate being a good candidate for donations. It was the supervised learning project in Udacity's Introduction to Machine Learning program.
 
 * [Project folder on GitHub](https://github.com/ChristopherDaigle/Udacity/tree/master/IntroductionToMachineLearningProgram/Part2_SupervisedLearning/Project)
 
@@ -37,7 +38,7 @@ In this project, I help CharityML maximize the likelihood of receiving donations
 * F-0.5 Score: 76.05% (high precision model)
 
 ## Technologies
-`Python` inside of an `IPython Notebook` and published with `Reveal.js`<br>
+`Python` in a Jupyter notebook<br>
 Employed libraries:
 * [Pandas](https://pandas.pydata.org/docs/#)`==1.0.1`
 * [Numpy](https://numpy.org/doc/1.18/)`==1.18.1`

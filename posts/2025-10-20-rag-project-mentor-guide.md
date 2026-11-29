@@ -1,6 +1,6 @@
 ---
 title: "A Three-Week RAG Project: Mentor Guide"
-group: "explainers"
+explainer: true
 date: "2025-10-20"
 description: "A week-by-week checklist for mentors guiding UConn MSQE students from a working RAG system to an evaluated one, with a cost analysis at the end."
 categories:
@@ -8,7 +8,9 @@ categories:
   - "UConn"
   - "Evaluation"
 aliases:
+  - "/projects/2025-10-20-rag-project-mentor-guide.html"
   - "/teaching/2025-10-20-rag-project-mentor-guide.html"
+home: false
 draft: false
 ---
 

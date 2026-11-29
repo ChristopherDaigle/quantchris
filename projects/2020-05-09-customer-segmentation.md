@@ -1,8 +1,9 @@
 ---
 title: "Customer Segmentation"
 date: "2020-05-09"
-group: "earlier"
-description: "Unsupervised learning course project: PCA and k-means segmentation of a customer base."
+group: "current"
+position: 4
+description: "Finding the core customer segments of a mail-order company with principal component analysis and k-means."
 categories:
   - "Course project"
   - "Python"
@@ -12,7 +13,7 @@ draft: false
 ---
 
 ## Summary
-In this project, I identify segments of the population that form the core customer base for a mail-order sales company in Germany, [Bertelsmann Arvato Analytics](https://www.bertelsmann.com/).
+In this project, I identify segments of the population that form the core customer base for a mail-order sales company in Germany, [Bertelsmann Arvato Analytics](https://www.bertelsmann.com/). It was the unsupervised learning project in Udacity's Introduction to Machine Learning program.
 
 * [Unpolished Draft](https://github.com/ChristopherDaigle/Udacity/blob/master/IntroductionToMachineLearningProgram/Part4_UnsupervisedLearning/Project/Identify_Customer_Segments.ipynb)
 ---
@@ -24,5 +25,5 @@ In this project, I identify segments of the population that form the core custom
 ---
 
 ## Technologies
-`Python` inside of a `Jupyter Notebook` and published with `Reveal.js`
+`Python` in a Jupyter notebook
 Employed libraries:

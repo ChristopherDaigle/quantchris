@@ -2,6 +2,7 @@
 title: "Predicting Movements in Social Security Filings"
 date: "2018-12-07"
 group: "current"
+position: 3
 description: "Econometric and machine learning models of month-to-month changes in Social Security retirement recipients, in R."
 categories:
   - "Econometrics"
