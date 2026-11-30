@@ -14,23 +14,24 @@ These notes are the long version of [Is It Possible, and Is It Worth It?](2026-1
 
 ## The example
 
-A subscription company's support team handles 60,000 refund and dispute requests a year. An agent reads the account, decides, and writes the reply.
+A subscription company's support team handles 100,000 refund and dispute requests a year. A support rep, a person on that team, reads the account, decides, and writes the reply. A model can draft the decision and the reply instead, for a rep to check or for sending straight out.
 
 | Input | Value |
 |---|---|
-| Value of a correct decision ($v$) | $9.60, what one costs to handle by hand today |
-| Cost of handling a request by hand ($s$) | $9.60: 12 minutes at $48 an hour |
-| Cost of confirming a good draft ($r$) | $2.40: 3 minutes |
-| Cost of fixing a bad draft ($f$) | $6.40: 8 minutes |
-| Cost of a wrong decision that reaches a customer ($k$) | $60, averaged over wrong refunds and wrong denials |
-| Running cost per request ($b$) | $0.30 |
-| How often the model is right ($a$) | 85% |
+| Value of a correct decision ($v$) | $10, what one costs to handle by hand today |
+| Cost of handling a request by hand ($s$) | $10: 12 minutes at $50 an hour |
+| Cost of a rep confirming a good draft ($r$) | $2.50: 3 minutes |
+| Cost of a rep fixing a bad draft ($f$) | $5: 6 minutes |
+| Cost of a wrong decision that reaches a customer ($k$) | $50, averaged over wrong refunds and wrong denials |
+| Running cost per request ($b$) | $0.50 |
+| How often the model is right ($a$) | 80% |
 | How well its confidence separates right from wrong ($\delta$) | 1.5 |
-| Share of bad drafts checkers catch ($c$) | 90% |
-| Share of good drafts checkers break ($o$) | 2% |
-| Share of requests agents can check ($\kappa$) | 40% |
+| Share of bad drafts reviewers catch ($c$) | 90% |
+| Share of good drafts reviewers break ($o$) | 2% |
+| Share of requests reps can check ($\kappa$) | 40% |
+| Cost and time to build ($B$, $T$) | $200,000 and four months |
 
-Setting $v = s$ means a correct decision is worth what it costs to make today, so handling everything by hand nets zero and every other design is measured as savings. The [workbook](/assets/files/worthit-workbook.xlsx) and the [Python package](https://github.com/ChristopherDaigle/worthit) reproduce every number here.
+Setting $v = s$ means a correct decision is worth what it costs to make today, so handling everything by hand nets zero and every other design is measured as savings. Throughout, "rep" and "reviewer" mean people; the model is always "the model." The [workbook](/assets/files/worthit-workbook.xlsx) and the [Python package](https://github.com/ChristopherDaigle/worthit) reproduce every number here.
 
 One principle runs through all of it: **the depth of the checking should match what a wrong outcome costs.** Bank regulators put the same idea at the center of their model risk guidance, which ties the rigor of oversight to a model's materiality (Board of Governors of the Federal Reserve System and OCC, 2026).
 
@@ -42,12 +43,14 @@ The usual feasibility question is "can we build a model that's accurate?", with 
 
 The required performance comes from the economics in the next section, and it is often lower than people expect. A model that runs on its own has to be right often enough that its errors cost less than the work it replaces. A model whose output a person reviews only has to make the review cheaper than starting from scratch. Those two bars can be far apart, so "accurate enough" always needs a second half: accurate enough for which design?
 
+Start from the simplest version that could work: a written rule, or an off-the-shelf model given the policy and nothing else. Measure it against the bar on recent work. If it clears the bar, the answer is yes, and there is a fair case for using it as it is. If it falls short, the gap is what a custom build has to close, and the two checks below on agreement and learning curves say whether closing it is realistic.
+
 How much to spend finding out is its own decision. Howard (1966) defined the value of information as the difference between the best decision made with it and the best made without it. A feasibility study, a labeling exercise, and a pilot are all information. They are worth paying for when the answer could change the decision and being wrong would be expensive, and not otherwise.
 
 #### Checks
 
 1. **Derive the bar from the economics.** Before modeling, write down the break-even performance for each design under consideration: full automation, review of everything, review of some items. Rough numbers are fine. The point is to have a target before there is a result to rationalize.
-2. **Measure the current process.** What does it achieve, and at what cost? A model has to beat that, not zero. Include the simplest rule anyone could write; sometimes it delivers most of the gain.
+2. **Measure the current process and the simplest version.** What does today's process achieve, and at what cost? A model has to beat that, not zero. Then run a written rule or an off-the-shelf model against the same work. If it clears the bar, consider using it; if not, the gap is what the build must close.
 3. **Find the ceiling.** Have two qualified people label the same sample independently and see how often they agree. Labels carry that disagreement, and no evaluation against them can show performance much beyond it.
 4. **Draw a learning curve.** Train on growing slices of the data and plot error against the amount of data. Test error falls toward a floor as the data grows (Cortes et al., 1993). Where the curve flattens says whether more data would help or the signal has run out.
 5. **Spend on checking what the information is worth.** Estimate what a pilot could change. If the project is cheap, or no plausible result would change the decision, skip the study and decide. If being wrong would be expensive, the pilot is worth paying for.
@@ -55,7 +58,7 @@ How much to spend finding out is its own decision. Howard (1966) defined the val
 ::: {.callout-note collapse="true"}
 ### The math: break-even performance and the value of a pilot
 
-Money is in dollars. Let $v$ be the value of a correct output ($9.60 for the refund team, what a request costs to handle by hand), $a$ be the model's accuracy, $k$ the cost of an error that reaches the outcome, $s$ the cost of a person doing an item from scratch, $b$ the per-item cost of building and running the system, $r$ the cost of confirming a correct draft, and $f$ the cost of fixing a wrong one, with $r \le f \le s$.
+Money is in dollars. Let $v$ be the value of a correct output ($10 for the refund team, what a request costs to handle by hand), $a$ be the model's accuracy, $k$ the cost of an error that reaches the outcome, $s$ the cost of a person doing an item from scratch, $b$ the per-item cost of building and running the system, $r$ the cost of confirming a correct draft, and $f$ the cost of fixing a wrong one, with $r \le f \le s$.
 
 **Full automation** is worth $a v - (1 - a) k - b$ per item, against $v - s$ by hand. It breaks even at
 
@@ -63,7 +66,7 @@ $$a^* = 1 - \frac{s - b}{v + k}.$$
 
 The more an error costs, the closer $a^*$ gets to 1.
 
-**In practice:** for the refund team, $a^* = 1 - (9.60 - 0.30)/(9.60 + 60) \approx 0.87$. Left alone, the model has to be right 87% of the time. At 85% it loses about $68,400 a year.
+**In practice:** for the refund team, $a^* = 1 - (10 - 0.50)/(10 + 50) \approx 0.84$. Left alone, the model has to be right 84% of the time. At 80% it loses about $250,000 a year.
 
 **Review of every item**, assuming review catches every error and never breaks a correct output (both relaxed in the next section), costs $a r + (1 - a) f + b$ per item against $s$ by hand. It breaks even at
 
@@ -71,7 +74,7 @@ $$a^* = 1 - \frac{s - b - r}{f - r}.$$
 
 If fixing a wrong draft costs less than starting from scratch ($f + b \le s$), this is at or below zero: any accuracy pays. That is the precise sense in which the output doesn't have to be right to be worth having.
 
-**In practice:** $1 - (9.60 - 0.30 - 2.40)/(6.40 - 2.40) \approx -0.73$. Below zero: with an agent checking every draft, any accuracy pays, because fixing a draft ($6.40) costs less than handling the request from scratch ($9.60).
+**In practice:** $1 - (10 - 0.50 - 2.50)/(5 - 2.50) = -1.8$. Below zero: with a rep checking every draft, any accuracy pays, because fixing a draft ($5) costs less than handling the request from scratch ($10).
 
 **The value of a pilot.** Suppose building pays $G$ if it works, with probability $p$, and loses $L$ if it doesn't. Building without more information is worth $\max(0,\ pG - (1 - p)L)$. Knowing the answer in advance lets you build only when it works, worth $pG$. The difference, the expected value of perfect information, simplifies to
 
@@ -79,7 +82,7 @@ $$\text{EVPI} = \min\big(pG,\ (1 - p)L\big).$$
 
 No pilot is worth more than this, and an imperfect pilot is worth less.
 
-**In practice:** suppose the refund project has a 70% chance of saving $300,000 a year and a 30% chance of losing $70,000. Then $\text{EVPI} = \min(0.7 \times 300{,}000,\ 0.3 \times 70{,}000) = 21{,}000$. No pilot is worth more than $21,000; one that would cost $50,000 should be skipped in favor of deciding.
+**In practice:** suppose the refund project has a 70% chance of saving $500,000 a year and a 30% chance of losing $250,000. Then $\text{EVPI} = \min(0.7 \times 500{,}000,\ 0.3 \times 250{,}000) = 75{,}000$. No pilot is worth more than $75,000; one that would cost $100,000 should be skipped in favor of deciding.
 :::
 
 ### Is it worth it?
@@ -151,7 +154,7 @@ $$a\big[(1 - o)(v - r) - o\,(k + r)\big] + (1 - a)\big[c\,(v - f) - (1 - c)(k + 
 
 with the model, and $v - s$ without it. Perfect review is the case $c = 1$, $o = 0$.
 
-**In practice:** at 85% accuracy, a 90% catch rate, and 2% overturns, checking every refund draft is worth $4.13 per request more than handling it by hand, or $248,000 a year.
+**In practice:** at 80% accuracy, a 90% catch rate, and 2% overturns, checking every refund draft is worth $4.39 per request more than handling it by hand, or $439,000 a year.
 
 **The catch rate as a distribution.** A prior of "about nine in ten, held as loosely as twenty observations" is $c \sim \text{Beta}(18, 2)$, with mean $0.9$. If reviewers then catch $x$ of $n$ seeded errors, the updated belief is $\text{Beta}(18 + x,\ 2 + n - x)$. Catching 30 of 40 moves the mean to $48/60 = 0.8$. The frequentist estimate from the same data is $30/40 = 0.75$, with an approximate 95% interval of $0.62$ to $0.88$. The overturn rate works the same way. Carry the distributions, not only their means, into the expected value.
 
@@ -161,7 +164,27 @@ $$1 - a = \frac{m\,e - o}{c - o}.$$
 
 With no overturns this is $m e / c$. Reading $e$ directly as the error rate assumes $m = 1$, $c = 1$, and $o = 0$. Non-material edits ($m < 1$) and overturns make the model look worse than it is; missed errors ($c < 1$) make it look better. They can partly cancel, which is a good reason to measure each instead of trusting the raw count.
 
-**In practice:** if agents edit 25% of drafts, 60% of those edits matter, and agents catch 90% of bad drafts and break 2% of good ones, the model is wrong $(0.6 \times 0.25 - 0.02)/(0.90 - 0.02) \approx 15\%$ of the time, not the 25% the edit log suggests.
+**In practice:** if reps edit 28% of drafts, 70% of those edits matter, and reps catch 90% of bad drafts and break 2% of good ones, the model is wrong $(0.7 \times 0.28 - 0.02)/(0.90 - 0.02) = 20\%$ of the time, not the 28% the edit log suggests.
+:::
+
+#### The build, and when it pays back
+
+Everything above is a running rate: savings per request once the system is live. The build comes first, and it is all cost until the savings catch up. A system can be profitable to run and still not be worth building, if the volume is too small or its useful life too short to earn the build back.
+
+##### Checks
+
+1. **Price the build** in money and months, with a margin for overruns.
+2. **Report the payback:** months from launch, and from the day the money is committed, until the savings cover the build.
+3. **Set a useful life,** and check the case still holds over it, since models and processes change.
+
+::: {.callout-note collapse="true"}
+## The math: payback and net value
+
+Let $B$ be the build cost, $T$ the months to build, and $\Delta$ the yearly savings once running (volume times savings per request). Ignoring ramp-up, the build is paid back $12B/\Delta$ months after launch, or $T + 12B/\Delta$ months after the money is committed. Over $H$ years of use the net value is $H\Delta - B$, or with an annual discount rate $i$,
+
+$$\text{NPV} = -B + \sum_{t=1}^{H} \frac{\Delta}{(1 + i)^{t}}.$$
+
+**In practice:** with $B = 200{,}000$, $T = 4$ months, and $\Delta \approx 481{,}000$, the savings run about $40,000 a month, so the build pays back 5 months after launch and 9 months after commitment. Over three years of use the system nets about $1.24 million before discounting. If savings ramp up over the first few months instead of arriving in full, the payback moves out by roughly half the ramp.
 :::
 
 #### Who gets reviewed
@@ -189,7 +212,7 @@ It can rise. In visual search experiments, people miss rare targets far more oft
 
 Put the pieces together and choosing thresholds and review rules is a constrained optimization: maximize expected value per item, subject to how many items people can review and to any limit on risk, such as the share of errors allowed to reach a customer. Each constraint has a price. When review capacity binds, the shadow price of the constraint (the Lagrange multiplier, in the economist's vocabulary) is the expected value of one more unit of review capacity. That's the number to bring to a conversation about adding reviewers or freeing them up.
 
-The figure below is a stylized version of the whole calculation. A model scores each item for confidence. Items above the threshold go straight through; items below go to a person, who confirms or fixes the draft, catches errors at the rate set by the slider, and now and then overturns a correct one. The line shows expected value per item as more of the work goes to people, the dashed line shows the current process done by hand, and the shaded region is beyond review capacity. The defaults are the refund example, in dollars, and yearly figures assume 60,000 requests.
+The figure below is a stylized version of the whole calculation. A model scores each item for confidence. Items above the threshold go straight through; items below go to a person, who confirms or fixes the draft, catches errors at the rate set by the slider, and now and then overturns a correct one. The line shows expected value per item as more of the work goes to people, the dashed line shows the current process done by hand, and the shaded region is beyond review capacity. The defaults are the refund example, in dollars, and yearly figures assume 100,000 requests.
 
 ```{=html}
 <figure class="qc-fig" id="fig-routing">
@@ -224,7 +247,7 @@ $$
 
 Choose $t$ to maximize $\text{EV}(t)$ subject to $R(t) \le \kappa$, the review capacity, and, if there is one, a risk limit $\rho$ on the share of items whose error reaches the outcome. When the capacity constraint binds, the multiplier $\lambda = \partial\,\text{EV}^*/\partial\kappa$ is the value of one more unit of capacity. The figure computes it numerically.
 
-**In practice:** with the refund defaults, the best cut-off reviews exactly 40% of requests, worth $5.04 per request over handling them by hand, or $302,600 a year. Here $\lambda \approx 2.33$ dollars per request per unit of capacity, so one more point of capacity adds about 2 cents a request, $1,400 a year. Without the limit, the best design would review 53% and save $311,200: more reviewers aren't worth hiring for this.
+**In practice:** with the refund defaults, the best cut-off reviews exactly 40% of requests, worth $4.81 per request over handling them by hand, or $481,000 a year. Here $\lambda \approx 4.37$ dollars per request per unit of capacity, so one more point of capacity adds about 4 cents a request, $4,400 a year. Without the limit, the best design would review 61% and save $521,000.
 
 Accuracy and separation are different things. Accuracy $a$ is how often the model is right. Separation $\delta$ is how well its confidence tells right from wrong. Full automation depends only on $a$; routing depends on both.
 :::
@@ -274,7 +297,7 @@ Ask for them before AI work is funded, and again before a system is allowed to d
 **Is it possible?**
 
 - The break-even performance for each design, written down before modeling.
-- The current process and the simplest rule, measured, as the baseline.
+- The current process and the simplest version (a rule or an off-the-shelf model), measured against the bar.
 - Expert agreement on a shared sample, as the ceiling.
 - A learning curve, showing whether more data would help.
 - A pilot sized by what its answer could change.
@@ -288,6 +311,7 @@ Ask for them before AI work is funded, and again before a system is allowed to d
 - Routing rules, with business rules and performance rules recorded separately.
 - Thresholds chosen by maximizing expected value within capacity and risk limits, with the value of relaxing each limit.
 - A sample audit of what goes straight through.
+- The build cost and time, and the payback from launch and from commitment.
 
 **When the numbers say no**
 
@@ -313,6 +337,7 @@ Every input comes from the outcome table in part 1. Most have a usual source.
 | Catch and overturn rates | Seeded errors and double review |
 | Share of edits that matter | A labeled sample of edits |
 | Review capacity | Reviewer hours available for review, not headcount times paid hours |
+| Build cost and time | The team, months, and vendor or compute costs, from whoever will do the work, with a margin for overruns |
 
 Only ratios matter for the decision, so everything can also be measured relative to the value of a correct output. That helps when a team can't agree on what a correct output is worth in dollars but can agree that an error costs about six of them. The notes use dollars because that is what most people bring to the table.
 
@@ -375,7 +400,7 @@ $$\text{EVPPI}_j = \mathbb{E}_{\theta_j}\Big[\max\big(0,\ \mathbb{E}[\Delta \mid
 
 Multiply by volume to put it in the same units as the cost of measuring. No measurement of input $j$ is worth more than this, and an imperfect one is worth less.
 
-**In practice:** for the refund team, drawing every input from its range 2,000 times, the system wins in about 89% of draws. Knowing the cost of a wrong decision exactly is worth about $1,500 a year; knowing accuracy exactly is worth close to nothing, because no accuracy in its range changes the decision. A study that costs more than that isn't worth running for this decision alone.
+**In practice:** for the refund team, drawing every input from its range 2,000 times, the system beats today's process in about two draws out of three, and nearly all the doubt comes from the cost of a wrong decision. Knowing it exactly is worth about $71,000 a year; knowing accuracy exactly is worth about $20,000. A few weeks spent tracing past mistakes is easily worth it.
 :::
 
 ### Labor: the time to do, confirm, and fix

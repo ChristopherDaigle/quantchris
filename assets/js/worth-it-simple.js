@@ -32,9 +32,9 @@
   }
 
   // The refund example. Money in dollars per request; times in minutes.
-  var HOURLY = 48, VOLUME = 60000;
-  var fixed = { value: 9.6, s: 12 / 60 * HOURLY, r: 3 / 60 * HOURLY, b: 0.3, d: 1.5, c: 0.9, o: 0.02 };
-  var defaults = { a: 0.85, k: 60, fixMin: 8, kappa: 0.4 };
+  var HOURLY = 50, VOLUME = 100000, BUILD = 200000, BUILD_MONTHS = 4;
+  var fixed = { value: 10, s: 12 / 60 * HOURLY, r: 3 / 60 * HOURLY, b: 0.5, d: 1.5, c: 0.9, o: 0.02 };
+  var defaults = { a: 0.8, k: 50, fixMin: 6, kappa: 0.4 };
   var p = Object.assign({}, defaults);
 
   function usd(x) {
@@ -50,7 +50,7 @@
     { key: "a", label: "How often the model is right", min: 0.5, max: 0.99, step: 0.01, fmt: pct },
     { key: "k", label: "Cost of a wrong decision that reaches a customer", min: 0, max: 300, step: 5, fmt: usd },
     { key: "fixMin", label: "Minutes to fix a bad draft", min: 3, max: 15, step: 0.5, fmt: function (x) { return d3.format(".1f")(x) + " min"; } },
-    { key: "kappa", label: "Share of drafts agents have time to check", min: 0.05, max: 1, step: 0.05, fmt: pct }
+    { key: "kappa", label: "Share of drafts reps have time to check", min: 0.05, max: 1, step: 0.05, fmt: pct }
   ];
 
   var sticky = document.createElement("div");
@@ -93,7 +93,7 @@
   resetWrap.appendChild(reset);
   controls.appendChild(resetWrap);
   var cap = document.createElement("figcaption");
-  cap.textContent = "Yearly savings compared with handling all 60,000 requests by hand, as agents check more of the drafts, starting with the ones the model is least sure of. Left edge: no checking. Right edge: every draft checked. The shaded area is more checking than the team has time for. Held at the example's values: $48 an hour, 12 minutes by hand, 3 minutes to confirm a draft, $0.30 per request to run.";
+  cap.textContent = "Yearly savings compared with support reps handling all 100,000 requests by hand, as reps check more of the drafts, starting with the ones the model is least sure of. Left edge: no checking. Right edge: every draft checked. The shaded area is more checking than the team has time for. Held at the example's values: $50 an hour, 12 minutes by hand, 3 minutes to confirm a draft, $0.50 per request to run, and a $200,000 build taking four months.";
   fig.appendChild(sticky);
   fig.appendChild(table);
   fig.appendChild(controls);
@@ -121,7 +121,7 @@
       width: w, height: Math.round(Math.max(220, Math.min(340, w * 0.55))),
       marginLeft: 70, marginRight: 14, marginTop: 20, marginBottom: 40,
       style: { fontFamily: "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif", fontSize: "12px", color: INK, background: "transparent" },
-      x: { domain: [0, 1], tickFormat: pct, label: "Share of drafts an agent checks", labelAnchor: "right", labelOffset: 34 },
+      x: { domain: [0, 1], tickFormat: pct, label: "Share of drafts a rep checks", labelAnchor: "right", labelOffset: 34 },
       y: { domain: [lo - pad, hi + pad], tickFormat: function (x) { return (x < 0 ? "-$" : "$") + d3.format("~s")(Math.abs(x)); }, label: "Savings per year", labelAnchor: "top" },
       marks: [
         Plot.gridY({ stroke: GRID, strokeOpacity: 1 }),
@@ -148,7 +148,7 @@
     ];
     table.innerHTML = rows.map(function (r) {
       return "<tr" + (r[2] ? " class=\"qc-best\"" : "") + "><td>" + r[0] + "</td><td>" + savesOrLoses(r[1]) + " a year</td></tr>";
-    }).join("") + "<tr><td>Wrong decisions that still reach customers, best design</td><td>" + d3.format(".1%")(best.errOut) + "</td></tr>";
+    }).join("") + "<tr><td>Wrong decisions that still reach customers, best design</td><td>" + d3.format(".1%")(best.errOut) + "</td></tr>" + "<tr><td>Months for the best design to pay back a $200,000 build, after launch</td><td>" + (bestSave > 0 ? d3.format(".1f")(BUILD / (bestSave / 12)) + " months" : "never") + "</td></tr>";
   }
 
   var pending = false;

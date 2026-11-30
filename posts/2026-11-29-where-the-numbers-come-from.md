@@ -10,7 +10,7 @@ in-progress: true
 draft: false
 ---
 
-The refund example in [Is It Possible, and Is It Worth It?](2026-11-29-is-it-possible-and-is-it-worth-it.md) ran on about a dozen numbers: how long a request takes, what an hour costs, how often the model is right, what a wrong decision costs, and so on. Almost none of them sit in a report waiting to be used. Most business cases fill the gaps with whatever is closest to hand, and the decision ends up resting on the guess nobody questioned.
+The refund example in [Is It Possible, and Is It Worth It?](2026-11-29-is-it-possible-and-is-it-worth-it.md) ran on about a dozen numbers: how long a request takes, what an hour of a support rep's time costs, how often the model is right, what a wrong decision costs, what the build costs, and so on. Almost none of them sit in a report waiting to be used. Most business cases fill the gaps with whatever is closest to hand, and the decision ends up resting on the guess nobody questioned.
 
 My approach is the same for every number:
 
@@ -23,15 +23,17 @@ My approach is the same for every number:
 
 | Number | Refund example | How I'd get it |
 |---|---|---|
-| Requests a year | 60,000 | Count them in the ticketing system |
-| Minutes to handle one by hand | 12 | Time 30 requests and take the median. Ticket timestamps overstate it, since tickets sit open while agents do other things |
-| Cost of an agent's hour | $48 | Pay, benefits, and overhead, divided by the hours agents have free for this work |
-| Minutes to confirm or fix a draft | 3 and 8 | One timed session: 40 drafts, a few of them wrong on purpose |
-| How often the model is right | 85% | Run it silently on last month's requests and compare with what agents decided. A senior agent settles the disagreements, since agents make mistakes too |
-| Cost of a wrong decision | $60 | Pull 50 decisions that were later reversed or complained about, and price each one |
-| How often checkers catch a bad draft, or break a good one | 90% and 2% | The same timed session |
-| Share of drafts agents can check | 40% | Hours free for checking, divided by the minutes all the checks would take |
-| Running cost per request | $0.30 | The bill at your volume |
+| Requests a year | 100,000 | Count them in the ticketing system |
+| Minutes for a rep to handle one by hand | 12 | Time 30 requests and take the median. Ticket timestamps overstate it, since tickets sit open while reps do other things |
+| Cost of a rep's hour | $50 | Pay, benefits, and overhead, divided by the hours reps have free for this work |
+| Minutes for a rep to confirm or fix a draft | 3 and 6 | One timed session: 40 drafts, a few of them wrong on purpose |
+| How often the model is right | 80% | Run it silently on last month's requests and compare with what reps decided. A senior rep settles the disagreements, since people make mistakes too |
+| How close the simplest version gets | Measure it | The same silent run, with a written rule or an off-the-shelf model in place of the custom one |
+| Cost of a wrong decision | $50 | Pull 50 decisions that were later reversed or complained about, and price each one |
+| How often reviewers catch a bad draft, or break a good one | 90% and 2% | The same timed session |
+| Share of drafts reps can check | 40% | Hours free for checking, divided by the minutes all the checks would take |
+| Running cost per request | $0.50 | The bill at your volume, plus monitoring and upkeep |
+| Cost and time to build | $200,000 and four months | The team, the months, and the vendor or compute costs, from whoever will do the work. Add a margin: builds run long more often than short |
 
 Most of this is a week or two of work. The timed session does triple duty, and the silent run tells you more than any test set will, because it uses the requests you'll get in production.
 
@@ -45,23 +47,23 @@ Some numbers change how much the system is worth. Very few change whether it's w
 </figure>
 ```
 
-In the refund example, only one number can flip the answer: **the cost of a wrong decision.** At $20, the system saves about $400,000 a year. At $200, it loses about $40,000. Everything else, including the model's accuracy, changes the size of the savings but not the sign. So the first week of measurement goes there.
+In the refund example, only one number can flip the answer: **the cost of a wrong decision.** At $20, the system saves about $650,000 a year. At $200, it loses about $350,000. Everything else, including the model's accuracy, changes the size of the savings but not the sign.
 
-The chart also lets you draw all the numbers at once, many times. In this example, the system beats today's process in about nine draws out of ten. That's worth knowing before spending a month measuring things that won't change the decision.
+The chart also draws all the numbers at once, many times. Here the system beats today's process in about two draws out of three, and almost all of the doubt comes from that one number. Pinning it down is worth roughly $70,000 a year in better decisions, far more than a few weeks of tracing past mistakes would cost. Knowing the model's accuracy exactly is worth much less. So the first week of measurement goes to the cost of a wrong decision.
 
 ## Three traps
 
-**The errors you can see are the ones that got caught.** A wrong refund nobody noticed never shows up in a complaint log. The fix is an audit: have a senior agent redo a random sample of closed requests from scratch and compare.
+**The errors you can see are the ones that got caught.** A wrong refund nobody noticed never shows up in a complaint log. The fix is an audit: have a senior rep redo a random sample of closed requests from scratch and compare.
 
 **Today's process makes mistakes too.** The comparison is the system's errors against today's errors, not against perfection. Measure both the same way, or the model gets blamed for errors the team was already making.
 
-**Rare, expensive errors hide in averages.** A denial that turns into a regulator complaint might happen once a year and cost more than everything else combined. Keep it on its own line, as a chance and a cost, and consider treating it as a hard limit ("no refunds over $500 without a person") rather than folding it into the $60.
+**Rare, expensive errors hide in averages.** A denial that turns into a regulator complaint might happen once a year and cost more than everything else combined. Keep it on its own line, as a chance and a cost, and consider treating it as a hard limit ("no refunds over $500 without a person") rather than folding it into the $50.
 
 ## Write it down
 
 Every number gets one line: its range, where it came from (measured, estimated, or someone's judgment), who owns it, and when it'll be checked again. When a measurement replaces a guess, keep the guess. Over time you learn whose estimates to trust.
 
-The [workbook](/assets/files/worthit-workbook.xlsx) has a column for each, and it runs the chart above on your own numbers. The [technical notes](2026-11-30-is-it-worth-it-technical-notes.md) cover the statistics underneath: how many seeded errors you need, how to read small samples, and how to put a dollar value on measuring something.
+The [workbook](/assets/files/worthit-workbook.xlsx) has a column for each, runs the chart above on your own numbers, and works out the payback. The [technical notes](2026-11-30-is-it-worth-it-technical-notes.md) cover the statistics underneath: how many seeded errors you need, how to read small samples, and how to put a dollar value on measuring something.
 
 ```{=html}
 <script src="/assets/vendor/observable/d3-7.8.5.min.js"></script>

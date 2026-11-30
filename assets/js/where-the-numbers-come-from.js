@@ -31,20 +31,20 @@
   }
 
   // Inputs for the refund example: dollars per request, minutes, and rates.
-  var VOLUME = 60000;
+  var VOLUME = 100000;
   var defs = [
-    { key: "value", label: "Value of a correct decision", lo: 9.6, m: 9.6, hi: 9.6, min: 0, max: 1e6 },
-    { key: "k", label: "Cost of a wrong decision", lo: 20, m: 60, hi: 200, min: 0, max: 1e6 },
-    { key: "hourly", label: "Cost of an agent's hour", lo: 40, m: 48, hi: 60, min: 0, max: 1e4 },
-    { key: "mhand", label: "Minutes to handle by hand", lo: 9, m: 12, hi: 16, min: 0, max: 1e4 },
-    { key: "mconf", label: "Minutes to confirm a draft", lo: 2, m: 3, hi: 5, min: 0, max: 1e4 },
-    { key: "mfix", label: "Minutes to fix a draft", lo: 5, m: 8, hi: 12, min: 0, max: 1e4 },
-    { key: "b", label: "Running cost per request", lo: 0.15, m: 0.3, hi: 0.6, min: 0, max: 1e4 },
-    { key: "a", label: "How often the model is right", lo: 0.78, m: 0.85, hi: 0.9, min: 0, max: 1 },
-    { key: "d", label: "How well it knows when it's wrong", lo: 1.0, m: 1.5, hi: 2.2, min: 0, max: 6 },
-    { key: "c", label: "Share of bad drafts checkers catch", lo: 0.75, m: 0.9, hi: 0.97, min: 0, max: 1 },
-    { key: "o", label: "Share of good drafts checkers break", lo: 0, m: 0.02, hi: 0.05, min: 0, max: 1 },
-    { key: "kappa", label: "Share of drafts agents can check", lo: 0.3, m: 0.4, hi: 0.5, min: 0, max: 1 }
+    { key: "value", label: "Value of a correct decision", lo: 10, m: 10, hi: 10, min: 0, max: 1e6 },
+    { key: "k", label: "Cost of a wrong decision", lo: 20, m: 50, hi: 200, min: 0, max: 1e6 },
+    { key: "hourly", label: "Cost of a rep's hour", lo: 40, m: 50, hi: 60, min: 0, max: 1e4 },
+    { key: "mhand", label: "Minutes for a rep to handle one", lo: 9, m: 12, hi: 15, min: 0, max: 1e4 },
+    { key: "mconf", label: "Minutes for a rep to confirm a draft", lo: 2, m: 3, hi: 5, min: 0, max: 1e4 },
+    { key: "mfix", label: "Minutes for a rep to fix a draft", lo: 4, m: 6, hi: 10, min: 0, max: 1e4 },
+    { key: "b", label: "Running cost per request", lo: 0.25, m: 0.5, hi: 1, min: 0, max: 1e4 },
+    { key: "a", label: "How often the model is right", lo: 0.7, m: 0.8, hi: 0.85, min: 0, max: 1 },
+    { key: "d", label: "How well it knows when it's wrong", lo: 1.0, m: 1.5, hi: 2.0, min: 0, max: 6 },
+    { key: "c", label: "Share of bad drafts reviewers catch", lo: 0.75, m: 0.9, hi: 0.95, min: 0, max: 1 },
+    { key: "o", label: "Share of good drafts reviewers break", lo: 0, m: 0.02, hi: 0.05, min: 0, max: 1 },
+    { key: "kappa", label: "Share of drafts reps can check", lo: 0.3, m: 0.4, hi: 0.5, min: 0, max: 1 }
   ];
   // Converts inputs in minutes and an hourly cost into the model's dollar costs.
   function toModel(x) {
@@ -100,7 +100,7 @@
   details.appendChild(table);
   details.appendChild(reset);
   var cap = document.createElement("figcaption");
-  cap.textContent = "How the yearly savings move as each number goes from its low to its high value, with the others at their likely values, for 60,000 requests a year. The dot is the likely case; the dashed line is today. A bar that crosses it, drawn darker, belongs to a number that can flip the answer on its own.";
+  cap.textContent = "How the yearly savings move as each number goes from its low to its high value, with the others at their likely values, for 100,000 requests a year. The dot is the likely case; the dashed line is today. A bar that crosses it, drawn darker, belongs to a number that can flip the answer on its own.";
   fig.appendChild(chart);
   fig.appendChild(readout);
   fig.appendChild(details);

@@ -39,8 +39,8 @@
   var M = window.WorthIt, V = M.V, at = M.at, curve = M.curve, bestFeasible = M.bestFeasible, bestAny = M.bestAny;
 
   // ---------- parameters and controls ----------
-  var defaults = { value: 9.6, a: 0.85, d: 1.5, k: 60, s: 9.6, r: 2.4, f: 6.4, c: 0.9, o: 0.02, kappa: 0.4, b: 0.3 };
-  var VOLUME = 60000;
+  var defaults = { value: 10, a: 0.8, d: 1.5, k: 50, s: 10, r: 2.5, f: 5, c: 0.9, o: 0.02, kappa: 0.4, b: 0.5 };
+  var VOLUME = 100000;
   var p = Object.assign({}, defaults);
   var pct = d3.format(".0%");
   function num(x) { return (x < 0 ? "-$" : "$") + d3.format(",.2f")(Math.abs(x)); }
@@ -122,7 +122,7 @@
   readout.className = "qc-readout";
   readout.setAttribute("aria-live", "polite");
   var cap1 = document.createElement("figcaption");
-  cap1.textContent = "Expected value per item, in dollars, as more of the work goes to people. Moving right lowers the confidence a draft needs to go straight through. Left edge: no review. Right edge: every item reviewed. Shaded: beyond review capacity. Dashed: every item done by hand. Defaults are the refund example; yearly figures assume 60,000 items.";
+  cap1.textContent = "Expected value per item, in dollars, as more of the work goes to people. Moving right lowers the confidence a draft needs to go straight through. Left edge: no review. Right edge: every item reviewed. Shaded: beyond review capacity. Dashed: every item done by hand. Defaults are the refund example; yearly figures assume 100,000 items.";
   var sticky1 = document.createElement("div");
   sticky1.className = "qc-sticky";
   sticky1.appendChild(chart1);
@@ -208,7 +208,7 @@
       var diff = best.ev - hand;
       parts.push("Best design within capacity: review <b>" + pct(best.R) + "</b> of items, worth <b>" + num(best.ev) + "</b> per item against <b>" + num(hand) + "</b> by hand.");
       parts.push(diff >= 0
-        ? "That saves <b>" + yr(diff * VOLUME) + "</b> a year at 60,000 items."
+        ? "That saves <b>" + yr(diff * VOLUME) + "</b> a year at 100,000 items."
         : "That loses <b>" + yr(-diff * VOLUME) + "</b> a year: keep doing it by hand, or look for an allocation fix.");
       if (free.R > p.kappa + 0.005 && shadow > 0.0005) {
         parts.push("Capacity binds: one more point of review capacity is worth about <b>" + yr(shadow * 0.01 * VOLUME) + "</b> a year.");

@@ -2,7 +2,7 @@
 title: "When the Model Acts"
 subtitle: "Is It Possible, and Is It Worth It? Level 3"
 date: "2026-11-29"
-description: "The framework applied to an agent: a sequence of predictions that take actions and change things. How errors build along the way, where approval belongs, and what reliability means when the same task can go differently twice."
+description: "The framework applied to an AI agent: a sequence of predictions that take actions and change things. How errors build along the way, where approval belongs, and what reliability means when the same task can go differently twice."
 categories:
   - "Decision-making"
   - "Evaluation"
@@ -12,7 +12,7 @@ draft: false
 
 *Outline. The full piece is in progress.*
 
-The third rung of the ladder from [Is It Possible, and Is It Worth It?](2026-11-29-is-it-possible-and-is-it-worth-it.md). An agent makes a prediction at every step (what to do, which tool to call, with what arguments, how to read the result) and acts on it. What this level adds is action: the system changes things, and some changes can't be undone.
+The third rung of the ladder from [Is It Possible, and Is It Worth It?](2026-11-29-is-it-possible-and-is-it-worth-it.md). An AI agent makes a prediction at every step (what to do, which tool to call, with what arguments, how to read the result) and acts on it. What this level adds is action: the system changes things, and some changes can't be undone.
 
 ## The unit: a step, and the end state
 

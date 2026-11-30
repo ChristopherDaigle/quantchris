@@ -2,7 +2,7 @@
 title: "Many Agents"
 subtitle: "Is It Possible, and Is It Worth It? Level 4"
 date: "2026-11-29"
-description: "The framework applied to systems of agents: work handed from one to another, errors that spread, and agents checking agents. When the extra structure is worth it, and when a simpler design wins."
+description: "The framework applied to systems of AI agents: work handed from one to another, errors that spread, and agents checking agents. When the extra structure is worth it, and when a simpler design wins."
 categories:
   - "Decision-making"
   - "Evaluation"
@@ -12,7 +12,7 @@ draft: false
 
 *Outline. The full piece is in progress.*
 
-The fourth rung of the ladder from [Is It Possible, and Is It Worth It?](2026-11-29-is-it-possible-and-is-it-worth-it.md). Several agents divide the work, hand it to each other, and check each other's output. What this level adds is the network: errors that travel between agents, and reviewers that are agents themselves.
+The fourth rung of the ladder from [Is It Possible, and Is It Worth It?](2026-11-29-is-it-possible-and-is-it-worth-it.md). Several AI agents divide the work, hand it to each other, and check each other's output. What this level adds is the network: errors that travel between agents, and reviewers that are agents themselves.
 
 ## The unit: a handoff
 
