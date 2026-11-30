@@ -10,7 +10,7 @@ in-progress: true
 draft: false
 ---
 
-These notes are the long version of [Is It Possible, and Is It Worth It?](2026-11-29-is-it-possible-and-is-it-worth-it.md) and [Where the Numbers Come From](2026-11-29-where-the-numbers-come-from.md). The short pieces say what I'd ask for and why. These give the math underneath, the assumptions it rests on, how to measure each input, and the sources, for readers who want to check the reasoning or build on it. Part 1 is about using the numbers; part 2 is about getting them. The fold-outs hold the equations, and each one ends with what it means for the same example.
+These notes are the long version of [Is It Possible, and Is It Worth It?](2026-11-29-is-it-possible-and-is-it-worth-it.md) and [Where the Numbers Come From](2026-11-29-where-the-numbers-come-from.md). The short pieces say what I'd want to see before recommending funding, and why. These give the math underneath, the assumptions it rests on, how to measure each input, and the sources, for readers who want to check the reasoning or build on it. Part 1 is about using the numbers; part 2 is about getting them. The fold-outs hold the equations, and each one ends with what it means for the same example.
 
 ## The example
 

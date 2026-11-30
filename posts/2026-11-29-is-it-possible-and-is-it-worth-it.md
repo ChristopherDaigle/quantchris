@@ -1,7 +1,7 @@
 ---
 title: "Is It Possible, and Is It Worth It?"
 date: "2026-11-29"
-description: "Before I fund an AI system, or let one make decisions, I want three answers: can it do the job well enough, would that be worth what it costs, and if not, is there still a good reason to do it. A made-up example in round dollars shows why accuracy is the wrong place to start."
+description: "Before I would recommend funding an AI system, or letting one make decisions, I want three answers: can it do the job well enough, would that be worth what it costs, and if not, is there still a good reason to do it. A made-up example in round dollars shows why accuracy is the wrong place to start."
 categories:
   - "Decision-making"
   - "Evaluation"
@@ -11,7 +11,7 @@ in-progress: true
 draft: false
 ---
 
-Before I fund an AI system, or let one make decisions on its own, I want three answers:
+Before I would recommend funding an AI system, or letting one make decisions on its own, I want three answers:
 
 1. **Is it possible?** Can it do the job well enough, with the data that exists?
 2. **Is it worth it?** If it can, do the savings beat the cost of building it, running it, its mistakes, and the people checking it?
@@ -94,14 +94,14 @@ Try it with your own numbers. Each slider changes one input; the rest stay at th
 
 Sometimes the case comes out negative and the project is still worth doing because of what it makes possible later. It proves the team can build this kind of system, or it puts the company in position to take on something bigger next year if this works. Economists call this *option value*: what a project is worth for the choices it opens up, on top of what it earns on its own. It's a fair reason. The problem is how it usually gets used. "It's strategic" rarely comes with a statement of what the project was supposed to buy, so nobody can check later whether it bought it.
 
-When I'd override the numbers, I'd write down four things: what the project lets us do next, roughly what that's worth, why now instead of next year (models get cheaper and data piles up, so waiting has value too), and what we'd see in six months if it worked.
+When I'd recommend going ahead despite the numbers, I'd want four things written down: what the project lets us do next, roughly what that's worth, why now instead of next year (models get cheaper and data piles up, so waiting has value too), and what we'd see in six months if it worked.
 
-## What I'd ask for before funding
+## What I'd want to see before recommending funding
 
 1. **Whether it's possible, shown cheaply.** Whether the problem is one a system can solve, the accuracy this design needs to break even, and how close a rule or an off-the-shelf model already gets.
 2. **Every outcome priced, including the people.** And the one number that could flip the answer, measured instead of guessed. In the refund example, that's the cost of a wrong decision.
 3. **The payback, build included.** What it costs to build, when the savings start, and how many months until they've paid for it.
-4. **The reason in writing, when we override the numbers.** What it unlocks, and how we'll know.
+4. **The reason in writing, when we go ahead despite the numbers.** What it unlocks, and how we'll know.
 
 None of these ideas are new: expected value, the cost of different kinds of error, and option value have long histories, cited in the [technical notes](2026-11-30-is-it-worth-it-technical-notes.md). What's often missing is putting them together before the money is spent.
 
