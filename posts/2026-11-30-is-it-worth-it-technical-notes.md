@@ -1,7 +1,7 @@
 ---
 title: "Is It Worth It? Technical Notes"
 date: "2026-11-30"
-description: "The long version of Is It Possible, and Is It Worth It? and Where the Numbers Come From: the math, the assumptions, how to measure each input, and the sources, worked through for one refund team in dollars."
+description: "The long version of Is It Possible, and Is It Worth It? and Where the Numbers Come From. The math, the assumptions, how to measure each input, and the sources, worked through for one refund team in dollars."
 categories:
   - "Decision-making"
   - "Evaluation"
@@ -35,7 +35,7 @@ Picture a subscription company whose support team handles 100,000 refund and dis
 
 Setting $v = s$ means a correct decision is worth what it costs to make today, so handling everything by hand nets zero and every other design is measured as savings. Throughout, "rep" and "reviewer" mean people; the model is always "the model." The [workbook](/assets/files/payoff-workbook.xlsx) and the Python package [payoff](https://github.com/ChristopherDaigle/payoff) reproduce every number here.
 
-One principle runs through all of it: **the depth of the checking should match what a wrong outcome costs.** Bank regulators put the same idea at the center of their model risk guidance, which ties the rigor of oversight to a model's materiality (Board of Governors of the Federal Reserve System and OCC, 2026).
+One principle runs through all of it: **the depth of the checking should match what a wrong outcome costs.** Bank regulators put the same idea at the center of their model risk guidance. It ties the rigor of oversight to how much a model matters (Board of Governors of the Federal Reserve System and OCC, 2026).
 
 ## Part 1. Using the numbers
 
@@ -43,7 +43,7 @@ One principle runs through all of it: **the depth of the checking should match w
 
 Possible means a system can make these decisions well enough, with the information that exists, for the design in mind to pay for itself. The usual feasibility question is "can we build a model that's accurate?", with "accurate" left undefined until the results come in. Turn that around: first make sure the problem is one a system can solve, then decide what performance would be worth having, then find out whether the data can get there.
 
-**Scope the problem first.** Some problems have no suitable solution as stated. The information the decision rests on may not be in the data (reps settle disputes by phone), the rules may change faster than anything could learn them, or experts may not agree on the right answer. No model fixes those; a policy, a process change, or better records might. Scoping also works in the other direction: a problem with no solution as stated often has one in a narrower form. Deciding every dispute may be out of reach while deciding routine refunds, or drafting the reply for a rep, is not.
+**Scope the problem first.** Some problems have no suitable solution as stated. The information that decides the case may not be in the data, because reps settle disputes by phone. The rules may change faster than anything could learn them. Or experts may not agree on the right answer. No model fixes those; a policy, a process change, or better records might. Scoping also works in the other direction: a problem with no solution as stated often has one in a narrower form. Deciding every dispute may be out of reach while deciding routine refunds, or drafting the reply for a rep, is not.
 
 **Then set the bar from the economics.** The required performance comes from the outcome prices in the next section, and it is often lower than people expect. A model that runs on its own has to be right often enough that its errors cost less than the work it replaces. A model whose output a person reviews only has to make the review cheaper than starting from scratch. In the refund example, the first bar is 84%: each right decision saves $9.50 and each wrong one costs $50.50. With a rep checking every draft, the bar is about 18%, because most mistakes get fixed for $5. So "accurate enough" always needs a second half: accurate enough for which design?
 
@@ -96,7 +96,7 @@ No pilot is worth more than this, and an imperfect pilot is worth less.
 
 The common approach picks a threshold by default (a probability of one half) or to maximize F1, and reports accuracy. That works for comparing models. It also treats every error as costing the same, and in a business they rarely do. Approving something that should have been stopped and stopping something that should have gone through have different prices.
 
-The standard fix is expected value. Provost and Fawcett (2013) frame each use of a model as a set of outcomes, each with a probability and a cost or benefit, and evaluate the model by the probability-weighted sum; profit curves show that sum across thresholds. Elkan (2001) showed that the best threshold follows from the costs. Commercial tools build the same thing in; DataRobot's profit curve attaches a payoff to each cell of the confusion matrix and picks the threshold that maximizes profit.
+The standard fix is expected value. Provost and Fawcett (2013) frame each use of a model as a set of outcomes, each with a probability and a cost or benefit. They judge the model by the probability-weighted sum, and profit curves show that sum across thresholds. Elkan (2001) showed that the best threshold follows from the costs. Commercial tools build the same thing in; DataRobot's profit curve attaches a payoff to each cell of the confusion matrix and picks the threshold that maximizes profit.
 
 What these usually leave out is the people. In most systems a person sits somewhere in the loop, and their time and their accuracy belong in the same sum.
 
@@ -121,7 +121,7 @@ Two rows are easy to forget. A reviewer can overturn a correct output, so the re
 
 The machine's output doesn't have to be right to be worth having. Starting from nothing, a specialist has to find the information, read it, and produce the answer. Starting from a draft, they check it, and when it's wrong they can often fix it without redoing it, because a wrong answer frequently points close to the right one. If checking takes a fraction of the effort of starting from scratch, a model can pay for itself at an accuracy far below anything that should run on its own.
 
-That changes the question. "Is the model accurate enough?" becomes "Is the model plus the review cheaper than the review alone?" One weak prediction sits inside a system making many others that are right, or that cut the effort on the ones that aren't.
+That changes the question. "Is the model accurate enough?" becomes "Is the model plus the review cheaper than the review alone?" A weak prediction sits inside a system that makes many other predictions. Most are right, and the rest still cut the effort of getting to the right answer.
 
 **Start simple: assume review catches every error and breaks nothing.** Each reviewed item is then worth its full value, less the cost of reviewing it, and the model earns its keep through the gap between reviewing and starting from scratch. This sets the best case. If the numbers don't work when every error gets caught, they won't work with real reviewers, and the analysis can stop there.
 
@@ -169,7 +169,7 @@ $$1 - a = \frac{m\,e - o}{c - o}.$$
 
 With no overturns this is $m e / c$. Reading $e$ directly as the error rate assumes $m = 1$, $c = 1$, and $o = 0$. Non-material edits ($m < 1$) and overturns make the model look worse than it is; missed errors ($c < 1$) make it look better. They can partly cancel, which is a good reason to measure each instead of trusting the raw count.
 
-**In practice:** if reps edit 28% of drafts, 70% of those edits matter, and reps catch 90% of bad drafts and break 2% of good ones, the model is wrong $(0.7 \times 0.28 - 0.02)/(0.90 - 0.02) = 20\%$ of the time, not the 28% the edit log suggests.
+**In practice:** say reps edit 28% of drafts, and 70% of those edits matter. Reps catch 90% of bad drafts and make 2% of good ones wrong. Then the model is wrong $(0.7 \times 0.28 - 0.02)/(0.90 - 0.02) = 20\%$ of the time, not the 28% the edit log suggests.
 :::
 
 #### The build, and when it pays back
@@ -215,9 +215,9 @@ It can rise. In visual search experiments, people miss rare targets far more oft
 
 #### Setting the thresholds
 
-Put the pieces together and choosing thresholds and review rules is a constrained optimization: maximize expected value per item, subject to how many items people can review and to any limit on risk, such as the share of errors allowed to reach a customer. Each constraint has a price. When review capacity binds, the shadow price of the constraint (the Lagrange multiplier, in the economist's vocabulary) is the expected value of one more unit of review capacity. That's the number to bring to a conversation about adding reviewers or freeing them up.
+Put the pieces together, and choosing thresholds and review rules becomes a constrained optimization. The goal is the highest expected value per item. The limits are how many items people can review and any cap on risk, such as the share of errors allowed to reach a customer. Each constraint has a price. When review capacity binds, the shadow price of the constraint (the Lagrange multiplier, in the economist's vocabulary) is the expected value of one more unit of review capacity. That's the number to bring to a conversation about adding reviewers or freeing them up.
 
-The figure below is a stylized version of the whole calculation. A model scores each item for confidence. Items above the threshold go straight through; items below go to a person, who confirms or fixes the draft, catches errors at the rate set by the slider, and now and then overturns a correct one. The line shows expected value per item as more of the work goes to people, the dashed line shows the current process done by hand, and the shaded region is beyond review capacity. The defaults are the refund example, in dollars, and yearly figures assume 100,000 requests.
+The figure below is a stylized version of the whole calculation. A model scores each item for confidence. Items above the threshold go straight through. Items below go to a person, who confirms or fixes the draft. The person catches errors at the rate set by the slider and now and then overturns a correct draft. The line shows expected value per item as more of the work goes to people. The dashed line is the current process done by hand, and the shaded region is beyond review capacity. The defaults are the refund example, in dollars, and yearly figures assume 100,000 requests.
 
 ```{=html}
 <figure class="qc-fig" id="fig-routing">
@@ -225,7 +225,7 @@ The figure below is a stylized version of the whole calculation. A model scores 
 </figure>
 ```
 
-A few things to try. Lower the separation and the curve flattens: a model that is often right but can't tell when it's wrong gives routing nothing to work with, and the best plan may be allocation with no model at all. Lower the catch rate, or raise the overturn rate, and review loses value fastest where errors are expensive. Tighten capacity and watch the best feasible point move, and the value of one more point of capacity rise.
+A few things to try. Lower the separation and the curve flattens. A model that is often right but can't tell when it's wrong gives routing nothing to work with. The best plan may then be a better allocation of people, with no model at all. Lower the catch rate, or raise the overturn rate, and review loses value fastest where errors are expensive. Tighten capacity and watch the best feasible point move, and the value of one more point of capacity rise.
 
 ##### Checks
 
@@ -358,7 +358,7 @@ In practice, people's ranges are too narrow. Alpert and Raiffa (1982) asked stud
 - **Ask more than one person, separately,** and keep each answer. Disagreement between knowledgeable people is information about uncertainty, and averaging it away too early hides it.
 - **Define the quantity precisely.** "Time to review" means different things to someone counting active minutes and someone counting the hours an item sat open.
 
-For quantities that matter a great deal, structured elicitation is the standard method: experts trained briefly on calibration, asked for quantiles independently, then brought together to discuss and revise (O'Hagan et al., 2006). Hubbard (2014) describes a lighter version for business settings, including short calibration exercises that measurably improve people's ranges.
+For quantities that matter a great deal, the standard method is structured elicitation (O'Hagan et al., 2006). Experts get brief training in calibration, give their ranges independently, then meet to discuss and revise. Hubbard (2014) describes a lighter version for business settings, including short calibration exercises that measurably improve people's ranges.
 
 #### Checks
 
@@ -372,7 +372,7 @@ Most inputs won't change the decision no matter where in their range they fall. 
 
 **Start simple: move one input at a time.** Hold every input at its likely value, move one to its low and then its high value, and record how much the decision changes. Repeat for each input and sort by the size of the swing. Inputs whose swing crosses break-even, so that the decision flips from yes to no within their range, are the ones to measure first.
 
-The figure below does this for the refund example. Each bar is one input. It shows the yearly savings of the best design within review capacity, compared with handling every request by hand, as that input moves from its low to its high value; the label at each end is the input's value there. Left of the dashed line the system loses money. A bar that crosses the line belongs to an input that can flip the decision on its own. The ranges are editable, so a reader can enter their own.
+The figure below does this for the refund example. Each bar is one input. It shows the yearly savings of the best design within review capacity, compared with handling every request by hand, as that one input moves from its low to its high value. The label at each end of a bar is the input's value there. Left of the dashed line the system loses money. A bar that crosses the line belongs to an input that can flip the decision on its own. The ranges are editable, so a reader can enter their own.
 
 Here only the top bar crosses: at $20 per wrong decision the system saves about $647,000 a year, and at $200 it loses about $348,000. Every other input changes how much the system saves, not whether it saves.
 
@@ -408,7 +408,7 @@ $$\text{EVPPI}_j = \mathbb{E}_{\theta_j}\Big[\max\big(0,\ \mathbb{E}[\Delta \mid
 
 Multiply by volume to put it in the same units as the cost of measuring. No measurement of input $j$ is worth more than this, and an imperfect one is worth less.
 
-**In practice:** for the refund team, drawing every input from its range 2,000 times, the system beats today's process in about two draws out of three, and nearly all the doubt comes from the cost of a wrong decision. Knowing it exactly is worth about $71,000 a year; knowing accuracy exactly is worth about $20,000. A few weeks spent tracing past mistakes is easily worth it.
+**In practice:** for the refund team, drawing every input from its range 2,000 times, the system beats today's process in about two draws out of three. Nearly all the doubt comes from the cost of a wrong decision. Knowing it exactly is worth about $71,000 a year; knowing accuracy exactly is worth about $20,000. A few weeks spent tracing past mistakes is easily worth it.
 :::
 
 ### Labor: the time to do, confirm, and fix
@@ -477,7 +477,7 @@ Part 1 treats the reviewer's catch rate and overturn rate as quantities to estim
 
 **Start with a prior.** Before any data, write down the expected catch rate and overturn rate as ranges, for example "about nine in ten errors caught, held loosely." That is a Bayesian prior, and it is the cheapest place to start.
 
-**Seed errors before launch.** Give reviewers a set of drafts to check, some correct and some wrong on purpose, and count how many wrong ones they catch and how many right ones they change. Software testing has used the same idea for decades: Mills (1972) proposed seeding a program with a known number of faults, so that the share of seeded faults the testers find estimates the share of real faults they find.
+**Seed errors before launch.** Give reviewers a set of drafts to check, some correct and some wrong on purpose, and count how many wrong ones they catch and how many right ones they change. Software testing has used the same idea for decades. Mills (1972) proposed seeding a program with a known number of faults. The share of seeded faults the testers find estimates the share of real faults they find.
 
 **Keep seeding after launch, and double-review a sample.** Mix a small number of known-wrong items into live work. Reviewers should know that quality checks include seeded items, but not which items they are. Seeded errors can be easier or harder to spot than real ones, so also have a second reviewer independently check a random sample of confirmed and edited items, and adjudicate the disagreements. The two estimates check each other. Either can stand alone as a frequency with a confidence interval, or update the prior.
 
