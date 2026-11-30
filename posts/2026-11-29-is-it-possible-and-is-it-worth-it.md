@@ -30,7 +30,7 @@ So before AI work is funded, and before a system is allowed to decide, answer th
 3. [When the Model Acts](2026-11-29-when-the-model-acts.md): an agent taking a sequence of steps that change things.
 4. [Many Agents](2026-11-29-many-agents.md): agents handing work to each other and checking each other.
 
-None of the ideas here are new. Expected value, cost-sensitive decisions, the option to abstain, the value of information, and real options all have decades of literature behind them, cited as they come up. What this piece adds is a way to put them together as a short set of checks. Each section ends with its checks, and the last section collects them into a funding gate. The math is in fold-outs for anyone who wants it; the argument doesn't depend on reading them.
+None of the ideas here are new; expected value, cost-sensitive decisions, the option to abstain, the value of information, and real options all have decades of literature behind them, cited as they come up. What this piece adds is a way to put them together as checks. Each section ends with its checks, and the last section collects them into a funding gate. The math is in fold-outs; the argument doesn't depend on reading them.
 
 One principle governs all of it: **the depth of the checking should match what a wrong outcome costs.** A system that drafts internal notes and a system that moves money do not deserve the same scrutiny. Bank regulators put the same idea at the center of their model risk guidance, which ties the rigor of model oversight to the model's materiality (Board of Governors of the Federal Reserve System and OCC, 2026). The checks below say what to look at. What an error costs says how hard to look.
 
@@ -40,7 +40,7 @@ Picture a team of specialists whose time is expensive. Most of what crosses thei
 
 ## Is it possible?
 
-The usual feasibility question is "can we build a model that's accurate?", with "accurate" left undefined until the results come in. Whatever number comes out then gets judged against intuition. Turn that around: decide what performance would be worth having first, then find out whether the data can get there.
+The usual feasibility question is "can we build a model that's accurate?", with "accurate" left undefined until the results come in. Turn that around: decide what performance would be worth having, then find out whether the data can get there.
 
 The required performance comes from the economics in the next section, and it is often lower than people expect. A model that runs on its own has to be right often enough that its errors cost less than the work it replaces. A model whose output a person reviews only has to make the review cheaper than starting from scratch. Those two bars can be far apart, so "accurate enough" always needs a second half: accurate enough for which design?
 
@@ -84,7 +84,7 @@ No pilot is worth more than this, and an imperfect pilot is worth less.
 
 The common approach picks a threshold by default (a probability of one half) or to maximize F1, and reports accuracy. That works for comparing models. It also treats every error as costing the same, and in a business they rarely do. Approving something that should have been stopped and stopping something that should have gone through have different prices.
 
-The standard fix is expected value. Provost and Fawcett (2013) frame each use of a model as a set of outcomes, each with a probability and a cost or benefit, and evaluate the model by the probability-weighted sum; profit curves show that sum across thresholds. Elkan (2001) showed that the best threshold follows from the costs: the right cutoff moves with the ratio of what each kind of error costs. Commercial tools build the same thing in. DataRobot's profit curve, for example, attaches a payoff to each cell of the confusion matrix and picks the threshold that maximizes profit.
+The standard fix is expected value. Provost and Fawcett (2013) frame each use of a model as a set of outcomes, each with a probability and a cost or benefit, and evaluate the model by the probability-weighted sum; profit curves show that sum across thresholds. Elkan (2001) showed that the best threshold follows from the costs. Commercial tools build the same thing in; DataRobot's profit curve attaches a payoff to each cell of the confusion matrix and picks the threshold that maximizes profit.
 
 What these usually leave out is the people. In most systems a person sits somewhere in the loop, and their time and their accuracy belong in the same sum.
 
@@ -103,26 +103,16 @@ Put the system and the people together and each item ends in one of a handful of
 | Wrong, reviewed | Missed it | None | Time to review, plus the error |
 | No model | Did it by hand | A correct output | Time to do it from scratch |
 
-Two rows are easy to forget. A reviewer can overturn a correct output, changing a right answer into a wrong one; the review cost money and created the error. And a reviewer can spend time on an edit that changes nothing that matters, which costs time without changing the value.
-
-"The error" is rarely one number. Approving what should have been stopped and stopping what should have gone through cost different amounts; so do a number that's too high and one that's too low. Price each kind separately. Every later piece in the series fills in this same table at its own level: per score, per field, per step, per handoff.
+Two rows are easy to forget. A reviewer can overturn a correct output, so the review cost money and created the error. And a reviewer can spend time on an edit that changes nothing that matters. "The error" is also rarely one number: approving what should have been stopped and stopping what should have gone through cost different amounts, so price each kind separately. Every later piece in the series fills in this same table at its own level: per score, per field, per step, per handoff.
 
 ### Where the numbers come from
 
-None of the cells in that table arrive with a number attached. The full treatment is in [Where the Numbers Come From](2026-11-29-where-the-numbers-come-from.md); the short version is three moves. Start every input as a range, not a point: a low, a likely, and a high value, from whoever knows the work best. Find which inputs could flip the decision if they sat at either end of their range. Measure those, and leave the rest as estimates. Hubbard (2014) makes the case that this is where measurement pays, and that the inputs with the most information value are often the ones nobody has measured.
-
-The usual sources are mundane. Time to confirm, fix, or redo comes from timed sessions or system timestamps, multiplied by what an hour of that capacity costs, which is the logic of time-driven costing (Kaplan and Anderson, 2004). The cost of an error comes from tracing a sample of past errors to what each one cost downstream. Costs too rare to observe come from structured expert judgment, captured as a distribution rather than a single guess (O'Hagan et al., 2006).
+None of the cells in that table arrive with a number attached. The full treatment is in [Where the Numbers Come From](2026-11-29-where-the-numbers-come-from.md); the short version is three moves. Start every input as a range: a low, a likely, and a high value from whoever knows the work best. Find which inputs could flip the decision at either end of their range. Measure those, and leave the rest as estimates. Hubbard (2014) makes the case that this is where measurement pays, and that the inputs worth the most to measure are often the ones nobody has measured. The sources are mundane: timed work and system timestamps for labor, a sample of past errors traced to what they cost, and structured expert judgment for costs too rare to observe. A [workbook](/assets/files/is-it-worth-it-workbook.xlsx) and a [Python package](https://github.com/ChristopherDaigle/is-it-worth-it) carry every calculation in this piece and that one.
 
 #### Checks
 
 1. **Price every row of the table.** For each outcome and each kind of error, record a low, likely, and high value, and where the number came from: measured, estimated, or elicited.
 2. **Find the inputs that matter.** Move each one across its range while holding the others at their likely values. Measure the ones that change the decision; leave the rest as estimates.
-
-### How hard to look
-
-The next three parts describe how to measure the people around a system: how often they catch errors, what counts as a correction, and how routing changes them. Each measurement costs time and attention. Whether it is worth doing depends on what an uncaught error costs.
-
-If a wrong output is cheap, say a clumsy sentence in an internal summary that someone will reread anyway, a careful estimate of how often reviewers catch errors changes nothing, and the right amount of measurement is close to none. If a wrong output moves money, reaches a customer, or creates an obligation, the same estimate can decide whether the system should run at all. This is the value-of-information logic from the first section, applied to the measurement itself.
 
 ### The person checking the work
 
@@ -134,13 +124,13 @@ That changes the question. "Is the model accurate enough?" becomes "Is the model
 
 **In practice, reviewers catch errors some of the time, and occasionally make new ones.** A reviewer catches a wrong output with some probability, and that probability is uncertain and can move. Bansal and colleagues (2021) tested people working with an AI about as accurate as they were, on controlled language tasks. The teams did better than either the people or the AI alone, which supports everything above. But when the AI explained its answers, people became more likely to accept its recommendation whether it was right or not. The draft that makes review cheap is also a draft that is easy to agree with. Reviewers also overturn correct outputs now and then, and that rate belongs in the sum too.
 
-So treat the catch rate and the overturn rate as quantities to estimate, with their uncertainty, rather than constants.
+So treat the catch rate and the overturn rate as quantities to estimate, with their uncertainty. How precisely depends on what an uncaught error costs: if a wrong output is cheap, a written guess is enough; if it moves money or reaches a customer, measure. How to run the measurements is in [Where the Numbers Come From](2026-11-29-where-the-numbers-come-from.md).
 
 #### Checks
 
-1. **State a prior.** Before any data, write down the expected catch rate and how confident that expectation is, for example "about nine in ten, held loosely." That is a Bayesian prior. It is the cheapest starting point and often a reasonable one, as long as it is written where it can be checked later.
-2. **Measure before launch.** Before the system goes in, give reviewers outputs to check, some correct and some wrong on purpose, and record how often they catch the wrong ones and how often they change the right ones.
-3. **Measure again after launch, and update.** Keep mixing a small number of known-wrong items into live work, and double-review a sample of confirmed and edited items. The observed rates can stand on their own as frequencies with confidence intervals (the frequentist route), or they can update the prior (the Bayesian route). Either way, compare them with the pre-launch numbers. A catch rate that falls as people come to trust the system is the effect Bansal and colleagues describe, showing up in production.
+1. **State a prior.** Before any data, write down the expected catch and overturn rates as ranges, for example "about nine in ten, held loosely." That is a Bayesian prior, and it is the cheapest place to start.
+2. **Measure before launch, and again after.** Seeded errors and double review, before the system goes in and on live work afterward, either standing alone as frequencies or updating the prior.
+3. **Compare the two.** A catch rate that falls as people come to trust the system is the effect Bansal and colleagues describe, showing up in production.
 
 ### What counts as a correction
 
@@ -150,14 +140,12 @@ Some edits don't change anything that matters. The model writes "Street" and the
 
 Whether an edit matters depends on the use, and the business decides it. Lowercasing is cosmetic in a mailing label and material in a code that a case-sensitive system has to match. "Dark blue" and "navy blue" are the same answer for most purposes and different products at a paint counter.
 
-The opposite error is the one from the previous part: an output left unchanged is not necessarily right. A reviewer who stops looking makes no edits, and the count of misses goes down while the error rate goes up.
+The opposite error is the one from the previous part: a reviewer who stops looking makes no edits, so the count of misses goes down while the error rate goes up.
 
 #### Checks
 
 1. **Define a material change, field by field, with the business owner.** For each field or decision, write down what kind of difference changes the outcome. Most of the work is in the exceptions, like the case-sensitive code or the paint color.
-2. **Normalize the differences that never matter.** Where case, abbreviations, spacing, or punctuation are known not to matter for a field, compare outputs after normalizing them, so those edits never count as misses.
-3. **Label a sample of edits.** Have someone other than the original reviewer mark a sample of edits as material or not, and as fixes or overturns. Those shares convert a raw edit rate into an error rate.
-4. **Keep the cost of non-material edits in the review cost.** A reviewer who spends time changing "Street" to "St." spent that time. It doesn't belong in the error cost, but it does belong in the cost of review, and if it's large it is a reason to fix the output format.
+2. **Label a sample of edits.** Have someone other than the original reviewer mark a sample of edits as material or not, and as fixes or overturns. Those shares convert a raw edit rate into an error rate. Time spent on edits that don't matter stays in the cost of review.
 
 ::: {.callout-note collapse="true"}
 ## The math: imperfect review and what edits measure
@@ -181,15 +169,13 @@ With no overturns this is $m e / c$. Reading $e$ directly as the error rate assu
 
 Reviewing everything is the simplest design and often the right first one. Review costs time, though, and capacity is limited, so most systems eventually route: some items go straight through, and others go to a person. There are three standard reasons to send an item to a person.
 
-- **Low confidence.** Chow (1970) worked out the optimal rule for a system that can decline to decide: act only when confidence is high enough, and trade the error rate against the share of items set aside. Madras, Pitassi, and Zemel (2018) extended the idea to learning to defer, where the model is trained knowing a person will handle what it passes on, so it can defer where that person is strong.
-- **High stakes.** Some items carry a large price of being wrong even when the model is confident. They go to a person because of the stakes, not the confidence.
-- **Kick-out conditions.** Some items have a field, value, classification, or decision the system isn't set up to handle. These are the same deviations a person would make from the standard process without AI. Insurance operations have worked this way for a long time: rules-based underwriting sends routine applications straight through, and exception-based underwriting takes over when the system detects something different about a particular application (PropertyCasualty360, 2008).
+- **Low confidence.** Chow (1970) worked out the optimal rule for a system that can decline to decide, trading the error rate against the share of items set aside. Madras, Pitassi, and Zemel (2018) extended it to learning to defer, where the model is trained knowing a person will handle what it passes on.
+- **High stakes.** Some items carry a large price of being wrong even when the model is confident.
+- **Kick-out conditions.** Some items have a field, value, or decision the system isn't set up to handle: the same deviations a person would make from the standard process without AI. Insurance operations have long worked this way, sending routine applications straight through and taking over when the system detects something different about one (PropertyCasualty360, 2008).
 
 #### Selective review changes the reviewer
 
-Those reasons fall into two kinds. Kick-outs and high-stakes rules are business decisions: an item goes to a person because of what it is, whether or not the model would have handled it well. Confidence and performance routing are measurement decisions: once a system has run long enough to show where it does well and where it does poorly, items in the weak areas go to people so they can correct them.
-
-As performance routing tightens, the job changes. People who used to produce or review every item now see a small set, concentrated where errors are likely. A catch rate measured when they reviewed everything doesn't carry over, and it can move in either direction.
+Those reasons fall into two kinds. Kick-outs and high-stakes rules are business decisions: an item goes to a person because of what it is. Confidence and performance routing are measurement decisions: once a system has shown where it does poorly, items in those areas go to people so they can correct them. As performance routing tightens, people who used to review every item see a small set concentrated where errors are likely, and a catch rate measured under the old job doesn't carry over. It can move in either direction.
 
 It can rise. In visual search experiments, people miss rare targets far more often than common ones. Wolfe, Horowitz, and Kenner (2005) found observers missed 11% of common targets, 25% of rare ones, and 52% of very rare ones. A queue where errors are common may be easier to stay sharp in than one where they almost never appear. It can also fall. The routed items are harder by construction, and the items that skip review get no second look at all, so their errors depend entirely on the model. Parasuraman and Manzey (2010), reviewing the research on complacency and bias in the use of automation, found that complacency appears in both novices and experts and isn't overcome by simple practice.
 
@@ -320,10 +306,8 @@ Most funding reviews ask whether the model is accurate. The better question is w
 - Elkan, C. (2001). "The Foundations of Cost-Sensitive Learning." *Proceedings of the Seventeenth International Joint Conference on Artificial Intelligence*, 973–978.
 - Howard, R. A. (1966). "Information Value Theory." *IEEE Transactions on Systems Science and Cybernetics* SSC-2(1): 22–26.
 - Hubbard, D. W. (2014). *How to Measure Anything: Finding the Value of "Intangibles" in Business*, 3rd ed. Wiley.
-- Kaplan, R. S., and S. R. Anderson (2004). "Time-Driven Activity-Based Costing." *Harvard Business Review*, November: 131–138.
 - Madras, D., T. Pitassi, and R. Zemel (2018). "Predict Responsibly: Improving Fairness and Accuracy by Learning to Defer." *Advances in Neural Information Processing Systems 31*.
 - Myers, S. C. (1977). "Determinants of Corporate Borrowing." *Journal of Financial Economics* 5(2): 147–175.
-- O'Hagan, A., C. E. Buck, A. Daneshkhah, J. R. Eiser, P. H. Garthwaite, D. J. Jenkinson, J. E. Oakley, and T. Rakow (2006). *Uncertain Judgements: Eliciting Experts' Probabilities*. Wiley.
 - Parasuraman, R., and D. H. Manzey (2010). "Complacency and Bias in Human Use of Automation: An Attentional Integration." *Human Factors* 52(3): 381–410.
 - PropertyCasualty360 (2008). "Standing Guard." August 31, 2008. Quotes John Lucker of Deloitte on rules-based and exception-based underwriting.
 - Provost, F., and T. Fawcett (2013). *Data Science for Business*. O'Reilly Media. Chapters 7 and 8.
@@ -332,5 +316,6 @@ Most funding reviews ask whether the model is accurate. The better question is w
 ```{=html}
 <script src="/assets/vendor/observable/d3-7.8.5.min.js"></script>
 <script src="/assets/vendor/observable/plot-0.6.11.umd.min.js"></script>
+<script src="/assets/js/worth-it-model.js"></script>
 <script src="/assets/js/is-it-possible-and-is-it-worth-it.js"></script>
 ```

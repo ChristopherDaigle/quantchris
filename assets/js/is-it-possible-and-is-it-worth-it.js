@@ -34,74 +34,9 @@
   style.textContent = css;
   document.head.appendChild(style);
 
-  // ---------- model ----------
-  // Abramowitz and Stegun 7.1.26; absolute error below 1.5e-7.
-  function erf(x) {
-    var sign = x < 0 ? -1 : 1;
-    x = Math.abs(x);
-    var t = 1 / (1 + 0.3275911 * x);
-    var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
-    return sign * y;
-  }
-  function Phi(z) { return 0.5 * (1 + erf(z / Math.SQRT2)); }
-
-  var V = 1; // value of a correct output: the unit everything is measured in
-
-  // Items scoring at or above t go straight through; the rest are reviewed.
-  function at(t, p, d) {
-    var a = p.a, sep = (d === undefined ? p.d : d);
-    var rightRev = a * Phi(t - sep);        // correct outputs sent to review
-    var wrongRev = (1 - a) * Phi(t);        // wrong outputs sent to review
-    var rightThru = a - rightRev;
-    var wrongThru = (1 - a) - wrongRev;
-    var ev = rightThru * V
-      - wrongThru * p.k
-      + rightRev * ((1 - p.o) * (V - p.r) - p.o * (p.k + p.r))
-      + wrongRev * (p.c * (V - p.f) - (1 - p.c) * (p.k + p.r))
-      - p.b;
-    var R = rightRev + wrongRev;
-    return {
-      t: t, R: R, ev: ev,
-      errQueue: R > 1e-9 ? wrongRev / R : 0,
-      errOut: wrongThru + wrongRev * (1 - p.c) + rightRev * p.o
-    };
-  }
-
-  function curve(p, d) {
-    var sep = (d === undefined ? p.d : d), pts = [];
-    var lo = -6, hi = sep + 6, n = 500;
-    for (var i = 0; i <= n; i++) pts.push(at(lo + (hi - lo) * i / n, p, sep));
-    return pts;
-  }
-
-  // Threshold at which exactly a share kappa of items is reviewed (R rises with t).
-  function boundary(p, d, kappa) {
-    var sep = (d === undefined ? p.d : d), lo = -12, hi = sep + 12;
-    for (var i = 0; i < 80; i++) {
-      var mid = (lo + hi) / 2;
-      if (at(mid, p, sep).R > kappa) hi = mid; else lo = mid;
-    }
-    return at(lo, p, sep);
-  }
-
-  // Best feasible point: the grid maximum among points within capacity,
-  // compared with the exact point on the capacity boundary.
-  function bestFeasible(pts, kappa, p, d) {
-    var best = null;
-    for (var i = 0; i < pts.length; i++) {
-      if (pts[i].R <= kappa + 1e-9 && (!best || pts[i].ev > best.ev)) best = pts[i];
-    }
-    if (p && kappa > 0 && kappa < 1) {
-      var e = boundary(p, d, kappa);
-      if (!best || e.ev > best.ev) best = e;
-    }
-    return best;
-  }
-  function bestAny(pts) {
-    var best = pts[0];
-    for (var i = 1; i < pts.length; i++) if (pts[i].ev > best.ev) best = pts[i];
-    return best;
-  }
+  // ---------- model (shared: assets/js/worth-it-model.js) ----------
+  if (typeof window.WorthIt === "undefined") return;
+  var M = window.WorthIt, V = M.V, at = M.at, curve = M.curve, bestFeasible = M.bestFeasible, bestAny = M.bestAny;
 
   // ---------- parameters and controls ----------
   var defaults = { a: 0.8, d: 1.5, k: 3, s: 0.6, r: 0.15, f: 0.4, c: 0.9, o: 0.02, kappa: 0.4, b: 0.05 };
