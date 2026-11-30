@@ -21,7 +21,7 @@ Most business cases for AI fill in the costs with whatever number is closest to 
 
 The framework's governing principle applies here too. How hard to look depends on what a wrong outcome costs. A system whose errors are cheap needs a page of written estimates. A system whose errors move money or reach customers needs the measurements below.
 
-A [workbook](/assets/files/is-it-worth-it-workbook.xlsx) carries every step: an inputs sheet with a low, likely, and high value, source, owner, and date for each number; the outcome table; the sensitivity sweep; and the reviewer calculations. A [Python package](https://github.com/ChristopherDaigle/is-it-worth-it) implements the same formulas for anyone who would rather work in code, with tests that reproduce the workbook's numbers.
+A [workbook](/assets/files/worthit-workbook.xlsx) carries every step in dollars and minutes: inputs with a low, likely, and high value, source, owner, and date; the outcome table and the best share to check; which inputs could change the answer; and the reviewer calculations. A [Python package](https://github.com/ChristopherDaigle/worthit) implements the same formulas for anyone who would rather work in code, with tests that reproduce the workbook's numbers.
 
 ## What you need
 

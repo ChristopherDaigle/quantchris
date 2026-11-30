@@ -136,7 +136,7 @@
 
   function draw() {
     var vals = read();
-    if (!vals) { msg.textContent = "Each row needs low ≤ likely ≤ high, within sensible bounds (rates between 0 and 1)."; return; }
+    if (!vals) { msg.textContent = "Each row needs low <= likely <= high, within sensible bounds (rates between 0 and 1)."; return; }
     msg.textContent = "";
     var base = point(vals, "m");
     var mid = M.advantage(base);
@@ -167,7 +167,7 @@
       width: w, height: 40 + rows.length * (narrow ? 34 : 30),
       marginLeft: narrow ? 8 : 230, marginRight: 16, marginTop: narrow ? 8 : 24, marginBottom: 40,
       style: { fontFamily: "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif", fontSize: "12px", color: INK, background: "transparent" },
-      x: { domain: [ext[0] - pad, ext[1] + pad], label: "Advantage per item over the current process →", labelAnchor: "right", tickFormat: num, grid: true },
+      x: { domain: [ext[0] - pad, ext[1] + pad], label: "Advantage per item over the current process", labelAnchor: "right", tickFormat: num, grid: true },
       y: { domain: order, label: null, axis: narrow ? null : "left", padding: 0.35 },
       marks: [
         Plot.gridX({ stroke: GRID, strokeOpacity: 1 }),

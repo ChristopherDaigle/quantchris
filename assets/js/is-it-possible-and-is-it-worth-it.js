@@ -189,8 +189,8 @@
       width: w, height: Math.round(Math.max(230, Math.min(380, w * 0.62))),
       marginLeft: 52, marginRight: 16, marginTop: 24, marginBottom: 44,
       style: { fontFamily: "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif", fontSize: "12px", color: INK, background: "transparent" },
-      x: { domain: [0, 1], tickFormat: pct, label: "Share of items reviewed by a person →", labelAnchor: "right", labelOffset: 36 },
-      y: { domain: [ymin - pad, ymax + pad], label: "↑ Expected value per item", labelAnchor: "top", tickFormat: num },
+      x: { domain: [0, 1], tickFormat: pct, label: "Share of items reviewed by a person", labelAnchor: "right", labelOffset: 36 },
+      y: { domain: [ymin - pad, ymax + pad], label: "Expected value per item", labelAnchor: "top", tickFormat: num },
       marks: marks
     });
     svg.setAttribute("role", "img");
@@ -275,8 +275,8 @@
       width: w, height: h,
       marginLeft: 52, marginRight: narrow ? 16 : Math.min(190, Math.round(w * 0.3)), marginTop: 20, marginBottom: 44,
       style: { fontFamily: "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif", fontSize: "12px", color: INK, background: "transparent" },
-      x: { domain: [0, 4], label: narrow ? "Separation →" : "Separation: how well confidence tells right from wrong →", labelAnchor: "right", labelOffset: 36 },
-      y: { domain: [y0, y1], label: "↑ Expected value per item", labelAnchor: "top", tickFormat: num },
+      x: { domain: [0, 4], label: narrow ? "Separation" : "Separation: how well confidence tells right from wrong", labelAnchor: "right", labelOffset: 36 },
+      y: { domain: [y0, y1], label: "Expected value per item", labelAnchor: "top", tickFormat: num },
       marks: marks
     });
     svg.setAttribute("role", "img");
