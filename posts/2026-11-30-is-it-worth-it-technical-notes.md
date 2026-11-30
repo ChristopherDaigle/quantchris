@@ -14,7 +14,9 @@ These notes are the long version of [Is It Possible, and Is It Worth It?](2026-1
 
 ## The example
 
-A subscription company's support team handles 100,000 refund and dispute requests a year. A support rep, a person on that team, reads the account, decides, and writes the reply. A model can draft the decision and the reply instead, for a rep to check or for sending straight out.
+The example is made up. I can't share numbers from my own work, so I've used a business most readers know from the customer side and round numbers that keep the arithmetic easy to follow. Nothing below depends on the industry: claims, invoices, and loan applications work the same way.
+
+Picture a subscription company whose support team handles 100,000 refund and dispute requests a year. A support rep, a person on that team, reads the account, decides, and writes the reply. A model can draft the decision and the reply instead, for a rep to check or for sending straight out.
 
 | Input | Value |
 |---|---|
@@ -27,7 +29,7 @@ A subscription company's support team handles 100,000 refund and dispute request
 | How often the model is right ($a$) | 80% |
 | How well its confidence separates right from wrong ($\delta$) | 1.5 |
 | Share of bad drafts reviewers catch ($c$) | 90% |
-| Share of good drafts reviewers break ($o$) | 2% |
+| Share of good drafts reviewers change to wrong ($o$) | 2% |
 | Share of requests reps can check ($\kappa$) | 40% |
 | Cost and time to build ($B$, $T$) | $200,000 and four months |
 
@@ -39,9 +41,11 @@ One principle runs through all of it: **the depth of the checking should match w
 
 ### Is it possible?
 
-The usual feasibility question is "can we build a model that's accurate?", with "accurate" left undefined until the results come in. Turn that around: decide what performance would be worth having, then find out whether the data can get there.
+Possible means a system can make these decisions well enough, with the information that exists, for the design in mind to pay for itself. The usual feasibility question is "can we build a model that's accurate?", with "accurate" left undefined until the results come in. Turn that around: first make sure the problem is one a system can solve, then decide what performance would be worth having, then find out whether the data can get there.
 
-The required performance comes from the economics in the next section, and it is often lower than people expect. A model that runs on its own has to be right often enough that its errors cost less than the work it replaces. A model whose output a person reviews only has to make the review cheaper than starting from scratch. Those two bars can be far apart, so "accurate enough" always needs a second half: accurate enough for which design?
+**Scope the problem first.** Some problems have no suitable solution as stated. The information the decision rests on may not be in the data (reps settle disputes by phone), the rules may change faster than anything could learn them, or experts may not agree on the right answer. No model fixes those; a policy, a process change, or better records might. Scoping also works in the other direction: a problem with no solution as stated often has one in a narrower form. Deciding every dispute may be out of reach while deciding routine refunds, or drafting the reply for a rep, is not.
+
+**Then set the bar from the economics.** The required performance comes from the outcome prices in the next section, and it is often lower than people expect. A model that runs on its own has to be right often enough that its errors cost less than the work it replaces. A model whose output a person reviews only has to make the review cheaper than starting from scratch. In the refund example, the first bar is 84%: each right decision saves $9.50 and each wrong one costs $50.50. With a rep checking every draft, the bar is about 18%, because most mistakes get fixed for $5. So "accurate enough" always needs a second half: accurate enough for which design?
 
 Start from the simplest version that could work: a written rule, or an off-the-shelf model given the policy and nothing else. Measure it against the bar on recent work. If it clears the bar, the answer is yes, and there is a fair case for using it as it is. If it falls short, the gap is what a custom build has to close, and the two checks below on agreement and learning curves say whether closing it is realistic.
 
@@ -49,11 +53,12 @@ How much to spend finding out is its own decision. Howard (1966) defined the val
 
 #### Checks
 
-1. **Derive the bar from the economics.** Before modeling, write down the break-even performance for each design under consideration: full automation, review of everything, review of some items. Rough numbers are fine. The point is to have a target before there is a result to rationalize.
-2. **Measure the current process and the simplest version.** What does today's process achieve, and at what cost? A model has to beat that, not zero. Then run a written rule or an off-the-shelf model against the same work. If it clears the bar, consider using it; if not, the gap is what the build must close.
-3. **Find the ceiling.** Have two qualified people label the same sample independently and see how often they agree. Labels carry that disagreement, and no evaluation against them can show performance much beyond it.
-4. **Draw a learning curve.** Train on growing slices of the data and plot error against the amount of data. Test error falls toward a floor as the data grows (Cortes et al., 1993). Where the curve flattens says whether more data would help or the signal has run out.
-5. **Spend on checking what the information is worth.** Estimate what a pilot could change. If the project is cheap, or no plausible result would change the decision, skip the study and decide. If being wrong would be expensive, the pilot is worth paying for.
+1. **Scope the problem.** Confirm the decision can be made from information the system will have, under rules stable enough to learn, with an answer experts agree on. If not, narrow the problem or fix the process first.
+2. **Derive the bar from the economics.** Before modeling, write down the break-even performance for each design under consideration: full automation, review of everything, review of some items. Rough numbers are fine. The point is to have a target before there is a result to rationalize.
+3. **Measure the current process and the simplest version.** What does today's process achieve, and at what cost? A model has to beat that, not zero. Then run a written rule or an off-the-shelf model against the same work. If it clears the bar, consider using it; if not, the gap is what the build must close.
+4. **Find the ceiling.** Have two qualified people label the same sample independently and see how often they agree. Labels carry that disagreement, and no evaluation against them can show performance much beyond it.
+5. **Draw a learning curve.** Train on growing slices of the data and plot error against the amount of data. Test error falls toward a floor as the data grows (Cortes et al., 1993). Where the curve flattens says whether more data would help or the signal has run out.
+6. **Spend on checking what the information is worth.** Estimate what a pilot could change. If the project is cheap, or no plausible result would change the decision, skip the study and decide. If being wrong would be expensive, the pilot is worth paying for.
 
 ::: {.callout-note collapse="true"}
 ### The math: break-even performance and the value of a pilot
@@ -178,7 +183,7 @@ Everything above is a running rate: savings per request once the system is live.
 3. **Set a useful life,** and check the case still holds over it, since models and processes change.
 
 ::: {.callout-note collapse="true"}
-## The math: payback and net value
+### The math: payback and net value
 
 Let $B$ be the build cost, $T$ the months to build, and $\Delta$ the yearly savings once running (volume times savings per request). Ignoring ramp-up, the build is paid back $12B/\Delta$ months after launch, or $T + 12B/\Delta$ months after the money is committed. Over $H$ years of use the net value is $H\Delta - B$, or with an annual discount rate $i$,
 
@@ -256,7 +261,7 @@ Accuracy and separation are different things. Accuracy $a$ is how often the mode
 
 When the expected value comes up short, organizations usually do one of two things. They stop, or someone senior calls the project strategic and it goes ahead anyway. Both are reasonable, and the second is right more often than data scientists tend to admit. The trouble is how it usually gets said. "Strategic" rarely comes with a statement of what the project was supposed to buy, so nobody can check later whether it bought it.
 
-Economists have a name for this kind of return: option value. Myers (1977) pointed out that a large part of a firm's value sits in growth opportunities that behave like call options: the right, but not the obligation, to invest later. A first AI project can create that right. It can prove the organization is able to do this kind of work, build a team that knows how, or earn the standing to take on something bigger. Bowman and Hurry (1993) carried the idea into strategy: small investments are often made more for the choices they open up than for what they pay on their own.
+Economists call this kind of return *option value*: what an investment is worth for the choices it opens up later, on top of what it earns on its own. Myers (1977) pointed out that a large part of a firm's value sits in growth opportunities that behave like call options: the right, but not the obligation, to invest later. A first AI project can create that right. It can prove the organization is able to do this kind of work, build a team that knows how, or earn the standing to take on something bigger. Bowman and Hurry (1993) carried the idea into strategy: small investments are often made more for the choices they open up than for what they pay on their own.
 
 **Start simple: the option against the shortfall.** A project that comes up short on its own numbers is still worth taking on when the option it creates is worth more than the shortfall. That one comparison is enough to turn "strategic" into a claim that can be checked.
 
@@ -296,6 +301,7 @@ Ask for them before AI work is funded, and again before a system is allowed to d
 
 **Is it possible?**
 
+- The problem scoped: the information, rules, and agreed answers a system would need, or a narrower version that has them.
 - The break-even performance for each design, written down before modeling.
 - The current process and the simplest version (a rule or an off-the-shelf model), measured against the bar.
 - Expert agreement on a shared sample, as the ceiling.
@@ -366,7 +372,9 @@ Most inputs won't change the decision no matter where in their range they fall. 
 
 **Start simple: move one input at a time.** Hold every input at its likely value, move one to its low and then its high value, and record how much the decision changes. Repeat for each input and sort by the size of the swing. Inputs whose swing crosses break-even, so that the decision flips from yes to no within their range, are the ones to measure first.
 
-The figure below does this for the refund example. The decision is the yearly savings of the best design within review capacity, compared with handling every request by hand: positive means the system is worth having. Each bar shows how far that value moves as one input goes from its low to its high value. Bars that cross the break-even line are marked: those inputs can flip the decision on their own. The ranges are editable, so a reader can enter their own.
+The figure below does this for the refund example. Each bar is one input. It shows the yearly savings of the best design within review capacity, compared with handling every request by hand, as that input moves from its low to its high value; the label at each end is the input's value there. Left of the dashed line the system loses money. A bar that crosses the line belongs to an input that can flip the decision on its own. The ranges are editable, so a reader can enter their own.
+
+Here only the top bar crosses: at $20 per wrong decision the system saves about $647,000 a year, and at $200 it loses about $348,000. Every other input changes how much the system saves, not whether it saves.
 
 ```{=html}
 <figure class="qc-fig" id="fig-sensitivity">

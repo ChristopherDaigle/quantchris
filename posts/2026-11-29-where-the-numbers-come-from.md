@@ -2,7 +2,7 @@
 title: "Where the Numbers Come From"
 subtitle: "A companion to Is It Possible, and Is It Worth It?"
 date: "2026-11-29"
-description: "Deciding whether an AI system is worth it takes about a dozen numbers that almost nobody has on hand. How I'd get each one quickly, and how to tell which one to get first."
+description: "Deciding whether an AI system is worth it takes about a dozen numbers. Some organizations track most of them already; most have a few gaps. How I'd check or fill each one quickly, and how to tell which one matters most."
 categories:
   - "Decision-making"
   - "Evaluation"
@@ -10,12 +10,12 @@ in-progress: true
 draft: false
 ---
 
-The refund example in [Is It Possible, and Is It Worth It?](2026-11-29-is-it-possible-and-is-it-worth-it.md) ran on about a dozen numbers: how long a request takes, what an hour of a support rep's time costs, how often the model is right, what a wrong decision costs, what the build costs, and so on. Almost none of them sit in a report waiting to be used. Most business cases fill the gaps with whatever is closest to hand, and the decision ends up resting on the guess nobody questioned.
+The refund example in [Is It Possible, and Is It Worth It?](2026-11-29-is-it-possible-and-is-it-worth-it.md) ran on about a dozen numbers: how long a request takes, what an hour of a support rep's time costs, how often the model is right, what a wrong decision costs, what the build costs, and so on. Some organizations track most of these already, especially ones that cost out their operations or run pilots as a matter of course. Where there are gaps, business cases tend to fill them with whatever is closest to hand, and the decision can end up resting on the one guess nobody questioned. The approach below works either way: it checks the numbers you have and fills in the ones you don't.
 
 My approach is the same for every number:
 
 1. **Start with a range,** not a single figure: a low, a likely, and a high value from whoever knows the work best.
-2. **Find the one that matters.** Usually only one or two numbers can change the answer.
+2. **Find the ones that matter.** Usually only one or two numbers can change the answer.
 3. **Measure those,** and leave the rest as estimates.
 4. **Write down where each came from,** so the next person can check it.
 
@@ -35,21 +35,25 @@ My approach is the same for every number:
 | Running cost per request | $0.50 | The bill at your volume, plus monitoring and upkeep |
 | Cost and time to build | $200,000 and four months | The team, the months, and the vendor or compute costs, from whoever will do the work. Add a margin: builds run long more often than short |
 
-Most of this is a week or two of work. The timed session does triple duty, and the silent run tells you more than any test set will, because it uses the requests you'll get in production.
+Where a number is missing, filling it is usually a week or two of work. One timed session gives you four of the numbers, and the silent run is more convincing than any test set, because it uses the requests the system will see once it's live.
 
 ## Which number to get first
 
-Some numbers change how much the system is worth. Very few change whether it's worth it at all. The chart below moves each number from its low to its high value, one at a time, and shows what happens to the yearly savings. A bar that crosses zero belongs to a number that can flip the decision on its own.
+Some numbers change how much the system is worth. Very few change whether it's worth doing at all, and those are the ones to measure first. This chart finds them.
+
+Each bar is one input. It shows what the system saves in a year as that input moves from its low value to its high value, with everything else held at the example's values. The label at each end of a bar is the input's value at that end. Anything left of the dashed line means the system loses money compared with today.
 
 ```{=html}
 <figure class="qc-fig" id="fig-sensitivity">
-  <noscript><p>This figure needs JavaScript. It shows how much the yearly savings change as each input moves from its low to its high value.</p></noscript>
+  <noscript><p>This figure needs JavaScript. It shows how the yearly savings change as each input moves from its low to its high value.</p></noscript>
 </figure>
 ```
 
-In the refund example, only one number can flip the answer: **the cost of a wrong decision.** At $20, the system saves about $650,000 a year. At $200, it loses about $350,000. Everything else, including the model's accuracy, changes the size of the savings but not the sign.
+Read the top bar first. If a wrong decision costs $20, the system saves about $650,000 a year. If it costs $200, the system loses about $350,000. The bar crosses the line, so that one number, on its own, decides whether the project is worth doing. Every other bar stays on the right side: accuracy, rep time, and the rest change the size of the savings, not the answer.
 
-The chart also draws all the numbers at once, many times. Here the system beats today's process in about two draws out of three, and almost all of the doubt comes from that one number. Pinning it down is worth roughly $70,000 a year in better decisions, far more than a few weeks of tracing past mistakes would cost. Knowing the model's accuracy exactly is worth much less. So the first week of measurement goes to the cost of a wrong decision.
+The summary under the chart adds one more check. It draws every number at random from its range at the same time, 1,000 times, and counts how often the system comes out ahead. Here it wins about two draws in three, and most of the doubt traces back to the cost of a wrong decision. Pinning that number down is worth roughly $70,000 a year in better decisions, far more than a couple of weeks tracing past mistakes would cost. Knowing the model's accuracy exactly is worth much less, about $20,000. So the first week of measurement goes to the cost of a wrong decision.
+
+With your own numbers, the input that matters may be a different one, or there may be none. Open "Edit the ranges" under the chart and try it.
 
 ## Three traps
 

@@ -31,24 +31,25 @@
   }
 
   // Inputs for the refund example: dollars per request, minutes, and rates.
-  var VOLUME = 100000;
+  // A correct decision is worth what it costs today ($10), held fixed.
+  // fmt says how to print the input's value at each end of its bar.
+  var VOLUME = 100000, VALUE = 10;
   var defs = [
-    { key: "value", label: "Value of a correct decision", lo: 10, m: 10, hi: 10, min: 0, max: 1e6 },
-    { key: "k", label: "Cost of a wrong decision", lo: 20, m: 50, hi: 200, min: 0, max: 1e6 },
-    { key: "hourly", label: "Cost of a rep's hour", lo: 40, m: 50, hi: 60, min: 0, max: 1e4 },
-    { key: "mhand", label: "Minutes for a rep to handle one", lo: 9, m: 12, hi: 15, min: 0, max: 1e4 },
-    { key: "mconf", label: "Minutes for a rep to confirm a draft", lo: 2, m: 3, hi: 5, min: 0, max: 1e4 },
-    { key: "mfix", label: "Minutes for a rep to fix a draft", lo: 4, m: 6, hi: 10, min: 0, max: 1e4 },
-    { key: "b", label: "Running cost per request", lo: 0.25, m: 0.5, hi: 1, min: 0, max: 1e4 },
-    { key: "a", label: "How often the model is right", lo: 0.7, m: 0.8, hi: 0.85, min: 0, max: 1 },
-    { key: "d", label: "How well it knows when it's wrong", lo: 1.0, m: 1.5, hi: 2.0, min: 0, max: 6 },
-    { key: "c", label: "Share of bad drafts reviewers catch", lo: 0.75, m: 0.9, hi: 0.95, min: 0, max: 1 },
-    { key: "o", label: "Share of good drafts reviewers break", lo: 0, m: 0.02, hi: 0.05, min: 0, max: 1 },
-    { key: "kappa", label: "Share of drafts reps can check", lo: 0.3, m: 0.4, hi: 0.5, min: 0, max: 1 }
+    { key: "k", label: "Cost of a wrong decision", fmt: "usd", lo: 20, m: 50, hi: 200, min: 0, max: 1e6 },
+    { key: "hourly", label: "Cost of a rep's hour", fmt: "usd", lo: 40, m: 50, hi: 60, min: 0, max: 1e4 },
+    { key: "mhand", label: "Minutes to handle one by hand", fmt: "min", lo: 9, m: 12, hi: 15, min: 0, max: 1e4 },
+    { key: "mconf", label: "Minutes to confirm a good draft", fmt: "min", lo: 2, m: 3, hi: 5, min: 0, max: 1e4 },
+    { key: "mfix", label: "Minutes to fix a bad draft", fmt: "min", lo: 4, m: 6, hi: 10, min: 0, max: 1e4 },
+    { key: "b", label: "Running cost per request", fmt: "usd2", lo: 0.25, m: 0.5, hi: 1, min: 0, max: 1e4 },
+    { key: "a", label: "How often the model is right", fmt: "pct", lo: 0.7, m: 0.8, hi: 0.85, min: 0, max: 1 },
+    { key: "d", label: "How well it flags its mistakes", fmt: "score", lo: 1.0, m: 1.5, hi: 2.0, min: 0, max: 6 },
+    { key: "c", label: "Bad drafts reviewers catch", fmt: "pct", lo: 0.75, m: 0.9, hi: 0.95, min: 0, max: 1 },
+    { key: "o", label: "Good drafts reviewers make wrong", fmt: "pct", lo: 0, m: 0.02, hi: 0.05, min: 0, max: 1 },
+    { key: "kappa", label: "Share of drafts reps can check", fmt: "pct", lo: 0.3, m: 0.4, hi: 0.5, min: 0, max: 1 }
   ];
   // Converts inputs in minutes and an hourly cost into the model's dollar costs.
   function toModel(x) {
-    return { value: x.value, k: x.k, s: x.mhand / 60 * x.hourly, r: x.mconf / 60 * x.hourly, f: x.mfix / 60 * x.hourly,
+    return { value: VALUE, k: x.k, s: x.mhand / 60 * x.hourly, r: x.mconf / 60 * x.hourly, f: x.mfix / 60 * x.hourly,
              b: x.b, a: x.a, d: x.d, c: x.c, o: x.o, kappa: x.kappa };
   }
   var initial = defs.map(function (d) { return { lo: d.lo, m: d.m, hi: d.hi }; });
@@ -100,7 +101,7 @@
   details.appendChild(table);
   details.appendChild(reset);
   var cap = document.createElement("figcaption");
-  cap.textContent = "How the yearly savings move as each number goes from its low to its high value, with the others at their likely values, for 100,000 requests a year. The dot is the likely case; the dashed line is today. A bar that crosses it, drawn darker, belongs to a number that can flip the answer on its own.";
+  cap.textContent = "Each bar is one input. It shows the system's yearly savings, compared with reps handling all 100,000 requests by hand, as that input moves across its range and everything else stays at the example's values. The labels at the ends of a bar are the input's value there. The dot is the example as written ($481,000 a year). Left of the dashed line the system loses money; a darker bar that crosses it belongs to an input that can flip the answer on its own. Edit the ranges to use your own numbers.";
   fig.appendChild(chart);
   fig.appendChild(readout);
   fig.appendChild(details);
@@ -140,6 +141,14 @@
   }
 
   var pct = d3.format(".0%");
+  // Prints an input's value in its own units, for the bar-end labels.
+  function fmtVal(d, v) {
+    if (d.fmt === "usd") return "$" + d3.format(",.0f")(v);
+    if (d.fmt === "usd2") return "$" + d3.format(",.2f")(v);
+    if (d.fmt === "min") return d3.format("~g")(v) + " min";
+    if (d.fmt === "pct") return d3.format("~%")(Math.round(v * 1000) / 1000);
+    return v <= d.m ? "weaker" : "stronger";
+  }
   function num(x) { return (x < 0 ? "-$" : "$") + d3.format(",.0f")(Math.abs(x)); }
   function short(x) { return (x < 0 ? "-$" : "$") + d3.format("~s")(Math.abs(x)); }
   var INK = "#2b2b2b", INK2 = "#666666", GRID = "#ece6db", BAR = "#9cc3ef", BAR_FLIP = "#257de0";
@@ -155,7 +164,12 @@
       pl[d.key] = vals[d.key].lo; ph[d.key] = vals[d.key].hi;
       var al = M.advantage(toModel(pl)) * VOLUME, ah = M.advantage(toModel(ph)) * VOLUME;
       var lo = Math.min(al, ah), hi = Math.max(al, ah);
-      return { label: d.label, atLow: al, atHigh: ah, lo: lo, hi: hi, swing: hi - lo, flips: lo < 0 && hi > 0 };
+      var lowEnd = al <= ah;
+      return { label: d.label, name: d.label + " (" + (d.fmt === "min" ? d3.format("~g")(vals[d.key].lo) : fmtVal(d, vals[d.key].lo)) + " to " + fmtVal(d, vals[d.key].hi) + ")",
+               loText: fmtVal(d, vals[d.key].lo), hiText: fmtVal(d, vals[d.key].hi),
+               atLow: al, atHigh: ah, lo: lo, hi: hi, swing: hi - lo, flips: lo < 0 && hi > 0,
+               leftText: lowEnd ? fmtVal(d, vals[d.key].lo) : fmtVal(d, vals[d.key].hi),
+               rightText: lowEnd ? fmtVal(d, vals[d.key].hi) : fmtVal(d, vals[d.key].lo) };
     }).sort(function (x, y) { return y.swing - x.swing; });
 
     // Simulation: all inputs drawn together from triangular distributions.
@@ -169,45 +183,53 @@
     }
 
     var ext = d3.extent(rows.flatMap(function (r) { return [r.lo, r.hi]; }).concat([0, mid]));
-    var pad = Math.max(10000, (ext[1] - ext[0]) * 0.06);
     var w = Math.max(300, Math.min(760, chart.clientWidth || fig.clientWidth - 32 || 640));
     var narrow = w < 560;
-    var order = rows.map(function (r) { return r.label; });
+    var pad = Math.max(10000, (ext[1] - ext[0]) * (narrow ? 0.2 : 0.14));
+    var x0 = ext[0] - pad, x1 = ext[1] + pad;
+    var order = rows.map(function (r) { return r.name; });
+    var halo = { fill: INK, stroke: "#fff", strokeWidth: 3, paintOrder: "stroke" };
     var svg = Plot.plot({
-      width: w, height: 40 + rows.length * (narrow ? 34 : 30),
-      marginLeft: narrow ? 8 : 230, marginRight: 16, marginTop: narrow ? 8 : 24, marginBottom: 40,
+      width: w, height: 56 + rows.length * (narrow ? 38 : 30),
+      marginLeft: narrow ? 8 : 300, marginRight: 12, marginTop: 30, marginBottom: 40,
       style: { fontFamily: "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif", fontSize: "12px", color: INK, background: "transparent" },
-      x: { domain: [ext[0] - pad, ext[1] + pad], label: "Savings per year compared with today", labelAnchor: "right", tickFormat: short, grid: true },
+      x: { domain: [x0, x1], label: "Yearly savings from the system, compared with today", labelAnchor: "center", labelArrow: "none", tickFormat: short, grid: true, ticks: narrow ? 4 : 7 },
       y: { domain: order, label: null, axis: narrow ? null : "left", padding: 0.35 },
       marks: [
-        Plot.gridX({ stroke: GRID, strokeOpacity: 1 }),
-        Plot.barX(rows, { y: "label", x1: "lo", x2: "hi", fill: function (r) { return r.flips ? BAR_FLIP : BAR; }, rx: 3, insetTop: narrow ? 12 : 0 }),
+        Plot.gridX({ stroke: GRID, strokeOpacity: 1, ticks: narrow ? 4 : 7 }),
+        Plot.barX(rows, { y: "name", x1: "lo", x2: "hi", fill: function (r) { return r.flips ? BAR_FLIP : BAR; }, rx: 3, insetTop: narrow ? 14 : 0 }),
         Plot.ruleX([0], { stroke: INK, strokeDasharray: "4,3", strokeWidth: 1.5 }),
-        Plot.dot(rows, { y: "label", x: function () { return mid; }, r: 4, fill: INK, stroke: "#fff", strokeWidth: 1.5, dy: narrow ? 6 : 0 }),
-        narrow ? Plot.text(rows, { y: "label", x: ext[0] - pad, text: function (r) { return r.label + (r.flips ? " (can flip)" : ""); }, textAnchor: "start", dy: -9, fontSize: 11, fill: INK, stroke: "#fff", strokeWidth: 3, paintOrder: "stroke" }) : null,
-        !narrow ? Plot.text(rows.filter(function (r) { return r.flips; }), { y: "label", x: "hi", text: function () { return "can flip"; }, textAnchor: "start", dx: 6, fontSize: 11, fill: INK }) : null,
+        Plot.text(["loses money"], { x: 0, frameAnchor: "top", dy: -22, dx: -6, textAnchor: "end", fontSize: 11, fill: INK2 }),
+        Plot.text(["saves money"], { x: 0, frameAnchor: "top", dy: -22, dx: 6, textAnchor: "start", fontSize: 11, fill: INK2 }),
+        Plot.dot(rows, { y: "name", x: function () { return mid; }, r: 4, fill: INK, stroke: "#fff", strokeWidth: 1.5, dy: narrow ? 7 : 0 }),
+        Plot.text(rows, Object.assign({ y: "name", x: "lo", text: "leftText", textAnchor: "end", dx: -5, dy: narrow ? 7 : 0, fontSize: 11 }, halo)),
+        Plot.text(rows, Object.assign({ y: "name", x: "hi", text: "rightText", textAnchor: "start", dx: 5, dy: narrow ? 7 : 0, fontSize: 11 }, halo)),
+        narrow ? Plot.text(rows, Object.assign({ y: "name", x: x0, text: function (r) { return r.name + (r.flips ? ": can flip" : ""); }, textAnchor: "start", dy: -10, fontSize: 11, fontWeight: function (r) { return r.flips ? 700 : 400; } }, halo)) : null,
         Plot.tip(rows, Plot.pointerY({
-          y: "label", x: "hi", fill: "#fff", stroke: "#d8d0c2", fontSize: 12,
+          y: "name", x: "hi", fill: "#fff", stroke: "#d8d0c2", fontSize: 12,
           title: function (r) {
+            function says(v) { return v >= 0 ? "saves " + num(v) : "loses " + num(-v); }
             return r.label +
-              "\nAt its low value: " + num(r.atLow) + " a year" +
-              "\nAt its high value: " + num(r.atHigh) + " a year" +
-              "\nSwing: " + num(r.swing) + (r.flips ? "\nCan flip the decision on its own" : "");
+              "\nAt " + r.loText + ": the system " + says(r.atLow) + " a year" +
+              "\nAt " + r.hiText + ": the system " + says(r.atHigh) + " a year" +
+              (r.flips ? "\nThis input alone can flip the answer" : "");
           }
         }))
       ].filter(Boolean)
     });
     svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", "Sensitivity of the system's advantage to each input, sorted by swing.");
+    svg.setAttribute("aria-label", "Yearly savings as each input moves across its range, one bar per input, widest swing first.");
     chart.replaceChildren(svg);
 
-    var flips = rows.filter(function (r) { return r.flips; }).map(function (r) { return r.label.toLowerCase(); });
+    var flipRows = rows.filter(function (r) { return r.flips; });
+    var flips = flipRows.map(function (r) { return r.label.toLowerCase(); });
     var parts = [];
     parts.push("At the likely values, the system " + (mid >= 0 ? "saves <b>" + num(mid) + "</b> a year." : "loses <b>" + num(-mid) + "</b> a year: today's process wins."));
     parts.push("Drawing every number from its range at once, " + N.toLocaleString("en-US") + " times, the system beats today's process in <b>" + pct(wins / N) + "</b> of draws.");
     parts.push(flips.length
-      ? "Measure first: <b>" + flips.join("</b>, <b>") + "</b>. " + (flips.length === 1 ? "It is the only number that" : "Each") + " can flip the answer on its own."
-      : "No single number flips the answer within its range. Measure the widest bars first if the stakes justify it.");
+      ? "Measure first: <b>" + flips.join("</b>, <b>") + "</b>. " + (flips.length === 1 ? "It is the only input that" : "Each") + " can flip the answer on its own" +
+        (flips.length === 1 ? ": at " + flipRows[0].loText + " the system " + (flipRows[0].atLow >= 0 ? "saves " + num(flipRows[0].atLow) : "loses " + num(-flipRows[0].atLow)) + " a year; at " + flipRows[0].hiText + " it " + (flipRows[0].atHigh >= 0 ? "saves " + num(flipRows[0].atHigh) : "loses " + num(-flipRows[0].atHigh)) + "." : ".")
+      : "No single input flips the answer within its range. Measure the widest bars first if the stakes justify it.");
     readout.innerHTML = parts.join(" ");
   }
 
