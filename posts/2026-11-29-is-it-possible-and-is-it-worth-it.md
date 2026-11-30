@@ -105,7 +105,7 @@ When I'd override the numbers, I'd write down four things: what the project lets
 
 None of these ideas are new: expected value, the cost of different kinds of error, and option value have long histories, cited in the [technical notes](2026-11-30-is-it-worth-it-technical-notes.md). What's often missing is putting them together before the money is spent.
 
-Getting the numbers is its own job: [Where the Numbers Come From](2026-11-29-where-the-numbers-come-from.md) covers it. The [workbook](/assets/files/worthit-workbook.xlsx) runs the whole calculation in dollars, payback included, and there's a [Python version](https://github.com/ChristopherDaigle/worthit) for anyone who'd rather work in code.
+Getting the numbers is its own job: [Where the Numbers Come From](2026-11-29-where-the-numbers-come-from.md) covers it. The [workbook](/assets/files/payoff-workbook.xlsx) runs the whole calculation in dollars, payback included, and there's a Python package, [payoff](https://github.com/ChristopherDaigle/payoff) (`pip install payoff`), for anyone who'd rather work in code.
 
 This piece treats one decision at a time. Later pieces build on it: [a classic model](2026-11-29-a-classic-model.md) with two kinds of error, [extraction](2026-11-29-fields-documents-and-cases.md) with many fields per document, [an AI agent](2026-11-29-when-the-model-acts.md) taking actions, and [several AI agents](2026-11-29-many-agents.md) working together.
 

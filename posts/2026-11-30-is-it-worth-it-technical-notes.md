@@ -33,7 +33,7 @@ Picture a subscription company whose support team handles 100,000 refund and dis
 | Share of requests reps can check ($\kappa$) | 40% |
 | Cost and time to build ($B$, $T$) | $200,000 and four months |
 
-Setting $v = s$ means a correct decision is worth what it costs to make today, so handling everything by hand nets zero and every other design is measured as savings. Throughout, "rep" and "reviewer" mean people; the model is always "the model." The [workbook](/assets/files/worthit-workbook.xlsx) and the [Python package](https://github.com/ChristopherDaigle/worthit) reproduce every number here.
+Setting $v = s$ means a correct decision is worth what it costs to make today, so handling everything by hand nets zero and every other design is measured as savings. Throughout, "rep" and "reviewer" mean people; the model is always "the model." The [workbook](/assets/files/payoff-workbook.xlsx) and the Python package [payoff](https://github.com/ChristopherDaigle/payoff) reproduce every number here.
 
 One principle runs through all of it: **the depth of the checking should match what a wrong outcome costs.** Bank regulators put the same idea at the center of their model risk guidance, which ties the rigor of oversight to a model's materiality (Board of Governors of the Federal Reserve System and OCC, 2026).
 

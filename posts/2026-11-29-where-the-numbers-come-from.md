@@ -67,7 +67,7 @@ With your own numbers, the input that matters may be a different one, or there m
 
 Every number gets one line: its range, where it came from (measured, estimated, or someone's judgment), who owns it, and when it'll be checked again. When a measurement replaces a guess, keep the guess. Over time you learn whose estimates to trust.
 
-The [workbook](/assets/files/worthit-workbook.xlsx) has a column for each, runs the chart above on your own numbers, and works out the payback. The [technical notes](2026-11-30-is-it-worth-it-technical-notes.md) cover the statistics underneath: how many seeded errors you need, how to read small samples, and how to put a dollar value on measuring something.
+The [workbook](/assets/files/payoff-workbook.xlsx) has a column for each, runs the chart above on your own numbers, and works out the payback. The [technical notes](2026-11-30-is-it-worth-it-technical-notes.md) cover the statistics underneath: how many seeded errors you need, how to read small samples, and how to put a dollar value on measuring something.
 
 ```{=html}
 <script src="/assets/vendor/observable/d3-7.8.5.min.js"></script>
