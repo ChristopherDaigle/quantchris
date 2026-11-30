@@ -1,7 +1,7 @@
 ---
 title: "Is It Possible, and Is It Worth It?"
 date: "2026-11-29"
-description: "Before AI work is funded, or allowed to decide, answer three questions with evidence: can it reach the performance the business needs, is it worth it at that performance, and if not, is there still a return worth taking it on for?"
+description: "Before I'd fund an AI system, or let one make decisions, I want three answers: can it do the job well enough, is it worth it at that level, and if not, is there still a reason to do it. A worked example in dollars shows why accuracy is the wrong place to start."
 categories:
   - "Decision-making"
   - "Evaluation"
@@ -11,311 +11,102 @@ in-progress: true
 draft: false
 ---
 
-Most AI work gets funded on the strength of two documents. One is an evaluation: the model's accuracy, F1 score, or area under the curve on a held-out test set. The other is a business case: a slide that multiplies the volume of work by the time saved per item, usually assuming the model handles all of it. Both are reasonable. Model metrics are what a data science team controls and can defend, and a business case has to start somewhere.
+Before I'd fund an AI system, or let one make decisions on its own, I want three answers:
 
-What the pair leaves out is that a model never decides anything alone. It sits inside a system: the model, a threshold someone chose, the people who review some of its output, and the rules that send some items around it entirely. The value belongs to that system. A model with unremarkable accuracy can be worth a great deal inside the right system, and an accurate one can lose money inside the wrong one.
+1. **Is it possible?** Can it do the job well enough, with the data that exists?
+2. **Is it worth it?** At that level, do the savings beat the cost of its mistakes, of running it, and of the people checking it?
+3. **If not, is there still a reason to do it?** And can that reason be written down and checked later?
 
-So before AI work is funded, and before a system is allowed to decide, answer three questions with evidence:
+Most proposals answer a different question: how accurate is the model? Accuracy matters, but on its own it can't tell you whether to go ahead. A small example shows why.
 
-1. **Is it possible?** Can it reach the performance the business needs, with the signal and data that exist?
-2. **Is it worth it?** At that performance, does the benefit exceed the cost of its errors, of building and running it, and of the people working alongside it?
-3. **If the numbers say no, is it worth it anyway?** Is there a return to the organization that justifies the project on other grounds, and can that return be written down and checked?
+## A refund team
 
-**This piece is about using the numbers.** Every check below runs on a handful of inputs: what a correct output is worth, what each kind of error costs, how long people take to confirm, fix, or redo the work, and how often they catch what's wrong. Those rarely sit in a report waiting to be used. Getting them is its own job, covered in a companion piece, [Where the Numbers Come From](2026-11-29-where-the-numbers-come-from.md). Read this piece first, because it says which numbers matter. Then do that one first, because nothing here works without them.
+A subscription company gets 60,000 refund and dispute requests a year. An agent reads the account, decides, and writes the reply. That takes about 12 minutes, and an agent's time costs about $48 an hour with benefits and overhead, so each request costs $9.60 to handle, or $576,000 a year.
 
-**This piece also treats one decision at a time:** one output, right or wrong. Most systems are more complicated than that, and the companion pieces climb a ladder, each adding one kind of complexity and keeping the same terms:
+A model can draft the decision and the reply. It's right 85% of the time. Checking a good draft takes an agent 3 minutes ($2.40). Fixing a bad one takes 8 ($6.40). A wrong decision that reaches the customer costs $60 on average: a refund paid that shouldn't have been, or a denial that turns into an escalation or a cancellation. Running the model costs $0.30 a request.
 
-1. [A Classic Model](2026-11-29-a-classic-model.md): one score per item, two kinds of error, a threshold.
-2. [Fields, Documents, and Cases](2026-11-29-fields-documents-and-cases.md): many predictions per item, within one file and across many.
-3. [When the Model Acts](2026-11-29-when-the-model-acts.md): an agent taking a sequence of steps that change things.
-4. [Many Agents](2026-11-29-many-agents.md): agents handing work to each other and checking each other.
+Here is what three ways of using it are worth, compared with today:
 
-None of the ideas here are new; expected value, cost-sensitive decisions, the option to abstain, the value of information, and real options all have decades of literature behind them, cited as they come up. What this piece adds is a way to put them together as checks. Each section ends with its checks, and the last section collects them into a funding gate. The math is in fold-outs; the argument doesn't depend on reading them.
+| Design | Per year, compared with today |
+|---|---|
+| Let the model decide everything | lose $68,400 |
+| Have an agent check every draft | save $248,000 |
+| Check the 40% of drafts the model is least sure of | save $302,600 |
 
-One principle governs all of it: **the depth of the checking should match what a wrong outcome costs.** A system that drafts internal notes and a system that moves money do not deserve the same scrutiny. Bank regulators put the same idea at the center of their model risk guidance, which ties the rigor of model oversight to the model's materiality (Board of Governors of the Federal Reserve System and OCC, 2026). The checks below say what to look at. What an error costs says how hard to look.
+Three things stand out.
 
-### A running example
+**Unchecked, 85% isn't good enough.** To break even on its own, the model would need to be right about 87% of the time. Below that, its mistakes cost more than the time it saves. That's the number most accuracy debates are circling without naming it.
 
-Picture a team of specialists whose time is expensive. Most of what crosses their desks is routine: work that someone with less training, or a well-built system, could handle. Mixed in are a few cases where the specialist is worth every hour. That shape is common, and it comes up throughout. Sometimes the framework shows exactly where a model pays: drafting the routine work so the specialists only check it. Often it shows the fix is allocation: getting the routine work off the specialists' desks with a rule, a form, or a different queue, with no model at all.
+**Checked, accuracy barely matters.** Fixing a bad draft ($6.40) is still cheaper than handling the request from scratch ($9.60), so checking every draft pays at almost any accuracy. The model doesn't have to be right to be useful. It has to make the work faster.
+
+**Checking the right drafts beats checking all of them.** Confirming a draft that was right all along still costs an agent 3 minutes. Sending agents only the drafts the model is least sure of keeps most of the protection and saves most of that time. In this example, 4.1% of decisions still reach customers wrong, against 15% with no checking.
+
+These numbers assume today's process gets every request right. If agents make mistakes too, the case for the model gets better, not worse.
 
 ## Is it possible?
 
-The usual feasibility question is "can we build a model that's accurate?", with "accurate" left undefined until the results come in. Turn that around: decide what performance would be worth having, then find out whether the data can get there.
+Set the bar from the money before anyone builds anything. In the refund example, the bar is 87% if the model works alone and almost nothing if an agent checks it. Those are very different projects, and knowing which one you're funding changes what "good enough" means.
 
-The required performance comes from the economics in the next section, and it is often lower than people expect. A model that runs on its own has to be right often enough that its errors cost less than the work it replaces. A model whose output a person reviews only has to make the review cheaper than starting from scratch. Those two bars can be far apart, so "accurate enough" always needs a second half: accurate enough for which design?
-
-How much to spend finding out is its own decision. Howard (1966) defined the value of information as the difference between the best decision made with it and the best made without it. A feasibility study, a labeling exercise, and a pilot are all information. They are worth paying for when the answer could change the decision and being wrong would be expensive, and not otherwise.
-
-### Checks
-
-1. **Derive the bar from the economics.** Before modeling, write down the break-even performance for each design under consideration: full automation, review of everything, review of some items. Rough numbers are fine. The point is to have a target before there is a result to rationalize.
-2. **Measure the current process.** What does it achieve, and at what cost? A model has to beat that, not zero. Include the simplest rule anyone could write; sometimes it delivers most of the gain.
-3. **Find the ceiling.** Have two qualified people label the same sample independently and see how often they agree. Labels carry that disagreement, and no evaluation against them can show performance much beyond it.
-4. **Draw a learning curve.** Train on growing slices of the data and plot error against the amount of data. Test error falls toward a floor as the data grows (Cortes et al., 1993). Where the curve flattens says whether more data would help or the signal has run out.
-5. **Spend on checking what the information is worth.** Estimate what a pilot could change. If the project is cheap, or no plausible result would change the decision, skip the study and decide. If being wrong would be expensive, the pilot is worth paying for.
-
-::: {.callout-note collapse="true"}
-## The math: break-even performance and the value of a pilot
-
-Measure everything relative to the value of a correct output, $v = 1$. Let $a$ be the model's accuracy, $k$ the cost of an error that reaches the outcome, $s$ the cost of a person doing an item from scratch, $b$ the per-item cost of building and running the system, $r$ the cost of confirming a correct draft, and $f$ the cost of fixing a wrong one, with $r \le f \le s$.
-
-**Full automation** is worth $a v - (1 - a) k - b$ per item, against $v - s$ by hand. It breaks even at
-
-$$a^* = 1 - \frac{s - b}{v + k}.$$
-
-The more an error costs, the closer $a^*$ gets to 1.
-
-**Review of every item**, assuming review catches every error and never breaks a correct output (both relaxed in the next section), costs $a r + (1 - a) f + b$ per item against $s$ by hand. It breaks even at
-
-$$a^* = 1 - \frac{s - b - r}{f - r}.$$
-
-If fixing a wrong draft costs less than starting from scratch ($f + b \le s$), this is at or below zero: any accuracy pays. That is the precise sense in which the output doesn't have to be right to be worth having.
-
-**The value of a pilot.** Suppose building pays $G$ if it works, with probability $p$, and loses $L$ if it doesn't. Building without more information is worth $\max(0,\ pG - (1 - p)L)$. Knowing the answer in advance lets you build only when it works, worth $pG$. The difference, the expected value of perfect information, simplifies to
-
-$$\text{EVPI} = \min\big(pG,\ (1 - p)L\big).$$
-
-No pilot is worth more than this, and an imperfect pilot is worth less.
-:::
+Then check whether the data can get there. I'd look at three things: what the current process achieves (the model has to beat that, not zero); how often two experienced agents agree on the same requests, since no model will look better than the labels it's judged against; and what a small pilot could tell you. A pilot is worth running when its answer could change the decision. If every plausible result leads to the same choice, skip it and decide.
 
 ## Is it worth it?
 
-### The expected value of each item
+Every request ends one of a handful of ways, and each has a price compared with handling it by hand:
 
-The common approach picks a threshold by default (a probability of one half) or to maximize F1, and reports accuracy. That works for comparing models. It also treats every error as costing the same, and in a business they rarely do. Approving something that should have been stopped and stopping something that should have gone through have different prices.
+| What happened | Compared with doing it by hand |
+|---|---|
+| Model right, sent straight through | save $9.30 |
+| Model right, agent confirms | save $6.90 |
+| Model wrong, agent catches and fixes it | save $2.90 |
+| Model wrong, sent straight through | lose $60.30 |
+| Model wrong, agent misses it | lose $62.70 |
 
-The standard fix is expected value. Provost and Fawcett (2013) frame each use of a model as a set of outcomes, each with a probability and a cost or benefit, and evaluate the model by the probability-weighted sum; profit curves show that sum across thresholds. Elkan (2001) showed that the best threshold follows from the costs. Commercial tools build the same thing in; DataRobot's profit curve attaches a payoff to each cell of the confusion matrix and picks the threshold that maximizes profit.
+One missed error wipes out the savings from about seven good drafts. That's why the question of *which* drafts people check matters more than the model's accuracy.
 
-What these usually leave out is the people. In most systems a person sits somewhere in the loop, and their time and their accuracy belong in the same sum.
+Two things about the people are easy to get wrong.
 
-### Every outcome, priced
+**Checkers miss things, and sometimes break things.** A reviewer catches most bad drafts, not all, and now and then changes a correct one into a wrong one. A confident, well-written draft is also easy to agree with: in one study, people working with an AI became more likely to accept its recommendation when it explained itself, whether it was right or not (Bansal et al., 2021). I'd measure this before launch by slipping a few known-bad drafts into a review session, and keep doing it afterward. The rates move once people start to trust the system.
 
-Put the system and the people together and each item ends in one of a handful of ways. Each has a value and a cost.
+**Not every edit is a correction.** An agent who changes "Hi" to "Hello" has edited the draft without fixing anything. Count those edits as errors and a good model looks bad. Agree with the business owner on which changes matter for each kind of request, and count only those.
 
-| The system's output | What the reviewer did | Value delivered | Cost incurred |
-|---|---|---|---|
-| Right, sent straight through | Nothing | A correct output | Running cost |
-| Wrong, sent straight through | Nothing | None | The error |
-| Right, reviewed | Confirmed it | A correct output | Time to confirm |
-| Right, reviewed | Edited it, nothing material | A correct output | Time to confirm and edit |
-| Right, reviewed | Overturned it | None | Time to review, plus the error now introduced |
-| Wrong, reviewed | Fixed it | A correct output | Time to fix |
-| Wrong, reviewed | Missed it | None | Time to review, plus the error |
-| No model | Did it by hand | A correct output | Time to do it from scratch |
+**Which drafts go to a person** comes down to three reasons: the model isn't sure, the stakes are high (a large refund), or the request is something it isn't built for (suspected fraud, a chargeback). The first is a measurement. The other two are business rules, and they should be written down separately. When you narrow what people check, their job changes. A reviewer who used to see mostly good drafts now sees mostly bad ones, so measure the catch rate again.
 
-Two rows are easy to forget. A reviewer can overturn a correct output, so the review cost money and created the error. And a reviewer can spend time on an edit that changes nothing that matters. "The error" is also rarely one number: approving what should have been stopped and stopping what should have gone through cost different amounts, so price each kind separately. Every later piece in the series fills in this same table at its own level: per score, per field, per step, per handoff.
-
-### Where the numbers come from
-
-None of the cells in that table arrive with a number attached. The full treatment is in [Where the Numbers Come From](2026-11-29-where-the-numbers-come-from.md); the short version is three moves. Start every input as a range: a low, a likely, and a high value from whoever knows the work best. Find which inputs could flip the decision at either end of their range. Measure those, and leave the rest as estimates. Hubbard (2014) makes the case that this is where measurement pays, and that the inputs worth the most to measure are often the ones nobody has measured. The sources are mundane: timed work and system timestamps for labor, a sample of past errors traced to what they cost, and structured expert judgment for costs too rare to observe. A [workbook](/assets/files/worthit-workbook.xlsx) and a [Python package](https://github.com/ChristopherDaigle/worthit) carry every calculation in this piece and that one.
-
-#### Checks
-
-1. **Price every row of the table.** For each outcome and each kind of error, record a low, likely, and high value, and where the number came from: measured, estimated, or elicited.
-2. **Find the inputs that matter.** Move each one across its range while holding the others at their likely values. Measure the ones that change the decision; leave the rest as estimates.
-
-### The person checking the work
-
-The machine's output doesn't have to be right to be worth having. Starting from nothing, a specialist has to find the information, read it, and produce the answer. Starting from a draft, they check it, and when it's wrong they can often fix it without redoing it, because a wrong answer frequently points close to the right one. If checking takes a fraction of the effort of starting from scratch, a model can pay for itself at an accuracy far below anything that should run on its own.
-
-That changes the question. "Is the model accurate enough?" becomes "Is the model plus the review cheaper than the review alone?" One weak prediction sits inside a system making many others that are right, or that cut the effort on the ones that aren't.
-
-**Start simple: assume review catches every error and breaks nothing.** Each reviewed item is then worth its full value, less the cost of reviewing it, and the model earns its keep through the gap between reviewing and starting from scratch. This sets the best case. If the numbers don't work when every error gets caught, they won't work with real reviewers, and the analysis can stop there.
-
-**In practice, reviewers catch errors some of the time, and occasionally make new ones.** A reviewer catches a wrong output with some probability, and that probability is uncertain and can move. Bansal and colleagues (2021) tested people working with an AI about as accurate as they were, on controlled language tasks. The teams did better than either the people or the AI alone, which supports everything above. But when the AI explained its answers, people became more likely to accept its recommendation whether it was right or not. The draft that makes review cheap is also a draft that is easy to agree with. Reviewers also overturn correct outputs now and then, and that rate belongs in the sum too.
-
-So treat the catch rate and the overturn rate as quantities to estimate, with their uncertainty. How precisely depends on what an uncaught error costs: if a wrong output is cheap, a written guess is enough; if it moves money or reaches a customer, measure. How to run the measurements is in [Where the Numbers Come From](2026-11-29-where-the-numbers-come-from.md).
-
-#### Checks
-
-1. **State a prior.** Before any data, write down the expected catch and overturn rates as ranges, for example "about nine in ten, held loosely." That is a Bayesian prior, and it is the cheapest place to start.
-2. **Measure before launch, and again after.** Seeded errors and double review, before the system goes in and on live work afterward, either standing alone as frequencies or updating the prior.
-3. **Compare the two.** A catch rate that falls as people come to trust the system is the effect Bansal and colleagues describe, showing up in production.
-
-### What counts as a correction
-
-Measuring the reviewer, and the model, usually starts with counting edits: an output the reviewer changed is counted as a miss. That count misleads in both directions.
-
-Some edits don't change anything that matters. The model writes "Street" and the reviewer changes it to "St." The reviewer lowercases a name. The model says "dark blue" and the reviewer prefers "navy blue." Each is recorded as a miss even though the output was right in substance. Treating "the output was right" as the thing being measured, these are false negatives: correct outputs counted as wrong. Too many of them, and a useful model looks worse than it is. An overturn is worse still: the log records the model as wrong when the person introduced the error.
-
-Whether an edit matters depends on the use, and the business decides it. Lowercasing is cosmetic in a mailing label and material in a code that a case-sensitive system has to match. "Dark blue" and "navy blue" are the same answer for most purposes and different products at a paint counter.
-
-The opposite error is the one from the previous part: a reviewer who stops looking makes no edits, so the count of misses goes down while the error rate goes up.
-
-#### Checks
-
-1. **Define a material change, field by field, with the business owner.** For each field or decision, write down what kind of difference changes the outcome. Most of the work is in the exceptions, like the case-sensitive code or the paint color.
-2. **Label a sample of edits.** Have someone other than the original reviewer mark a sample of edits as material or not, and as fixes or overturns. Those shares convert a raw edit rate into an error rate. Time spent on edits that don't matter stays in the cost of review.
-
-::: {.callout-note collapse="true"}
-## The math: imperfect review and what edits measure
-
-Using the notation from the first fold-out, add $c$, the share of wrong outputs the reviewer catches, and $o$, the share of correct outputs the reviewer overturns. A caught error is fixed at cost $f$; a missed error or an overturn costs the review time and the error. With every item reviewed, each item is worth
-
-$$a\big[(1 - o)(v - r) - o\,(k + r)\big] + (1 - a)\big[c\,(v - f) - (1 - c)(k + r)\big] - b$$
-
-with the model, and $v - s$ without it. Perfect review is the case $c = 1$, $o = 0$.
-
-**The catch rate as a distribution.** A prior of "about nine in ten, held as loosely as twenty observations" is $c \sim \text{Beta}(18, 2)$, with mean $0.9$. If reviewers then catch $x$ of $n$ seeded errors, the updated belief is $\text{Beta}(18 + x,\ 2 + n - x)$. Catching 30 of 40 moves the mean to $48/60 = 0.8$. The frequentist estimate from the same data is $30/40 = 0.75$, with an approximate 95% interval of $0.62$ to $0.88$. The overturn rate works the same way. Carry the distributions, not only their means, into the expected value.
-
-**What the edit rate tells you.** Let $e$ be the share of outputs the reviewer edits and $m$ the share of those edits that are material. Material edits are the caught errors plus the overturns, $m e = c(1 - a) + o\,a$, so
-
-$$1 - a = \frac{m\,e - o}{c - o}.$$
-
-With no overturns this is $m e / c$. Reading $e$ directly as the error rate assumes $m = 1$, $c = 1$, and $o = 0$. Non-material edits ($m < 1$) and overturns make the model look worse than it is; missed errors ($c < 1$) make it look better. They can partly cancel, which is a good reason to measure each instead of trusting the raw count.
-:::
-
-### Who gets reviewed
-
-Reviewing everything is the simplest design and often the right first one. Review costs time, though, and capacity is limited, so most systems eventually route: some items go straight through, and others go to a person. There are three standard reasons to send an item to a person.
-
-- **Low confidence.** Chow (1970) worked out the optimal rule for a system that can decline to decide, trading the error rate against the share of items set aside. Madras, Pitassi, and Zemel (2018) extended it to learning to defer, where the model is trained knowing a person will handle what it passes on.
-- **High stakes.** Some items carry a large price of being wrong even when the model is confident.
-- **Kick-out conditions.** Some items have a field, value, or decision the system isn't set up to handle: the same deviations a person would make from the standard process without AI. Insurance operations have long worked this way, sending routine applications straight through and taking over when the system detects something different about one (PropertyCasualty360, 2008).
-
-#### Selective review changes the reviewer
-
-Those reasons fall into two kinds. Kick-outs and high-stakes rules are business decisions: an item goes to a person because of what it is. Confidence and performance routing are measurement decisions: once a system has shown where it does poorly, items in those areas go to people so they can correct them. As performance routing tightens, people who used to review every item see a small set concentrated where errors are likely, and a catch rate measured under the old job doesn't carry over. It can move in either direction.
-
-It can rise. In visual search experiments, people miss rare targets far more often than common ones. Wolfe, Horowitz, and Kenner (2005) found observers missed 11% of common targets, 25% of rare ones, and 52% of very rare ones. A queue where errors are common may be easier to stay sharp in than one where they almost never appear. It can also fall. The routed items are harder by construction, and the items that skip review get no second look at all, so their errors depend entirely on the model. Parasuraman and Manzey (2010), reviewing the research on complacency and bias in the use of automation, found that complacency appears in both novices and experts and isn't overcome by simple practice.
-
-#### Checks
-
-1. **Separate business routing from performance routing.** Record which rule sent each item to a person. The two have different owners and change for different reasons.
-2. **Measure the catch and overturn rates in each queue.** Seed known errors into each queue separately, and measure again whenever the routing rules change.
-3. **Track the error share in each queue.** If the share of wrong outputs in a queue changes, expect the catch rate to change with it.
-4. **Audit what goes straight through.** Sample items that skipped review. Their error rate is the model's, with nothing in between.
-
-### Setting the thresholds
-
-Put the pieces together and choosing thresholds and review rules is a constrained optimization: maximize expected value per item, subject to how many items people can review and to any limit on risk, such as the share of errors allowed to reach a customer. Each constraint has a price. When review capacity binds, the shadow price of the constraint (the Lagrange multiplier, in the economist's vocabulary) is the expected value of one more unit of review capacity. That's the number to bring to a conversation about adding reviewers or freeing them up.
-
-The figure below is a stylized version of the whole calculation. A model scores each item for confidence. Items above the threshold go straight through; items below go to a person, who confirms or fixes the draft, catches errors at the rate set by the slider, and now and then overturns a correct one. The line shows expected value per item as more of the work goes to people, the dashed line shows the current process done by hand, and the shaded region is beyond review capacity. Everything is measured relative to the value of a correct output, so there are no currency units.
+Try it with your own numbers. Each slider changes one input; the rest stay at the refund example's values.
 
 ```{=html}
-<figure class="qc-fig" id="fig-routing">
-  <noscript><p>This figure needs JavaScript. It plots expected value per item against the share of items reviewed by a person, for a model whose output is partly reviewed.</p></noscript>
+<figure class="qc-fig" id="fig-simple">
+  <noscript><p>This figure needs JavaScript. It shows yearly savings, compared with handling every request by hand, as the share of drafts that agents check goes from none to all.</p></noscript>
 </figure>
 ```
 
-A few things to try. Lower the separation and the curve flattens: a model that is often right but can't tell when it's wrong gives routing nothing to work with, and the best plan may be allocation with no model at all. Lower the catch rate, or raise the overturn rate, and review loses value fastest where errors are expensive. Tighten capacity and watch the best feasible point move, and the value of one more point of capacity rise.
-
-#### Checks
-
-1. **State the objective and the constraints.** Write down what is being maximized, the review capacity, and any risk limits, before choosing a threshold.
-2. **Choose thresholds by solving, and report the shadow prices.** Say what relaxing each constraint would be worth.
-3. **Re-solve when the inputs move.** Catch rates, error shares, volumes, and costs all drift. The best threshold drifts with them.
-
-::: {.callout-note collapse="true"}
-## The math: routing as constrained optimization
-
-Let the model's confidence score be normal with mean $\delta$ for correct outputs and mean $0$ for wrong ones, both with unit variance; $\delta$ is the separation. Items scoring at or above $t$ go straight through. With $\Phi$ the standard normal distribution function, the share reviewed is
-
-$$R(t) = a\,\Phi(t - \delta) + (1 - a)\,\Phi(t),$$
-
-and the expected value per item is
-
-$$
-\begin{aligned}
-\text{EV}(t) = {}& a\big[1 - \Phi(t - \delta)\big]v - (1 - a)\big[1 - \Phi(t)\big]k \\
-&+ a\,\Phi(t - \delta)\big[(1 - o)(v - r) - o\,(k + r)\big] \\
-&+ (1 - a)\,\Phi(t)\big[c\,(v - f) - (1 - c)(k + r)\big] - b.
-\end{aligned}
-$$
-
-Choose $t$ to maximize $\text{EV}(t)$ subject to $R(t) \le \kappa$, the review capacity, and, if there is one, a risk limit $\rho$ on the share of items whose error reaches the outcome. When the capacity constraint binds, the multiplier $\lambda = \partial\,\text{EV}^*/\partial\kappa$ is the value of one more unit of capacity. The figure computes it numerically.
-
-Accuracy and separation are different things. Accuracy $a$ is how often the model is right. Separation $\delta$ is how well its confidence tells right from wrong. Full automation depends only on $a$; routing depends on both.
-:::
-
 ## When the numbers say no
 
-When the expected value comes up short, organizations usually do one of two things. They stop, or someone senior calls the project strategic and it goes ahead anyway. Both are reasonable, and the second is right more often than data scientists tend to admit. The trouble is how it usually gets said. "Strategic" rarely comes with a statement of what the project was supposed to buy, so nobody can check later whether it bought it.
+Sometimes the case comes out negative and the project is still worth doing: it proves the team can build this kind of thing, or it opens a bigger opportunity next year. Economists call that option value, and it's a fair reason. The problem is how it usually gets used. "It's strategic" rarely comes with a statement of what the project was supposed to buy, so nobody can check later whether it bought it.
 
-Economists have a name for this kind of return: option value. Myers (1977) pointed out that a large part of a firm's value sits in growth opportunities that behave like call options: the right, but not the obligation, to invest later. A first AI project can create that right. It can prove the organization is able to do this kind of work, build a team that knows how, or earn the standing to take on something bigger. Bowman and Hurry (1993) carried the idea into strategy: small investments are often made more for the choices they open up than for what they pay on their own.
+When I'd override the numbers, I'd write down four things: what the project lets us do next, roughly what that's worth, why now instead of next year (models get cheaper and data piles up, so waiting has value too), and what we'd see in six months if it worked.
 
-**Start simple: the option against the shortfall.** A project that comes up short on its own numbers is still worth taking on when the option it creates is worth more than the shortfall. That one comparison is enough to turn "strategic" into a claim that can be checked.
+## What I'd ask for before funding
 
-**In practice, waiting is an option too.** Options cut both ways. The best-known treatment, Dixit and Pindyck (1994), is mostly about the other side: most investment is at least partly irreversible and can be delayed, so committing now gives up the option to wait for better information. For AI work that option is concrete. Models get cheaper and better, data accumulates, labels get collected, and a product that does the job may appear. A project that builds a capability today competes with the same project done next year, with more to work with. So the project plus its option has to beat stopping, and it also has to beat waiting.
+1. **The break-even.** What accuracy does this design need, in dollars, before anyone trains anything?
+2. **Every outcome priced, including the people.** And the one number that could flip the answer, measured instead of guessed. In the refund example, that's the cost of a wrong decision.
+3. **The reason in writing, when we override the numbers.** What it unlocks, and how we'll know.
 
-There is often a middle path, and it connects back to the first section. A small, staged first step can buy most of the capability and most of the information while keeping the option to stop. That is the same value-of-information logic that sizes a feasibility check, applied to the organization instead of the model.
+None of these ideas are new: expected value, the cost of different kinds of error, and option value have long histories, cited in the [technical notes](2026-11-30-is-it-worth-it-technical-notes.md). What's often missing is putting them together before the money is spent.
 
-The write-down is what keeps this honest. Adner and Levinthal (2004) argue that options reasoning only works when the agenda and the criteria for success are specified rigidly; otherwise "option" becomes a label for anything someone already wanted to do. Writing it down is cheap, and it turns a judgment call into a bet that can be graded.
+Getting the numbers is its own job: [Where the Numbers Come From](2026-11-29-where-the-numbers-come-from.md) covers it. The [workbook](/assets/files/worthit-workbook.xlsx) runs the whole calculation in dollars, and there's a [Python version](https://github.com/ChristopherDaigle/worthit) for anyone who'd rather work in code.
 
-### Checks
+This piece treats one decision at a time. Later pieces build on it: [a classic model](2026-11-29-a-classic-model.md) with two kinds of error, [extraction](2026-11-29-fields-documents-and-cases.md) with many fields per document, [an agent](2026-11-29-when-the-model-acts.md) taking actions, and [many agents](2026-11-29-many-agents.md) working together.
 
-1. **Name the option.** What decision does this project open, and who would make it?
-2. **Give it a rough value.** A precise number isn't needed. What's needed is a judgment, in writing, of whether it plausibly covers the shortfall.
-3. **Say why now.** What would waiting cost, and what would it gain? If next year's version would be cheaper and better and nothing is lost in the meantime, wait.
-4. **State the evidence.** What would show the option was gained? For example: the second project ships in a fraction of the time, a business unit asks for the next one, or the pipeline gets reused.
-5. **Set the date.** When will the evidence be reviewed, and what happens if it isn't there?
+## Further reading
 
-::: {.callout-note collapse="true"}
-## The math: the option and the wait
-
-Let $\text{NPV}_p$ be the project's own expected value net of its costs, from the previous section, and $V_g$ the value of the growth option it creates.
-
-**Simple form.** Proceed when $\text{NPV}_p + V_g > 0$, that is, when $V_g > -\text{NPV}_p$. When the numbers say no, $\text{NPV}_p < 0$, and the question is whether the option is worth more than the shortfall.
-
-**With waiting.** Let $V_w$ be the value of waiting: the best expected result from deciding later, with whatever would be known then, discounted to today. Proceed now when
-
-$$\text{NPV}_p + V_g > \max(0,\ V_w).$$
-
-The simple form is the case $V_w = 0$, where waiting is worth nothing. That is rarely true for AI work, where costs fall and data piles up.
-:::
-
-## Before you fund AI work
-
-The checks, collected. Ask for them before AI work is funded, and again before a system is allowed to decide without a person. Scale the depth of each to what a wrong outcome costs.
-
-**Is it possible?**
-
-- The break-even performance for each design, written down before modeling.
-- The current process and the simplest rule, measured, as the baseline.
-- Expert agreement on a shared sample, as the ceiling.
-- A learning curve, showing whether more data would help.
-- A pilot sized by what its answer could change.
-
-**Is it worth it?**
-
-- A price for every outcome in the table, including each kind of error, with a range and a source for each.
-- The inputs that could flip the decision, identified and measured.
-- Catch and overturn rates for reviewers: stated, measured before launch, and measured again after, in each review queue.
-- A definition of a material change for each field, agreed with the business owner.
-- Routing rules, with business rules and performance rules recorded separately.
-- Thresholds chosen by maximizing expected value within capacity and risk limits, with the value of relaxing each limit.
-- A sample audit of what goes straight through.
-
-**When the numbers say no**
-
-- The option named, valued roughly, and compared with waiting.
-- The evidence that would show it was gained, and the date it will be checked.
-
-Most funding reviews ask whether the model is accurate. The better question is whether the system around it is worth having, and the list above is how to answer it.
-
-## References
-
-- Adner, R., and D. A. Levinthal (2004). "What Is Not a Real Option: Considering Boundaries for the Application of Real Options to Business Strategy." *Academy of Management Review* 29(1): 74–85.
-- Bansal, G., T. Wu, J. Zhou, R. Fok, B. Nushi, E. Kamar, M. T. Ribeiro, and D. S. Weld (2021). "Does the Whole Exceed Its Parts? The Effect of AI Explanations on Complementary Team Performance." *Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems*. [doi:10.1145/3411764.3445717](https://doi.org/10.1145/3411764.3445717)
-- Board of Governors of the Federal Reserve System and Office of the Comptroller of the Currency (2026). Revised Guidance on Model Risk Management, interagency guidance issued as SR 26-2 and OCC Bulletin 2026-13; supersedes SR 11-7 (2011). [federalreserve.gov](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.pdf)
-- Bowman, E. H., and D. Hurry (1993). "Strategy through the Option Lens: An Integrated View of Resource Investments and the Incremental-Choice Process." *Academy of Management Review* 18(4): 760–782.
-- Chow, C. K. (1970). "On Optimum Recognition Error and Reject Tradeoff." *IEEE Transactions on Information Theory* 16(1): 41–46.
-- Cortes, C., L. D. Jackel, S. A. Solla, V. Vapnik, and J. S. Denker (1993). "Learning Curves: Asymptotic Values and Rate of Convergence." *Advances in Neural Information Processing Systems 6*.
-- DataRobot. Profit curve documentation (ROC Curve tab). [docs.datarobot.com](https://docs.datarobot.com)
-- Dixit, A. K., and R. S. Pindyck (1994). *Investment under Uncertainty*. Princeton University Press.
-- Elkan, C. (2001). "The Foundations of Cost-Sensitive Learning." *Proceedings of the Seventeenth International Joint Conference on Artificial Intelligence*, 973–978.
-- Howard, R. A. (1966). "Information Value Theory." *IEEE Transactions on Systems Science and Cybernetics* SSC-2(1): 22–26.
-- Hubbard, D. W. (2014). *How to Measure Anything: Finding the Value of "Intangibles" in Business*, 3rd ed. Wiley.
-- Madras, D., T. Pitassi, and R. Zemel (2018). "Predict Responsibly: Improving Fairness and Accuracy by Learning to Defer." *Advances in Neural Information Processing Systems 31*.
-- Myers, S. C. (1977). "Determinants of Corporate Borrowing." *Journal of Financial Economics* 5(2): 147–175.
-- Parasuraman, R., and D. H. Manzey (2010). "Complacency and Bias in Human Use of Automation: An Attentional Integration." *Human Factors* 52(3): 381–410.
-- PropertyCasualty360 (2008). "Standing Guard." August 31, 2008. Quotes John Lucker of Deloitte on rules-based and exception-based underwriting.
-- Provost, F., and T. Fawcett (2013). *Data Science for Business*. O'Reilly Media. Chapters 7 and 8.
-- Wolfe, J. M., T. S. Horowitz, and N. M. Kenner (2005). "Rare Items Often Missed in Visual Searches." *Nature* 435: 439–440.
+- Bansal, G., et al. (2021). "Does the Whole Exceed Its Parts? The Effect of AI Explanations on Complementary Team Performance." *CHI '21*.
+- Provost, F., and T. Fawcett (2013). *Data Science for Business*. O'Reilly. Chapters 7 and 8 on expected value.
+- Hubbard, D. W. (2014). *How to Measure Anything*, 3rd ed. Wiley.
+- The [technical notes](2026-11-30-is-it-worth-it-technical-notes.md) have the math, the assumptions, and the full reference list.
 
 ```{=html}
 <script src="/assets/vendor/observable/d3-7.8.5.min.js"></script>
 <script src="/assets/vendor/observable/plot-0.6.11.umd.min.js"></script>
 <script src="/assets/js/worth-it-model.js"></script>
-<script src="/assets/js/is-it-possible-and-is-it-worth-it.js"></script>
+<script src="/assets/js/worth-it-simple.js"></script>
 ```

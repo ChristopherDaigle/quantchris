@@ -39,21 +39,26 @@
   var M = window.WorthIt, V = M.V, at = M.at, curve = M.curve, bestFeasible = M.bestFeasible, bestAny = M.bestAny;
 
   // ---------- parameters and controls ----------
-  var defaults = { a: 0.8, d: 1.5, k: 3, s: 0.6, r: 0.15, f: 0.4, c: 0.9, o: 0.02, kappa: 0.4, b: 0.05 };
+  var defaults = { value: 9.6, a: 0.85, d: 1.5, k: 60, s: 9.6, r: 2.4, f: 6.4, c: 0.9, o: 0.02, kappa: 0.4, b: 0.3 };
+  var VOLUME = 60000;
   var p = Object.assign({}, defaults);
-  var pct = d3.format(".0%"), num = d3.format(".2f");
+  var pct = d3.format(".0%");
+  function num(x) { return (x < 0 ? "-$" : "$") + d3.format(",.2f")(Math.abs(x)); }
+  function yr(x) { return (x < 0 ? "-$" : "$") + d3.format(",.0f")(Math.abs(x)); }
+  function usd1(x) { return "$" + d3.format(",.2f")(x); }
 
   var groups = [
     { name: "The model", items: [
       { key: "a", label: "Accuracy: share of outputs that are right", min: 0.3, max: 0.99, step: 0.01, fmt: pct },
-      { key: "d", label: "Separation: how well confidence tells right from wrong", min: 0, max: 4, step: 0.05, fmt: num },
-      { key: "b", label: "Cost to build and run, per item", min: 0, max: 0.5, step: 0.01, fmt: num }
+      { key: "d", label: "Separation: how well confidence tells right from wrong", min: 0, max: 4, step: 0.05, fmt: d3.format(".2f") },
+      { key: "b", label: "Running cost per item", min: 0, max: 3, step: 0.05, fmt: usd1 }
     ]},
-    { name: "Costs, relative to the value of a correct output (1)", items: [
-      { key: "k", label: "Cost of an error that gets through", min: 0, max: 20, step: 0.1, fmt: d3.format(".1f") },
-      { key: "s", label: "Cost of doing an item by hand", min: 0.05, max: 1, step: 0.01, fmt: num },
-      { key: "r", label: "Cost of confirming a correct draft", min: 0, max: 1, step: 0.01, fmt: num },
-      { key: "f", label: "Cost of fixing a wrong draft", min: 0, max: 1, step: 0.01, fmt: num }
+    { name: "Dollars per item", items: [
+      { key: "value", label: "Value of a correct decision", min: 0, max: 30, step: 0.1, fmt: usd1 },
+      { key: "k", label: "Cost of an error that gets through", min: 0, max: 300, step: 1, fmt: usd1 },
+      { key: "s", label: "Cost of doing an item by hand", min: 0.5, max: 30, step: 0.1, fmt: usd1 },
+      { key: "r", label: "Cost of confirming a correct draft", min: 0, max: 15, step: 0.1, fmt: usd1 },
+      { key: "f", label: "Cost of fixing a wrong draft", min: 0, max: 30, step: 0.1, fmt: usd1 }
     ]},
     { name: "The people", items: [
       { key: "c", label: "Reviewer catch rate: wrong drafts caught", min: 0, max: 1, step: 0.01, fmt: pct },
@@ -99,7 +104,7 @@
   });
   var reset = document.createElement("button");
   reset.type = "button";
-  reset.textContent = "Reset to defaults";
+  reset.textContent = "Back to the refund example";
   reset.addEventListener("click", function () {
     Object.keys(defaults).forEach(function (k) {
       p[k] = defaults[k];
@@ -117,7 +122,7 @@
   readout.className = "qc-readout";
   readout.setAttribute("aria-live", "polite");
   var cap1 = document.createElement("figcaption");
-  cap1.textContent = "Figure 1. Expected value per item as more of the work is routed to people. Moving right lowers the confidence a draft needs to go straight through, so more items are reviewed. Left edge: full automation. Right edge: every item reviewed. Shaded: beyond review capacity. Dashed: the current process, every item done by hand. Hover the chart for values at each point.";
+  cap1.textContent = "Expected value per item, in dollars, as more of the work goes to people. Moving right lowers the confidence a draft needs to go straight through. Left edge: no review. Right edge: every item reviewed. Shaded: beyond review capacity. Dashed: every item done by hand. Defaults are the refund example; yearly figures assume 60,000 items.";
   var sticky1 = document.createElement("div");
   sticky1.className = "qc-sticky";
   sticky1.appendChild(chart1);
@@ -151,7 +156,7 @@
 
   function draw() {
     var pts = curve(p);
-    var hand = V - p.s;
+    var hand = p.value - p.s;
     var best = bestFeasible(pts, p.kappa, p);
     var free = bestAny(pts);
     var plus = bestFeasible(pts, Math.min(1, p.kappa + 0.01), p);
@@ -159,7 +164,7 @@
 
     var evs = pts.map(function (q) { return q.ev; }).concat([hand]);
     var ymin = d3.min(evs), ymax = d3.max(evs);
-    var pad = Math.max(0.05, (ymax - ymin) * 0.08);
+    var pad = Math.max(0.5, (ymax - ymin) * 0.08);
 
     var marks = [
       Plot.gridY({ stroke: GRID, strokeOpacity: 1 }),
@@ -179,7 +184,7 @@
             "\nExpected value per item: " + num(q.ev) +
             "\nWrong outputs in the review queue: " + pct(q.errQueue) +
             "\nErrors reaching the outcome: " + d3.format(".1%")(q.errOut) +
-            "\nConfidence threshold: " + num(q.t);
+            "\nConfidence threshold: " + d3.format(".2f")(q.t);
         }
       }))
     ].filter(Boolean);
@@ -190,7 +195,7 @@
       marginLeft: 52, marginRight: 16, marginTop: 24, marginBottom: 44,
       style: { fontFamily: "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif", fontSize: "12px", color: INK, background: "transparent" },
       x: { domain: [0, 1], tickFormat: pct, label: "Share of items reviewed by a person", labelAnchor: "right", labelOffset: 36 },
-      y: { domain: [ymin - pad, ymax + pad], label: "Expected value per item", labelAnchor: "top", tickFormat: num },
+      y: { domain: [ymin - pad, ymax + pad], label: "Expected value per item", labelAnchor: "top", tickFormat: function (x) { return (x < 0 ? "-$" : "$") + d3.format(",.0f")(Math.abs(x)); } },
       marks: marks
     });
     svg.setAttribute("role", "img");
@@ -200,17 +205,17 @@
     // readout
     var parts = [];
     if (best) {
-      parts.push("Best design within capacity: review <b>" + pct(best.R) + "</b> of items, for an expected value of <b>" + num(best.ev) + "</b> per item, against <b>" + num(hand) + "</b> by hand.");
       var diff = best.ev - hand;
+      parts.push("Best design within capacity: review <b>" + pct(best.R) + "</b> of items, worth <b>" + num(best.ev) + "</b> per item against <b>" + num(hand) + "</b> by hand.");
       parts.push(diff >= 0
-        ? "That beats the current process by <b>" + num(diff) + "</b> per item."
-        : "That is <b>" + num(-diff) + "</b> per item below the current process: at these settings, keep doing it by hand, or look for an allocation fix.");
+        ? "That saves <b>" + yr(diff * VOLUME) + "</b> a year at 60,000 items."
+        : "That loses <b>" + yr(-diff * VOLUME) + "</b> a year: keep doing it by hand, or look for an allocation fix.");
       if (free.R > p.kappa + 0.005 && shadow > 0.0005) {
-        parts.push("Capacity binds. Each extra point of review capacity is worth about <b>" + num(shadow) + "</b> per 100 items.");
+        parts.push("Capacity binds: one more point of review capacity is worth about <b>" + yr(shadow * 0.01 * VOLUME) + "</b> a year.");
       } else {
-        parts.push("Capacity isn't binding: at these settings, more of it is worth nothing.");
+        parts.push("Capacity isn't binding: more of it is worth nothing at these settings.");
       }
-      parts.push("Wrong outputs in the review queue: <b>" + pct(best.errQueue) + "</b>. Errors reaching the outcome: <b>" + d3.format(".1%")(best.errOut) + "</b>.");
+      parts.push("Wrong drafts in the review queue: <b>" + pct(best.errQueue) + "</b>. Errors reaching the outcome: <b>" + d3.format(".1%")(best.errOut) + "</b>.");
     }
     readout.innerHTML = parts.join(" ");
 
@@ -219,8 +224,8 @@
 
   function drawDesigns(hand) {
     var rows = [], seps = d3.range(0, 4.0001, 0.05);
-    var auto = p.a * V - (1 - p.a) * p.k - p.b;
-    var all = p.a * ((1 - p.o) * (V - p.r) - p.o * (p.k + p.r)) + (1 - p.a) * (p.c * (V - p.f) - (1 - p.c) * (p.k + p.r)) - p.b;
+    var auto = p.a * p.value - (1 - p.a) * p.k - p.b;
+    var all = p.a * ((1 - p.o) * (p.value - p.r) - p.o * (p.k + p.r)) + (1 - p.a) * (p.c * (p.value - p.f) - (1 - p.c) * (p.k + p.r)) - p.b;
     var allFeasible = p.kappa >= 0.999;
     seps.forEach(function (d) {
       var b = bestFeasible(curve(p, d), p.kappa, p, d);
@@ -263,7 +268,7 @@
     marks.push(Plot.tip(rows.filter(function (r) { return r.key === "cond"; }), Plot.pointerX({
       x: "d", y: "ev", fill: "#fff", stroke: "#d8d0c2", fontSize: 12,
       title: function (r) {
-        return "Separation: " + num(r.d) +
+        return "Separation: " + d3.format(".2f")(r.d) +
           "\nReview on conditions: " + num(r.ev) +
           "\nReview everything: " + num(all) + (allFeasible ? "" : " (over capacity)") +
           "\nBy hand: " + num(hand) +
@@ -295,7 +300,7 @@
     var html = "<summary>Show the numbers</summary><table><thead><tr><th>Separation</th>" +
       order.map(function (k) { return "<th>" + NAMES[k] + "</th>"; }).join("") + "</tr></thead><tbody>";
     pick.forEach(function (d) {
-      html += "<tr><td>" + num(d) + "</td>" + order.map(function (k) {
+      html += "<tr><td>" + d3.format(".2f")(d) + "</td>" + order.map(function (k) {
         var r = rows.find(function (x) { return x.key === k && Math.abs(x.d - d) < 1e-6; });
         var v = r && isFinite(r.ev) ? num(r.ev) : "n/a";
         if (k === "all" && !allFeasible) v += "*";

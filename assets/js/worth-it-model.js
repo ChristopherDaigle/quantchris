@@ -1,6 +1,6 @@
 // Shared model for the "Is It Possible, and Is It Worth It?" series figures.
-// Everything is measured relative to the value of a correct output, V = 1.
-// Parameters p: a accuracy, d separation, k cost of an error that reaches the outcome,
+// Money is in any one unit, such as dollars. value defaults to 1 (relative units).
+// Parameters p: value value of a correct output, a accuracy, d separation, k cost of an error that reaches the outcome,
 // s cost by hand, r cost to confirm a correct draft, f cost to fix a wrong draft,
 // c catch rate, o overturn rate, kappa review capacity (share of items), b running cost per item.
 (function () {
@@ -19,15 +19,15 @@
 
   // Items scoring at or above t go straight through; the rest are reviewed.
   function at(t, p, d) {
-    var a = p.a, sep = (d === undefined ? p.d : d), o = p.o || 0;
+    var a = p.a, sep = (d === undefined ? p.d : d), o = p.o || 0, v = (p.value === undefined ? V : p.value);
     var rightRev = a * Phi(t - sep);
     var wrongRev = (1 - a) * Phi(t);
     var rightThru = a - rightRev;
     var wrongThru = (1 - a) - wrongRev;
-    var ev = rightThru * V
+    var ev = rightThru * v
       - wrongThru * p.k
-      + rightRev * ((1 - o) * (V - p.r) - o * (p.k + p.r))
-      + wrongRev * (p.c * (V - p.f) - (1 - p.c) * (p.k + p.r))
+      + rightRev * ((1 - o) * (v - p.r) - o * (p.k + p.r))
+      + wrongRev * (p.c * (v - p.f) - (1 - p.c) * (p.k + p.r))
       - p.b;
     var R = rightRev + wrongRev;
     return { t: t, R: R, ev: ev, errQueue: R > 1e-9 ? wrongRev / R : 0, errOut: wrongThru + wrongRev * (1 - p.c) + rightRev * o };
@@ -73,7 +73,7 @@
   // design within capacity, minus doing the work by hand. Positive means the system beats the current process.
   function advantage(p, n) {
     var b = bestFeasible(curve(p, undefined, n || 300), p.kappa, p);
-    return (b ? b.ev : -Infinity) - (V - p.s);
+    return (b ? b.ev : -Infinity) - ((p.value === undefined ? V : p.value) - p.s);
   }
 
   window.WorthIt = { V: V, Phi: Phi, at: at, curve: curve, boundary: boundary, bestFeasible: bestFeasible, bestAny: bestAny, advantage: advantage };

@@ -30,19 +30,27 @@
     document.head.appendChild(st);
   }
 
-  // Inputs: key, label, low, likely, high, bounds.
+  // Inputs for the refund example: dollars per request, minutes, and rates.
+  var VOLUME = 60000;
   var defs = [
-    { key: "a", label: "Accuracy", lo: 0.7, m: 0.8, hi: 0.88, min: 0, max: 1 },
-    { key: "d", label: "Separation", lo: 1.0, m: 1.5, hi: 2.2, min: 0, max: 6 },
-    { key: "k", label: "Cost of an error that gets through", lo: 1, m: 3, hi: 8, min: 0, max: 1000 },
-    { key: "s", label: "Cost of doing an item by hand", lo: 0.4, m: 0.6, hi: 0.8, min: 0, max: 100 },
-    { key: "r", label: "Cost of confirming a correct draft", lo: 0.08, m: 0.15, hi: 0.3, min: 0, max: 100 },
-    { key: "f", label: "Cost of fixing a wrong draft", lo: 0.25, m: 0.4, hi: 0.6, min: 0, max: 100 },
-    { key: "c", label: "Reviewer catch rate", lo: 0.7, m: 0.9, hi: 0.97, min: 0, max: 1 },
-    { key: "o", label: "Overturn rate", lo: 0, m: 0.02, hi: 0.06, min: 0, max: 1 },
-    { key: "kappa", label: "Review capacity", lo: 0.3, m: 0.4, hi: 0.5, min: 0, max: 1 },
-    { key: "b", label: "Running cost per item", lo: 0.02, m: 0.05, hi: 0.1, min: 0, max: 100 }
+    { key: "value", label: "Value of a correct decision", lo: 9.6, m: 9.6, hi: 9.6, min: 0, max: 1e6 },
+    { key: "k", label: "Cost of a wrong decision", lo: 20, m: 60, hi: 200, min: 0, max: 1e6 },
+    { key: "hourly", label: "Cost of an agent's hour", lo: 40, m: 48, hi: 60, min: 0, max: 1e4 },
+    { key: "mhand", label: "Minutes to handle by hand", lo: 9, m: 12, hi: 16, min: 0, max: 1e4 },
+    { key: "mconf", label: "Minutes to confirm a draft", lo: 2, m: 3, hi: 5, min: 0, max: 1e4 },
+    { key: "mfix", label: "Minutes to fix a draft", lo: 5, m: 8, hi: 12, min: 0, max: 1e4 },
+    { key: "b", label: "Running cost per request", lo: 0.15, m: 0.3, hi: 0.6, min: 0, max: 1e4 },
+    { key: "a", label: "How often the model is right", lo: 0.78, m: 0.85, hi: 0.9, min: 0, max: 1 },
+    { key: "d", label: "How well it knows when it's wrong", lo: 1.0, m: 1.5, hi: 2.2, min: 0, max: 6 },
+    { key: "c", label: "Share of bad drafts checkers catch", lo: 0.75, m: 0.9, hi: 0.97, min: 0, max: 1 },
+    { key: "o", label: "Share of good drafts checkers break", lo: 0, m: 0.02, hi: 0.05, min: 0, max: 1 },
+    { key: "kappa", label: "Share of drafts agents can check", lo: 0.3, m: 0.4, hi: 0.5, min: 0, max: 1 }
   ];
+  // Converts inputs in minutes and an hourly cost into the model's dollar costs.
+  function toModel(x) {
+    return { value: x.value, k: x.k, s: x.mhand / 60 * x.hourly, r: x.mconf / 60 * x.hourly, f: x.mfix / 60 * x.hourly,
+             b: x.b, a: x.a, d: x.d, c: x.c, o: x.o, kappa: x.kappa };
+  }
   var initial = defs.map(function (d) { return { lo: d.lo, m: d.m, hi: d.hi }; });
 
   var chart = document.createElement("div");
@@ -92,7 +100,7 @@
   details.appendChild(table);
   details.appendChild(reset);
   var cap = document.createElement("figcaption");
-  cap.textContent = "Figure 1. How far the system's advantage over the current process moves as each input goes from its low to its high value, with the others at their likely values. The dot marks the likely case; the dashed line is break-even. Inputs whose bar crosses break-even can flip the decision on their own and are drawn darker. Units are relative to the value of a correct output.";
+  cap.textContent = "How the yearly savings move as each number goes from its low to its high value, with the others at their likely values, for 60,000 requests a year. The dot is the likely case; the dashed line is today. A bar that crosses it, drawn darker, belongs to a number that can flip the answer on its own.";
   fig.appendChild(chart);
   fig.appendChild(readout);
   fig.appendChild(details);
@@ -131,19 +139,21 @@
     return u < fc ? lo + Math.sqrt(u * (hi - lo) * (m - lo)) : hi - Math.sqrt((1 - u) * (hi - lo) * (hi - m));
   }
 
-  var num = d3.format(".2f"), pct = d3.format(".0%");
+  var pct = d3.format(".0%");
+  function num(x) { return (x < 0 ? "-$" : "$") + d3.format(",.0f")(Math.abs(x)); }
+  function short(x) { return (x < 0 ? "-$" : "$") + d3.format("~s")(Math.abs(x)); }
   var INK = "#2b2b2b", INK2 = "#666666", GRID = "#ece6db", BAR = "#9cc3ef", BAR_FLIP = "#257de0";
 
   function draw() {
     var vals = read();
-    if (!vals) { msg.textContent = "Each row needs low <= likely <= high, within sensible bounds (rates between 0 and 1)."; return; }
+    if (!vals) { msg.textContent = "Each row needs low <= likely <= high. Shares and rates go from 0 to 1."; return; }
     msg.textContent = "";
     var base = point(vals, "m");
-    var mid = M.advantage(base);
+    var mid = M.advantage(toModel(base)) * VOLUME;
     var rows = defs.map(function (d) {
       var pl = Object.assign({}, base), ph = Object.assign({}, base);
       pl[d.key] = vals[d.key].lo; ph[d.key] = vals[d.key].hi;
-      var al = M.advantage(pl), ah = M.advantage(ph);
+      var al = M.advantage(toModel(pl)) * VOLUME, ah = M.advantage(toModel(ph)) * VOLUME;
       var lo = Math.min(al, ah), hi = Math.max(al, ah);
       return { label: d.label, atLow: al, atHigh: ah, lo: lo, hi: hi, swing: hi - lo, flips: lo < 0 && hi > 0 };
     }).sort(function (x, y) { return y.swing - x.swing; });
@@ -153,13 +163,13 @@
     for (var i = 0; i < N; i++) {
       var p = {};
       defs.forEach(function (d) { p[d.key] = triangular(rand(), vals[d.key].lo, vals[d.key].m, vals[d.key].hi); });
-      var adv = M.advantage(p, 120);
+      var adv = M.advantage(toModel(p), 120) * VOLUME;
       sum += adv;
       if (adv > 0) wins++;
     }
 
     var ext = d3.extent(rows.flatMap(function (r) { return [r.lo, r.hi]; }).concat([0, mid]));
-    var pad = Math.max(0.05, (ext[1] - ext[0]) * 0.06);
+    var pad = Math.max(10000, (ext[1] - ext[0]) * 0.06);
     var w = Math.max(300, Math.min(760, chart.clientWidth || fig.clientWidth - 32 || 640));
     var narrow = w < 560;
     var order = rows.map(function (r) { return r.label; });
@@ -167,7 +177,7 @@
       width: w, height: 40 + rows.length * (narrow ? 34 : 30),
       marginLeft: narrow ? 8 : 230, marginRight: 16, marginTop: narrow ? 8 : 24, marginBottom: 40,
       style: { fontFamily: "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif", fontSize: "12px", color: INK, background: "transparent" },
-      x: { domain: [ext[0] - pad, ext[1] + pad], label: "Advantage per item over the current process", labelAnchor: "right", tickFormat: num, grid: true },
+      x: { domain: [ext[0] - pad, ext[1] + pad], label: "Savings per year compared with today", labelAnchor: "right", tickFormat: short, grid: true },
       y: { domain: order, label: null, axis: narrow ? null : "left", padding: 0.35 },
       marks: [
         Plot.gridX({ stroke: GRID, strokeOpacity: 1 }),
@@ -180,8 +190,8 @@
           y: "label", x: "hi", fill: "#fff", stroke: "#d8d0c2", fontSize: 12,
           title: function (r) {
             return r.label +
-              "\nAt its low value: " + num(r.atLow) +
-              "\nAt its high value: " + num(r.atHigh) +
+              "\nAt its low value: " + num(r.atLow) + " a year" +
+              "\nAt its high value: " + num(r.atHigh) + " a year" +
               "\nSwing: " + num(r.swing) + (r.flips ? "\nCan flip the decision on its own" : "");
           }
         }))
@@ -193,11 +203,11 @@
 
     var flips = rows.filter(function (r) { return r.flips; }).map(function (r) { return r.label.toLowerCase(); });
     var parts = [];
-    parts.push("At the likely values, the system's advantage is <b>" + num(mid) + "</b> per item" + (mid >= 0 ? "." : ": the current process wins."));
-    parts.push("Drawing all ten inputs from their ranges together, the system beats the current process in <b>" + pct(wins / N) + "</b> of " + N.toLocaleString() + " draws, with an average advantage of <b>" + num(sum / N) + "</b>.");
+    parts.push("At the likely values, the system " + (mid >= 0 ? "saves <b>" + num(mid) + "</b> a year." : "loses <b>" + num(-mid) + "</b> a year: today's process wins."));
+    parts.push("Drawing every number from its range at once, " + N.toLocaleString("en-US") + " times, the system beats today's process in <b>" + pct(wins / N) + "</b> of draws.");
     parts.push(flips.length
-      ? "Measure first: <b>" + flips.join("</b>, <b>") + "</b>. " + (flips.length === 1 ? "It can" : "Each can") + " flip the decision on its own within its range."
-      : "No single input flips the decision within its range; measure the widest bars first if the stakes justify it.");
+      ? "Measure first: <b>" + flips.join("</b>, <b>") + "</b>. " + (flips.length === 1 ? "It is the only number that" : "Each") + " can flip the answer on its own."
+      : "No single number flips the answer within its range. Measure the widest bars first if the stakes justify it.");
     readout.innerHTML = parts.join(" ");
   }
 
