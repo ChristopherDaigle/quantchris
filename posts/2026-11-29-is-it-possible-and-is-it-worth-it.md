@@ -1,7 +1,7 @@
 ---
 title: "Is It Possible, and Is It Worth It?"
 date: "2026-11-29"
-description: "When I consider recommending an AI solution, or letting AI make decisions at scale for a business, I consider the answers to three questions: can the solution meet the need, is it worth what it will cost to build, run, and check in this case, and if it isn't worth it on its own, is there still a good reason to build it? What follows is an explanation of why those questions matter and how to answer them, using a simplified example."
+description: "Feasibility, cost, and the reasons to build anyway, worked through for one refund team in round dollars."
 categories:
   - "Decision-making"
   - "Evaluation"
@@ -11,7 +11,7 @@ in-progress: true
 draft: false
 ---
 
-When I consider recommending an AI solution, or letting AI make decisions at scale for a business, I consider the answers to three questions:
+When I consider recommending an AI solution, or letting AI make decisions at scale, I consider the answers to three questions:
 
 1. Can the solution meet the need?
 2. Is it worth what it will cost to build, run, and check in this case?
