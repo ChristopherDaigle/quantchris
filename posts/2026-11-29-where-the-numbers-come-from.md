@@ -2,7 +2,7 @@
 title: "Where the Numbers Come From"
 subtitle: "A companion to Is It Possible, and Is It Worth It?"
 date: "2026-11-29"
-description: "Deciding whether an AI system is worth it takes about a dozen numbers. Some organizations track most of them already. Here is how I'd check or fill in each one quickly, and how to tell which one matters most."
+description: "Deciding whether an AI system is worth it takes about a dozen numbers. Some organizations track most of them already, and many have a few gaps. Here is how I'd check or fill in each one, and how to tell which one matters most."
 categories:
   - "Decision-making"
   - "Evaluation"
@@ -10,9 +10,9 @@ in-progress: true
 draft: false
 ---
 
-The refund example in [Is It Possible, and Is It Worth It?](2026-11-29-is-it-possible-and-is-it-worth-it.md) ran on about a dozen numbers. They include how long a request takes, what an hour of a rep's time costs, how often the model is right, what a wrong decision costs, and what the build costs. Some organizations track most of these already, especially those that cost out their operations or run pilots routinely. Where there are gaps, business cases tend to fill them with whatever number is closest to hand. The decision can then rest on the one guess nobody questioned.
+The refund example in [Is It Possible, and Is It Worth It?](2026-11-29-is-it-possible-and-is-it-worth-it.md) ran on about a dozen numbers, including how long a request takes, what an hour of a support rep's time costs, how often the model is right, what a wrong decision costs, and what the build costs. Some organizations track most of these already, especially ones that cost out their operations or run pilots as a matter of course. Where there are gaps, business cases tend to fill them with whatever is closest to hand, and the decision can end up resting on the one guess nobody questioned.
 
-I take the same approach to every number, whether it's already tracked or not:
+I use the same approach for every number, whether it's already tracked or not:
 
 1. **Start with a range,** not a single figure: a low, a likely, and a high value from whoever knows the work best.
 2. **Find the ones that matter.** Usually only one or two numbers can change the answer.
@@ -35,13 +35,13 @@ I take the same approach to every number, whether it's already tracked or not:
 | Running cost per request | $0.50 | The bill at your volume, plus monitoring and upkeep |
 | Cost and time to build | $200,000 and four months | The team, the months, and the vendor or compute costs, from whoever will do the work. Add a margin: builds run long more often than short |
 
-Where a number is missing, filling it in usually takes a week or two. One timed session gives you four of the numbers. A silent run is more convincing than any test set, because it uses the requests the system will see once it's live.
+Where a number is missing, filling it in is usually a week or two of work. One timed session gives you four of the numbers, and a silent run is more convincing than any test set, because it uses the requests the system will see once it's live.
 
 ## Which number to get first
 
 Some numbers change how much the system is worth. Very few change whether it's worth doing at all, and those are the ones to measure first. This chart finds them.
 
-Each bar is one input. It shows what the system saves in a year as that one input moves from its low value to its high value. Everything else stays at the example's values. The label at each end of a bar is the input's value at that end. Anything left of the dashed line means the system loses money compared with today.
+Each bar is one input. It shows what the system saves in a year as that one input moves from its low value to its high value, while everything else stays at the example's values. The label at each end of a bar is the input's value at that end. Anything left of the dashed line means the system loses money compared with today.
 
 ```{=html}
 <figure class="qc-fig" id="fig-sensitivity">
@@ -49,9 +49,9 @@ Each bar is one input. It shows what the system saves in a year as that one inpu
 </figure>
 ```
 
-Read the top bar first. If a wrong decision costs $20, the system saves about $650,000 a year. If it costs $200, the system loses about $350,000. The bar crosses the line, so that number alone decides whether the project is worth doing. Every other bar stays on the right side. Accuracy, rep time, and the rest change how much the system saves, not whether it saves.
+I'd read the top bar first. If a wrong decision costs $20, the system saves about $650,000 a year. If it costs $200, the system loses about $350,000. The bar crosses the line, so that one number, on its own, decides whether the project is worth doing. Every other bar stays on the right side: accuracy, rep time, and the rest change the size of the savings, not the answer.
 
-The summary under the chart adds one more check. It draws all the numbers at random from their ranges, 1,000 times, and counts how often the system comes out ahead. Here it wins about two times in three, and most of the doubt comes from the cost of a wrong decision. Pinning that number down is worth roughly $70,000 a year in better decisions. That's far more than a couple of weeks of tracing past mistakes would cost. Knowing the model's accuracy exactly is worth much less, about $20,000. So the first week of measurement goes to the cost of a wrong decision.
+The summary under the chart adds one more check. It draws all the numbers at random from their ranges, 1,000 times, and counts how often the system comes out ahead. Here it wins about two draws in three, and most of the doubt traces back to the cost of a wrong decision. Pinning that number down is worth roughly $70,000 a year in better decisions, which is far more than a couple of weeks of tracing past mistakes would cost. Knowing the model's accuracy exactly is worth much less, about $20,000. So I'd spend the first week of measurement on the cost of a wrong decision.
 
 With your own numbers, the input that matters may be a different one, or there may be none. Open "Edit the ranges" under the chart and try it.
 
@@ -59,9 +59,9 @@ With your own numbers, the input that matters may be a different one, or there m
 
 **The errors you can see are the ones that got caught.** A wrong refund nobody noticed never shows up in a complaint log. The fix is an audit: have a senior rep redo a random sample of closed requests from scratch and compare.
 
-**Today's process makes mistakes too.** Compare the system's errors with today's errors, not with perfection. Measure both the same way, or the model gets blamed for errors the team was already making.
+**Today's process makes mistakes too.** The fair comparison is the system's errors against today's errors, not against perfection. Measure both the same way, or the model gets blamed for errors the team was already making.
 
-**Rare, expensive errors hide in averages.** A denial that turns into a regulator complaint might happen once a year and cost more than everything else combined. Keep it on its own line, with its own chance and cost. Or treat it as a hard limit, such as "no refunds over $500 without a person," instead of folding it into the $50 average.
+**Rare, expensive errors hide in averages.** A denial that turns into a regulator complaint might happen once a year and cost more than everything else combined. I'd keep it on its own line, as a chance and a cost, and consider treating it as a hard limit, such as "no refunds over $500 without a person," rather than folding it into the $50 average.
 
 ## Write it down
 
