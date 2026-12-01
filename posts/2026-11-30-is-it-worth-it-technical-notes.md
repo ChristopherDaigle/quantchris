@@ -6,7 +6,7 @@ categories:
   - "Decision-making"
   - "Evaluation"
 explainer: true
-in-progress: true
+in-progress: false
 draft: false
 ---
 

@@ -6,7 +6,7 @@ description: "Deciding whether an AI system is worth it takes about a dozen numb
 categories:
   - "Decision-making"
   - "Evaluation"
-in-progress: true
+in-progress: false
 draft: false
 ---
 

@@ -7,7 +7,7 @@ categories:
   - "Evaluation"
 featured: true
 start-order: 1
-in-progress: true
+in-progress: false
 draft: false
 ---
 
