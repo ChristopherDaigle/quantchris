@@ -16,7 +16,7 @@ These notes are the long version of [Is It Possible, and Is It Worth It?](2026-1
 
 The example is illustrative. I can't share numbers from my own work, so I've chosen a business most readers know from the customer side, and I've kept the numbers round so the arithmetic is easy to follow. Nothing below depends on the industry: claims, invoices, and loan applications work the same way.
 
-Picture a subscription company whose support team handles 100,000 refund and dispute requests a year. A support rep, a person on that team, reads the account, decides, and writes the reply. A model can draft the decision and the reply instead, for a rep to check or for sending straight out.
+Picture a subscription company whose support team handles 100,000 requests a year from customers asking for a refund or disputing a charge. A support rep, a person on that team, reads the account, decides, and writes the reply. A model can draft the decision and the reply instead, for a rep to check or for sending straight out.
 
 | Input | Value |
 |---|---|

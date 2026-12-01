@@ -17,15 +17,15 @@ When I consider recommending an AI solution, or letting AI make decisions at sca
 2. Is it worth what it will cost to build, run, and check in this case?
 3. If it isn't worth it on its own, is there still a good reason to build it?
 
-What follows is an explanation of why those questions matter and how to answer them, using a simplified example.
+Many proposals lead with a different question: how accurate is the model? Accuracy matters, but on its own it can't answer any of these three.
 
-Many proposals lead with a different question: how accurate is the model? Accuracy matters, but on its own it can't answer any of these three, and the example shows why.
+What follows is an explanation of why those questions matter and how to answer them, using a simplified example.
 
 ## A refund team
 
-The example is illustrative. I can't share numbers from my own work, so I've chosen a business most readers know from the customer side, and I've kept the numbers round so the arithmetic is easy to follow. The same reasoning applies to insurance claims, invoices, loan applications, or any work where people make many similar decisions.
+The example is illustrative. I can't share numbers from my own work, so I've chosen a business most readers know from the customer side, and I've kept the numbers round so the arithmetic is easy to follow. The same reasoning applies to insurance claims, invoices, loan applications, or any work where people make the same kind of decision many times.
 
-Picture a subscription company that receives 100,000 refund and dispute requests a year. Today, a support rep, a person on the customer support team, reads the account, makes the decision, and writes the reply. That takes about 12 minutes. With benefits and overhead, a rep's time costs about $50 an hour, so each request costs $10 to handle, or $1 million a year.
+Picture a subscription company that receives 100,000 requests a year from customers asking for a refund or disputing a charge. Today, a support rep, a person on the customer support team, reads the account, makes the decision, and writes the reply. That takes about 12 minutes. With benefits and overhead, a rep's time costs about $50 an hour, so each request costs $10 to handle, or $1 million a year.
 
 Suppose a model could draft the decision and the reply, and it's right 80% of the time. Checking a good draft takes a rep 3 minutes ($2.50), and fixing a bad one takes 6 ($5). A wrong decision that reaches the customer costs $50 on average: a refund that shouldn't have been paid, or a denial that turns into an escalation or a cancellation. Running the model costs $0.50 a request.
 
