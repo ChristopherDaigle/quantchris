@@ -45,7 +45,7 @@ The first question asks whether the solution can meet the need: whether it can m
 
 **Scope the problem first.** Some problems have no suitable solution as stated. The information behind the decision may not be in the data, as when reps settle disputes by phone. The rules may change faster than anything could learn them, or experts may not agree on the right answer. No model fixes those, though a policy, a process change, or better records might. Scoping also works in the other direction: a problem with no solution as stated often has one in a narrower form. Deciding every dispute may be out of reach while deciding routine refunds, or drafting the reply for a rep, is not.
 
-**Then set the bar from the economics.** The required performance comes from the outcome prices in the next section, and it is often lower than people expect. A model that runs on its own has to be right often enough that its errors cost less than the work it replaces. A model whose output a person reviews only has to make the review cheaper than starting from scratch. In the refund example, the first bar is 84%: each right decision saves \$9.50 and each wrong one costs \$50.50. With a rep checking every draft, the bar is about 18%, because most mistakes get fixed for \$5. So "accurate enough" always needs a second half: accurate enough for which design?
+**Then set the bar from the economics.** The required performance comes from the outcome prices in the next section, and it is often lower than people expect. A model that runs on its own has to be right often enough that its errors cost less than the work it replaces. A model whose output a person reviews only has to make the review cheaper than starting from scratch. In the refund example, the first bar is 84%: each right decision saves \$9.50 and each wrong one costs \$50.50. With a rep checking every draft, the bar is about 18%, because most mistakes get fixed for \$5. So whenever I ask whether a model is accurate enough, I also ask: accurate enough for what?
 
 Start from the simplest version that could work: a written rule, or an off-the-shelf model given the policy and nothing else. Measure it against the bar on recent work. If it clears the bar, the answer is yes, and there is a fair case for using it as it is. If it falls short, the gap is what a custom build has to close, and the two checks below on agreement and learning curves say whether closing it is realistic.
 
@@ -54,8 +54,8 @@ How much to spend finding out is its own decision. Howard (1966) defined the val
 #### Checks
 
 1. **Scope the problem.** Confirm the decision can be made from information the system will have, under rules stable enough to learn, with an answer experts agree on. If not, narrow the problem or fix the process first.
-2. **Derive the bar from the economics.** Before modeling, write down the break-even performance for each design under consideration: full automation, review of everything, review of some items. Rough numbers are fine. The point is to have a target before there is a result to rationalize.
-3. **Measure the current process and the simplest version.** What does today's process achieve, and at what cost? A model has to beat that, not zero. Then run a written rule or an off-the-shelf model against the same work. If it clears the bar, consider using it; if not, the gap is what the build must close.
+2. **Derive the bar from the economics.** Before modeling, write down the break-even performance for each design under consideration: full automation, review of everything, review of some items. Rough numbers are fine for this, but it's important to have the target written down before any results come in.
+3. **Measure the current process and the simplest version.** What does today's process achieve, and at what cost? That's the baseline a model has to beat, and the baseline is rarely zero. Then run a written rule or an off-the-shelf model against the same work. If it clears the bar, consider using it; if not, the gap is what the build must close.
 4. **Find the ceiling.** Have two qualified people label the same sample independently and see how often they agree. Labels carry that disagreement, and no evaluation against them can show performance much beyond it.
 5. **Draw a learning curve.** Train on growing slices of the data and plot error against the amount of data. Test error falls toward a floor as the data grows (Cortes et al., 1993). Where the curve flattens says whether more data would help or the signal has run out.
 6. **Spend on checking what the information is worth.** Estimate what a pilot could change. If the project is cheap, or no plausible result would change the decision, skip the study and decide. If being wrong would be expensive, the pilot is worth paying for.
@@ -117,13 +117,13 @@ Put the system and the people together and each item ends in one of a handful of
 | Wrong, reviewed | Missed it | None | Time to review, plus the error |
 | No model | Did it by hand | A correct output | Time to do it from scratch |
 
-Two rows are easy to forget. A reviewer can overturn a correct output, so the review cost money and created the error. And a reviewer can spend time on an edit that changes nothing that matters. "The error" is also rarely one number: approving what should have been stopped and stopping what should have gone through cost different amounts, so price each kind separately. Every later piece in the series fills in this same table at its own level: per score, per field, per step, per handoff.
+The overturned output and the immaterial edit are the rows easiest to leave out. When a reviewer overturns a correct output, the review cost money and created the error, and when a reviewer makes an edit that changes nothing that matters, the time is wasted. "The error" is also rarely one number: approving what should have been stopped and stopping what should have gone through cost different amounts, so price each kind separately. Every later piece in the series fills in this same table at its own level: per score, per field, per step, per handoff.
 
 #### The person checking the work
 
 The machine's output doesn't have to be right to be worth having. Starting from nothing, a specialist has to find the information, read it, and produce the answer. Starting from a draft, they check it, and when it's wrong they can often fix it without redoing it, because a wrong answer frequently points close to the right one. If checking takes a fraction of the effort of starting from scratch, a model can pay for itself at an accuracy far below anything that should run on its own.
 
-That changes the question. "Is the model accurate enough?" becomes "Is the model plus the review cheaper than the review alone?" One weak prediction sits inside a system making many others that are right, or that cut the effort on the ones that aren't.
+So the question I'd ask is whether the model plus the review costs less than the review alone, not only if the model is accurate enough. One weak prediction sits inside a system making many others that are right, or that cut the effort on the ones that aren't.
 
 **Start simple: assume review catches every error and breaks nothing.** Each reviewed item is then worth its full value, less the cost of reviewing it, and the model earns its keep through the gap between reviewing and starting from scratch. This sets the best case. If the numbers don't work when every error gets caught, they won't work with real reviewers, and the analysis can stop there.
 
@@ -139,7 +139,7 @@ So treat the catch rate and the overturn rate as quantities to estimate, with th
 
 #### What counts as a correction
 
-Measuring the reviewer, and the model, usually starts with counting edits: an output the reviewer changed is counted as a miss. That count misleads in both directions.
+Measuring the reviewer, and the model, usually starts with counting edits: an output the reviewer changed is counted as a miss. That count can be wrong in either direction.
 
 Some edits don't change anything that matters. The model writes "Street" and the reviewer changes it to "St." The reviewer lowercases a name. The model says "dark blue" and the reviewer prefers "navy blue." Each is recorded as a miss even though the output was right in substance. Treating "the output was right" as the thing being measured, these are false negatives: correct outputs counted as wrong. Too many of them, and a useful model looks worse than it is. An overturn is worse still: the log records the model as wrong when the person introduced the error.
 
@@ -206,7 +206,7 @@ Reviewing everything is the simplest design and often the right first one. Revie
 
 Those reasons fall into two kinds. Kick-outs and high-stakes rules are business decisions: an item goes to a person because of what it is. Confidence and performance routing are measurement decisions: once a system has shown where it does poorly, items in those areas go to people so they can correct them. As performance routing tightens, people who used to review every item see a small set concentrated where errors are likely, and a catch rate measured under the old job doesn't carry over. It can move in either direction.
 
-It can rise. In visual search experiments, people miss rare targets far more often than common ones. Wolfe, Horowitz, and Kenner (2005) found observers missed 11% of common targets, 25% of rare ones, and 52% of very rare ones. A queue where errors are common may be easier to stay sharp in than one where they almost never appear. It can also fall. The routed items are harder by construction, and the items that skip review get no second look at all, so their errors depend entirely on the model. Parasuraman and Manzey (2010), reviewing the research on complacency and bias in the use of automation, found that complacency appears in both novices and experts and isn't overcome by simple practice.
+It can rise, because people miss rare targets far more often than common ones, as visual search experiments show. Wolfe, Horowitz, and Kenner (2005) found observers missed 11% of common targets, 25% of rare ones, and 52% of very rare ones. A queue where errors are common may be easier to stay sharp in than one where they almost never appear. It can also fall, because the routed items are harder by construction. The items that skip review get no second look at all, so their errors depend entirely on the model. Parasuraman and Manzey (2010), reviewing the research on complacency and bias in the use of automation, found that complacency appears in both novices and experts and isn't overcome by simple practice.
 
 ##### Checks
 
@@ -261,7 +261,7 @@ Accuracy and separation are different things. Accuracy $a$ is how often the mode
 
 ### When the numbers say no
 
-The third question applies when the solution isn't worth it on its own. When the expected value comes up short, organizations usually do one of two things. They stop, or someone senior calls the project strategic and it goes ahead anyway. Both are reasonable, and the second is right more often than data scientists tend to admit. The trouble is how it usually gets said. "Strategic" rarely comes with a statement of what the project was supposed to buy, so nobody can check later whether it bought it.
+The third question applies when the solution isn't worth it on its own. When the expected value comes up short, organizations usually do one of two things. They stop, or someone senior calls the project strategic and it goes ahead anyway. Both are reasonable, and the second may be right more often than it gets credit for. The trouble is that the label is often used loosely. A project called strategic usually promises value that's hard to pin down, and it rarely comes with a statement of what a win would look like, which makes it difficult to check later whether it delivered.
 
 Economists call this kind of return *option value*: what an investment is worth for the choices it opens up later, on top of what it earns on its own. Myers (1977) pointed out that a large part of a firm's value sits in growth opportunities that behave like call options: the right, but not the obligation, to invest later. A first AI project can create that right. It can prove the organization is able to do this kind of work, build a team that knows how, or earn the standing to take on something bigger. Bowman and Hurry (1993) carried the idea into strategy: small investments are often made more for the choices they open up than for what they pay on their own.
 
@@ -271,7 +271,7 @@ Economists call this kind of return *option value*: what an investment is worth 
 
 There is often a middle path, and it connects back to the first section. A small, staged first step can buy most of the capability and most of the information while keeping the option to stop. That is the same value-of-information logic that sizes a feasibility check, applied to the organization instead of the model.
 
-The write-down is what keeps this honest. Adner and Levinthal (2004) argue that options reasoning only works when the agenda and the criteria for success are specified rigidly; otherwise "option" becomes a label for anything someone already wanted to do. Writing it down is cheap, and it turns a judgment call into a bet that can be graded.
+Writing it down makes it easier to check later. Adner and Levinthal (2004) argue that options reasoning only works when the agenda and the criteria for success are specified rigidly; otherwise "option" becomes a label for anything someone already wanted to do. It's also cheap, and it turns a judgment call into a bet that can be graded.
 
 #### Checks
 
@@ -351,7 +351,7 @@ Only ratios matter for the decision, so everything can also be measured relative
 
 ### Start with a range
 
-The simple version is to ask the person closest to the work for three numbers: the lowest the value could plausibly be, the highest, and the most likely. A range says how much is known. A point says nothing about it.
+The simple version is to ask the person closest to the work for three numbers: the lowest the value could plausibly be, the highest, and the most likely. A range gives an idea of how much is known about the value, and a range is more likely to contain the true value than guessing a point alone.
 
 In practice, people's ranges are too narrow. Alpert and Raiffa (1982) asked students for ranges they were nearly certain would contain the true value, and the true values fell outside them far more often than that confidence allowed. Overconfidence of this kind is common and hard to train away, so the way a range is asked for matters. A few habits help:
 
@@ -376,7 +376,7 @@ Most inputs won't change the decision no matter where in their range they fall. 
 
 The figure below does this for the refund example. Each bar is one input. It shows the yearly savings of the best design within review capacity, compared with handling every request by hand, as that input moves from its low to its high value; the label at each end is the input's value there. Left of the dashed line the system loses money. A bar that crosses the line belongs to an input that can flip the decision on its own. The ranges are editable, so a reader can enter their own.
 
-Here only the top bar crosses: at \$20 per wrong decision the system saves about \$647,000 a year, and at \$200 it loses about \$348,000. Every other input changes how much the system saves, not whether it saves.
+Here only the top bar crosses: at \$20 per wrong decision the system saves about \$647,000 a year, and at \$200 it loses about \$348,000. Every other input changes how much the system saves but leaves it worth doing.
 
 ```{=html}
 <figure class="qc-fig" id="fig-sensitivity">
@@ -453,7 +453,7 @@ Some errors almost never happen and cost a great deal when they do: a regulatory
 
 **Start simple: one estimate, in writing.** Even a rough figure from the person who would bear the cost is better than leaving the row blank, which prices it at zero.
 
-**In practice, elicit it with structure, and keep it separate.** Define the event precisely, ask several experts independently for the chance it happens and the range of what it would cost, then discuss and revise (O'Hagan et al., 2006). Keep the rare, severe event as its own line in the business case, as a probability and a severity, instead of folding it into the average cost of an error. Folded in, it disappears. Kept separate, it can be challenged, and it may be better handled as a limit on risk, one of the constraints in part 1's optimization, than as a cost.
+**In practice, elicit it with structure, and keep it separate.** Define the event precisely, ask several experts independently for the chance it happens and the range of what it would cost, then discuss and revise (O'Hagan et al., 2006). Keep the rare, severe event as its own line in the business case, as a probability and a severity, instead of folding it into the average cost of an error. Folded into the average, it stops being visible to whoever reads the business case. Kept on its own line, it can be challenged, and it may be better handled as a limit on risk, one of the constraints in part 1's optimization, than as a cost.
 
 #### Checks
 

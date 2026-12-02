@@ -10,7 +10,7 @@ in-progress: false
 draft: false
 ---
 
-The refund example in [Is It Possible, and Is It Worth It?](2026-11-29-is-it-possible-and-is-it-worth-it.md) ran on about a dozen numbers, including how long a request takes, what an hour of a support rep's time costs, how often the model is right, what a wrong decision costs, and what the build costs. Some organizations track most of these already, especially ones that cost out their operations or run pilots as a matter of course. Where there are gaps, business cases tend to fill them with whatever is closest to hand, and the decision can end up resting on the one guess nobody questioned.
+The refund example in [Is It Possible, and Is It Worth It?](2026-11-29-is-it-possible-and-is-it-worth-it.md) ran on about a dozen numbers, including how long a request takes, what an hour of a support rep's time costs, how often the model is right, what a wrong decision costs, and what the build costs. Some organizations track most of these already, especially ones that cost out their operations or run pilots as a matter of course. Where there are gaps, business cases tend to fill them with whatever is closest to hand, and the decision can end up depending on an unchecked estimate.
 
 I use the same approach for every number, whether it's already tracked or not:
 
@@ -35,11 +35,11 @@ I use the same approach for every number, whether it's already tracked or not:
 | Running cost per request | $0.50 | The bill at your volume, plus monitoring and upkeep |
 | Cost and time to build | $200,000 and four months | The team, the months, and the vendor or compute costs, from whoever will do the work. Add a margin: builds run long more often than short |
 
-Where a number is missing, filling it in is usually a week or two of work. One timed session gives you four of the numbers, and a silent run is more convincing than any test set, because it uses the requests the system will see once it's live.
+Where a number is missing, filling it in is usually a week or two of work. One timed session gives me four of the numbers. A silent run, where the model drafts decisions on live requests that reps still handle themselves, tells me more than a test set, because it sees the requests the system will get and I can compare the results.
 
 ## Which number to get first
 
-Some numbers change how much the system is worth. Very few change whether it's worth doing at all, and those are the ones to measure first. This chart finds them.
+Most of these numbers move the savings up or down a bit, but few flip them from positive to negative. The chart below picks out the key items that could flip them, and those are the ones I'd measure first.
 
 Each bar is one input. It shows what the system saves in a year as that one input moves from its low value to its high value, while everything else stays at the example's values. The label at each end of a bar is the input's value at that end. Anything left of the dashed line means the system loses money compared with today.
 
@@ -49,23 +49,23 @@ Each bar is one input. It shows what the system saves in a year as that one inpu
 </figure>
 ```
 
-I'd read the top bar first. If a wrong decision costs $20, the system saves about $650,000 a year. If it costs $200, the system loses about $350,000. The bar crosses the line, so that one number, on its own, decides whether the project is worth doing. Every other bar stays on the right side: accuracy, rep time, and the rest change the size of the savings, not the answer.
+I'd read the top bar first. If a wrong decision costs $20, the system saves about $650,000 a year. If it costs $200, the system loses about $350,000. The bar crosses the line, so that one number, on its own, decides whether the project is worth doing. Every other bar stays to the right of the line, so getting accuracy or rep time wrong would change how much the system saves but still leave it worth doing.
 
 The summary under the chart adds one more check. It draws all the numbers at random from their ranges, 1,000 times, and counts how often the system comes out ahead. Here it wins about two draws in three, and most of the doubt traces back to the cost of a wrong decision. Pinning that number down is worth roughly $70,000 a year in better decisions, which is far more than a couple of weeks of tracing past mistakes would cost. Knowing the model's accuracy exactly is worth much less, about $20,000. So I'd spend the first week of measurement on the cost of a wrong decision.
 
 With your own numbers, the input that matters may be a different one, or there may be none. Open "Edit the ranges" under the chart and try it.
 
-## Three traps
+## Where the numbers tend to go wrong
 
 **The errors you can see are the ones that got caught.** A wrong refund nobody noticed never shows up in a complaint log. The fix is an audit: have a senior rep redo a random sample of closed requests from scratch and compare.
 
-**Today's process makes mistakes too.** The fair comparison is the system's errors against today's errors, not against perfection. Measure both the same way, or the model gets blamed for errors the team was already making.
+**Today's process makes mistakes too.** I'd compare the model with how often today's process gets it wrong, which is rarely zero. I'd measure both the same way, or the model gets blamed for errors the team was already making.
 
 **Rare, expensive errors hide in averages.** A denial that turns into a regulator complaint might happen once a year and cost more than everything else combined. I'd keep it on its own line, as a chance and a cost, and consider treating it as a hard limit, such as "no refunds over $500 without a person," rather than folding it into the $50 average.
 
 ## Write it down
 
-Every number gets one line: its range, where it came from (measured, estimated, or someone's judgment), who owns it, and when it'll be checked again. When a measurement replaces a guess, keep the guess. Over time you learn whose estimates to trust.
+Every number gets one line: its range, where it came from (measured, estimated, or someone's judgment), who owns it, and when it'll be checked again. When a measurement replaces a guess, I'd keep the guess beside it, because over time that record shows how estimates hold up.
 
 The [workbook](/assets/files/payoff-workbook.xlsx) has a place for each of these, runs the chart above on your own numbers, and works out the payback. The [technical notes](2026-11-30-is-it-worth-it-technical-notes.md) cover the statistics underneath: how many seeded errors you need, how to read small samples, and how to put a dollar value on measuring something.
 
