@@ -29,9 +29,9 @@ Picture a subscription company whose support team handles 100,000 requests a yea
 | How often the model is right ($a$) | 80% |
 | How well its confidence separates right from wrong ($\delta$) | 1.5 |
 | Share of bad drafts reviewers catch ($c$) | 90% |
-| Share of good drafts reviewers change to wrong ($o$) | 2% |
-| Share of requests reps can check ($\kappa$) | 40% |
-| Cost and time to build ($B$, $T$) | \$200,000 and four months |
+| Share of good drafts reviewers change to wrong ($o$) | 5% |
+| Share of requests reps can check ($\kappa$) | 50% |
+| Cost and time to build ($B$, $T$) | \$250,000 and six months |
 
 Setting $v = s$ means a correct decision is worth what it costs to make today, so handling everything by hand nets zero and every other design is measured as savings. Throughout, "rep" and "reviewer" mean people; the model is always "the model." The [workbook](/assets/files/payoff-workbook.xlsx) and the Python package [payoff](https://github.com/ChristopherDaigle/payoff) reproduce every number here.
 
@@ -45,7 +45,7 @@ The first question asks whether the solution can meet the need: whether it can m
 
 **Scope the problem first.** Some problems have no suitable solution as stated. The information behind the decision may not be in the data, as when reps settle disputes by phone. The rules may change faster than anything could learn them, or experts may not agree on the right answer. No model fixes those, though a policy, a process change, or better records might. Scoping also works in the other direction: a problem with no solution as stated often has one in a narrower form. Deciding every dispute may be out of reach while deciding routine refunds, or drafting the reply for a rep, is not.
 
-**Then set the bar from the economics.** The required performance comes from the outcome prices in the next section, and it is often lower than people expect. A model that runs on its own has to be right often enough that its errors cost less than the work it replaces. A model whose output a person reviews only has to make the review cheaper than starting from scratch. In the refund example, the first bar is 84%: each right decision saves \$9.50 and each wrong one costs \$50.50. With a rep checking every draft, the bar is about 18%, because most mistakes get fixed for \$5. So whenever I ask whether a model is accurate enough, I also ask: accurate enough for what?
+**Then set the bar from the economics.** The required performance comes from the outcome prices in the next section, and it is often lower than people expect. A model that runs on its own has to be right often enough that its errors cost less than the work it replaces. A model whose output a person reviews only has to make the review cheaper than starting from scratch. In the refund example, the first bar is 84%: each right decision saves \$9.50 and each wrong one costs \$50.50. With a rep checking every draft, the bar is about 24%, because most mistakes get fixed for \$5. So whenever I ask whether a model is accurate enough, I also ask: accurate enough for what?
 
 Start from the simplest version that could work: a written rule, or an off-the-shelf model given the policy and nothing else. Measure it against the bar on recent work. If it clears the bar, the answer is yes, and there is a fair case for using it as it is. If it falls short, the gap is what a custom build has to close, and the two checks below on agreement and learning curves say whether closing it is realistic.
 
@@ -161,7 +161,7 @@ $$a\big[(1 - o)(v - r) - o\,(k + r)\big] + (1 - a)\big[c\,(v - f) - (1 - c)(k + 
 
 with the model, and $v - s$ without it. Perfect review is the case $c = 1$, $o = 0$.
 
-**In practice:** at 80% accuracy, a 90% catch rate, and 2% overturns, checking every refund draft is worth \$4.39 per request more than handling it by hand, or \$439,000 a year.
+**In practice:** at 80% accuracy, a 90% catch rate, and 5% overturns, checking every refund draft is worth \$2.95 per request more than handling it by hand, or \$295,000 a year.
 
 **The catch rate as a distribution.** A prior of "about nine in ten, held as loosely as twenty observations" is $c \sim \text{Beta}(18, 2)$, with mean $0.9$. If reviewers then catch $x$ of $n$ seeded errors, the updated belief is $\text{Beta}(18 + x,\ 2 + n - x)$. Catching 30 of 40 moves the mean to $48/60 = 0.8$. The frequentist estimate from the same data is $30/40 = 0.75$, with an approximate 95% interval of $0.62$ to $0.88$. The overturn rate works the same way. Carry the distributions, not only their means, into the expected value.
 
@@ -171,7 +171,7 @@ $$1 - a = \frac{m\,e - o}{c - o}.$$
 
 With no overturns this is $m e / c$. Reading $e$ directly as the error rate assumes $m = 1$, $c = 1$, and $o = 0$. Non-material edits ($m < 1$) and overturns make the model look worse than it is; missed errors ($c < 1$) make it look better. They can partly cancel, which is a good reason to measure each instead of trusting the raw count.
 
-**In practice:** suppose reps edit 28% of drafts and 70% of those edits matter, while reps catch 90% of bad drafts and make 2% of good ones wrong. Then the model is wrong $(0.7 \times 0.28 - 0.02)/(0.90 - 0.02) = 20\%$ of the time, not the 28% the edit log suggests.
+**In practice:** suppose reps edit 44% of drafts and half of those edits matter, while reps catch 90% of bad drafts and make 5% of good ones wrong. Then the model is wrong $(0.5 \times 0.44 - 0.05)/(0.90 - 0.05) = 20\%$ of the time, not the 44% the edit log suggests.
 :::
 
 #### The build, and when it pays back
@@ -191,7 +191,7 @@ Let $B$ be the build cost, $T$ the months to build, and $\Delta$ the yearly savi
 
 $$\text{NPV} = -B + \sum_{t=1}^{H} \frac{\Delta}{(1 + i)^{t}}.$$
 
-**In practice:** with $B = 200{,}000$, $T = 4$ months, and $\Delta \approx 481{,}000$, the savings run about \$40,000 a month, so the build pays back 5 months after launch and 9 months after commitment. Over three years of use the system nets about \$1.24 million before discounting. If savings ramp up over the first few months instead of arriving in full, the payback moves out by roughly half the ramp.
+**In practice:** with $B = 250{,}000$, $T = 6$ months, and $\Delta \approx 454{,}000$, the savings run about \$38,000 a month, so the build pays back about 7 months after launch and about 13 months after commitment. Over three years of use the system nets about \$1.11 million before discounting. If savings ramp up over the first few months instead of arriving in full, the payback moves out by roughly half the ramp.
 :::
 
 #### Who gets reviewed
@@ -204,7 +204,7 @@ Reviewing everything is the simplest design and often the right first one. Revie
 
 ##### Selective review changes the reviewer
 
-Those reasons fall into two kinds. Kick-outs and high-stakes rules are business decisions: an item goes to a person because of what it is. Confidence and performance routing are measurement decisions: once a system has shown where it does poorly, items in those areas go to people so they can correct them. As performance routing tightens, people who used to review every item see a small set concentrated where errors are likely, and a catch rate measured under the old job doesn't carry over. It can move in either direction.
+Those reasons fall into two kinds. Kick-outs and high-stakes rules are business decisions: an item goes to a person because of what it is. Confidence and performance routing are measurement decisions: an item goes to a person because the model is unsure of it, or because measurements on past items show the model is weaker on items like it, which is the idea behind learning to defer (Madras, Pitassi, and Zemel, 2018). As performance routing tightens, people who used to review every item see a small set concentrated where errors are likely, and a catch rate measured under the old setup doesn't carry over. It can move in either direction.
 
 It can rise, because people miss rare targets far more often than common ones, as visual search experiments show. Wolfe, Horowitz, and Kenner (2005) found observers missed 11% of common targets, 25% of rare ones, and 52% of very rare ones. A queue where errors are common may be easier to stay sharp in than one where they almost never appear. It can also fall, because the routed items are harder by construction. The items that skip review get no second look at all, so their errors depend entirely on the model. Parasuraman and Manzey (2010), reviewing the research on complacency and bias in the use of automation, found that complacency appears in both novices and experts and isn't overcome by simple practice.
 
@@ -254,14 +254,14 @@ $$
 
 Choose $t$ to maximize $\text{EV}(t)$ subject to $R(t) \le \kappa$, the review capacity, and, if there is one, a risk limit $\rho$ on the share of items whose error reaches the outcome. When the capacity constraint binds, the multiplier $\lambda = \partial\,\text{EV}^*/\partial\kappa$ is the value of one more unit of capacity. The figure computes it numerically.
 
-**In practice:** with the refund defaults, the best cut-off reviews exactly 40% of requests, worth \$4.81 per request over handling them by hand, or \$481,000 a year. Here $\lambda \approx 4.37$ dollars per request per unit of capacity, so one more point of capacity adds about 4 cents a request, \$4,400 a year. Without the limit, the best design would review 61% and save \$521,000.
+**In practice:** with the refund defaults, the best cut-off reviews exactly 50% of requests, worth \$4.54 per request over handling them by hand, or \$454,000 a year. Here capacity barely binds: $\lambda \approx 0.17$ dollars per request per unit of capacity, so one more point of capacity adds less than a cent a request, about \$170 a year. Without the limit, the best design would review about 51%, so the team can already check nearly as much as it should.
 
 Accuracy and separation are different things. Accuracy $a$ is how often the model is right. Separation $\delta$ is how well its confidence tells right from wrong. Full automation depends only on $a$; routing depends on both.
 :::
 
 ### When the numbers say no
 
-The third question applies when the solution isn't worth it on its own. When the expected value comes up short, organizations usually do one of two things. They stop, or someone senior calls the project strategic and it goes ahead anyway. Both are reasonable, and the second may be right more often than it gets credit for. The trouble is that the label is often used loosely. A project called strategic usually promises value that's hard to pin down, and it rarely comes with a statement of what a win would look like, which makes it difficult to check later whether it delivered.
+The third question applies when the solution isn't worth it on its own. When the expected value comes up short, organizations usually do one of two things. They stop, or the project goes ahead on strategic grounds. Both are reasonable, and the second may be right more often than it gets credit for. I think it's a fair reason, as long as it gets the same care as the numbers. A project called strategic usually promises value that's hard to pin down, so I'd want a statement of what a win would look like, which makes it possible to check later whether it delivered.
 
 Economists call this kind of return *option value*: what an investment is worth for the choices it opens up later, on top of what it earns on its own. Myers (1977) pointed out that a large part of a firm's value sits in growth opportunities that behave like call options: the right, but not the obligation, to invest later. A first AI project can create that right. It can prove the organization is able to do this kind of work, build a team that knows how, or earn the standing to take on something bigger. Bowman and Hurry (1993) carried the idea into strategy: small investments are often made more for the choices they open up than for what they pay on their own.
 
@@ -278,7 +278,7 @@ Writing it down makes it easier to check later. Adner and Levinthal (2004) argue
 1. **Name the option.** What decision does this project open, and who would make it?
 2. **Give it a rough value.** A precise number isn't needed. What's needed is a judgment, in writing, of whether it plausibly covers the shortfall.
 3. **Say why now.** What would waiting cost, and what would it gain? If next year's version would be cheaper and better and nothing is lost in the meantime, wait.
-4. **State the evidence.** What would show the option was gained? For example: the second project ships in a fraction of the time, a business unit asks for the next one, or the pipeline gets reused.
+4. **State the evidence.** What would show the option was gained? For example: the second system is built in a fraction of the time, or the data prepared for this one makes the next project cheaper.
 5. **Set the date.** When will the evidence be reviewed, and what happens if it isn't there?
 
 ::: {.callout-note collapse="true"}
@@ -376,7 +376,7 @@ Most inputs won't change the decision no matter where in their range they fall. 
 
 The figure below does this for the refund example. Each bar is one input. It shows the yearly savings of the best design within review capacity, compared with handling every request by hand, as that input moves from its low to its high value; the label at each end is the input's value there. Left of the dashed line the system loses money. A bar that crosses the line belongs to an input that can flip the decision on its own. The ranges are editable, so a reader can enter their own.
 
-Here only the top bar crosses: at \$20 per wrong decision the system saves about \$647,000 a year, and at \$200 it loses about \$348,000. Every other input changes how much the system saves but leaves it worth doing.
+Here only the top bar crosses: at \$20 per wrong decision the system saves about \$626,000 a year, and at \$200 it loses about \$372,000. Every other input changes how much the system saves but leaves it worth doing.
 
 ```{=html}
 <figure class="qc-fig" id="fig-sensitivity">
@@ -410,7 +410,7 @@ $$\text{EVPPI}_j = \mathbb{E}_{\theta_j}\Big[\max\big(0,\ \mathbb{E}[\Delta \mid
 
 Multiply by volume to put it in the same units as the cost of measuring. No measurement of input $j$ is worth more than this, and an imperfect one is worth less.
 
-**In practice:** for the refund team, drawing every input from its range 2,000 times, the system beats today's process in about two draws out of three, and nearly all the doubt comes from the cost of a wrong decision. Knowing it exactly is worth about \$71,000 a year; knowing accuracy exactly is worth about \$20,000. A few weeks spent tracing past mistakes is easily worth it.
+**In practice:** for the refund team, drawing every input from its range 2,000 times, the system beats today's process in 63% of draws, nearly two out of three, and nearly all the doubt comes from the cost of a wrong decision. Knowing it exactly is worth about \$78,000 a year; knowing accuracy exactly is worth about \$13,000. A few weeks spent tracing past mistakes is easily worth it.
 :::
 
 ### Labor: the time to do, confirm, and fix

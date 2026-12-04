@@ -44,8 +44,8 @@
     { key: "a", label: "How often the model is right", fmt: "pct", lo: 0.7, m: 0.8, hi: 0.85, min: 0, max: 1 },
     { key: "d", label: "How well it flags its mistakes", fmt: "score", lo: 1.0, m: 1.5, hi: 2.0, min: 0, max: 6 },
     { key: "c", label: "Bad drafts reviewers catch", fmt: "pct", lo: 0.75, m: 0.9, hi: 0.95, min: 0, max: 1 },
-    { key: "o", label: "Good drafts reviewers make wrong", fmt: "pct", lo: 0, m: 0.02, hi: 0.05, min: 0, max: 1 },
-    { key: "kappa", label: "Share of drafts reps can check", fmt: "pct", lo: 0.3, m: 0.4, hi: 0.5, min: 0, max: 1 }
+    { key: "o", label: "Good drafts reviewers make wrong", fmt: "pct", lo: 0.02, m: 0.05, hi: 0.1, min: 0, max: 1 },
+    { key: "kappa", label: "Share of drafts reps can check", fmt: "pct", lo: 0.4, m: 0.5, hi: 0.6, min: 0, max: 1 }
   ];
   // Converts inputs in minutes and an hourly cost into the model's dollar costs.
   function toModel(x) {
@@ -101,7 +101,7 @@
   details.appendChild(table);
   details.appendChild(reset);
   var cap = document.createElement("figcaption");
-  cap.textContent = "Each bar is one input. It shows the system's yearly savings, compared with reps handling all 100,000 requests by hand, as that input moves across its range and everything else stays at the example's values. The labels at the ends of a bar are the input's value there. The dot is the example as written ($481,000 a year). Left of the dashed line the system loses money; a darker bar that crosses it belongs to an input that can flip the answer on its own. Edit the ranges to use your own numbers.";
+  cap.textContent = "Each bar is one input. It shows the system's yearly savings, compared with reps handling all 100,000 requests by hand, as that input moves across its range and everything else stays at the example's values. The labels at the ends of a bar are the input's value there. The dot is the example as written ($454,000 a year). Left of the dashed line the system loses money; a darker bar that crosses it belongs to an input that can flip the answer on its own. Edit the ranges to use your own numbers.";
   fig.appendChild(chart);
   fig.appendChild(readout);
   fig.appendChild(details);
@@ -202,8 +202,9 @@
         Plot.text(["loses money"], { x: 0, frameAnchor: "top", dy: -22, dx: -6, textAnchor: "end", fontSize: 11, fill: INK2 }),
         Plot.text(["saves money"], { x: 0, frameAnchor: "top", dy: -22, dx: 6, textAnchor: "start", fontSize: 11, fill: INK2 }),
         Plot.dot(rows, { y: "name", x: function () { return mid; }, r: 4, fill: INK, stroke: "#fff", strokeWidth: 1.5, dy: narrow ? 7 : 0 }),
-        Plot.text(rows, Object.assign({ y: "name", x: "lo", text: "leftText", textAnchor: "end", dx: -5, dy: narrow ? 7 : 0, fontSize: 11 }, halo)),
-        Plot.text(rows, Object.assign({ y: "name", x: "hi", text: "rightText", textAnchor: "start", dx: 5, dy: narrow ? 7 : 0, fontSize: 11 }, halo)),
+        // End labels sit past the bar or the dot, whichever reaches further, so a short bar's labels don't land on the dot.
+        Plot.text(rows, Object.assign({ y: "name", x: function (r) { return Math.min(r.lo, mid); }, text: "leftText", textAnchor: "end", dx: -8, dy: narrow ? 7 : 0, fontSize: 11 }, halo)),
+        Plot.text(rows, Object.assign({ y: "name", x: function (r) { return Math.max(r.hi, mid); }, text: "rightText", textAnchor: "start", dx: 8, dy: narrow ? 7 : 0, fontSize: 11 }, halo)),
         narrow ? Plot.text(rows, Object.assign({ y: "name", x: x0, text: function (r) { return r.name + (r.flips ? ": can flip" : ""); }, textAnchor: "start", dy: -10, fontSize: 11, fontWeight: function (r) { return r.flips ? 700 : 400; } }, halo)) : null,
         Plot.tip(rows, Plot.pointerY({
           y: "name", x: "hi", fill: "#fff", stroke: "#d8d0c2", fontSize: 12,

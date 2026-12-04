@@ -39,7 +39,7 @@
   var M = window.WorthIt, V = M.V, at = M.at, curve = M.curve, bestFeasible = M.bestFeasible, bestAny = M.bestAny;
 
   // ---------- parameters and controls ----------
-  var defaults = { value: 10, a: 0.8, d: 1.5, k: 50, s: 10, r: 2.5, f: 5, c: 0.9, o: 0.02, kappa: 0.4, b: 0.5 };
+  var defaults = { value: 10, a: 0.8, d: 1.5, k: 50, s: 10, r: 2.5, f: 5, c: 0.9, o: 0.05, kappa: 0.5, b: 0.5 };
   var VOLUME = 100000;
   var p = Object.assign({}, defaults);
   var pct = d3.format(".0%");

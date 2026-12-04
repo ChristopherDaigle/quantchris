@@ -30,10 +30,10 @@ I use the same approach for every number, whether it's already tracked or not:
 | How often the model is right | 80% | Run it silently on last month's requests and compare with what reps decided. A senior rep settles the disagreements, since people make mistakes too |
 | How close the simplest version gets | Measure it | The same silent run, with a written rule or an off-the-shelf model in place of the custom one |
 | Cost of a wrong decision | $50 | Pull 50 decisions that were later reversed or complained about, and price each one |
-| How often reviewers catch a bad draft, or make a good one wrong | 90% and 2% | The same timed session |
-| Share of drafts reps can check | 40% | Rep hours free for checking, divided by the hours it would take to check every draft |
+| How often reviewers catch a bad draft, or make a good one wrong | 90% and 5% | The same timed session |
+| Share of drafts reps can check | 50% | Rep hours free for checking, divided by the hours it would take to check every draft |
 | Running cost per request | $0.50 | The bill at your volume, plus monitoring and upkeep |
-| Cost and time to build | $200,000 and four months | The team, the months, and the vendor or compute costs, from whoever will do the work. Add a margin: builds run long more often than short |
+| Cost and time to build | $250,000 and six months | The team, the months, and the vendor or compute costs, from whoever will do the work. Add a margin: builds run long more often than short |
 
 Where a number is missing, filling it in is usually a week or two of work. One timed session gives me four of the numbers. A silent run, where the model drafts decisions on live requests that reps still handle themselves, tells me more than a test set, because it sees the requests the system will get and I can compare the results.
 
@@ -49,9 +49,9 @@ Each bar is one input. It shows what the system saves in a year as that one inpu
 </figure>
 ```
 
-I'd read the top bar first. If a wrong decision costs $20, the system saves about $650,000 a year. If it costs $200, the system loses about $350,000. The bar crosses the line, so that one number, on its own, decides whether the project is worth doing. Every other bar stays to the right of the line, so getting accuracy or rep time wrong would change how much the system saves but still leave it worth doing.
+I'd read the top bar first. If a wrong decision costs $20, the system saves about $625,000 a year. If it costs $200, the system loses about $370,000. The bar crosses the line, so that one number, on its own, decides whether the project is worth doing. Every other bar stays to the right of the line, so getting accuracy or rep time wrong would change how much the system saves but still leave it worth doing.
 
-The summary under the chart adds one more check. It draws all the numbers at random from their ranges, 1,000 times, and counts how often the system comes out ahead. Here it wins about two draws in three, and most of the doubt traces back to the cost of a wrong decision. Pinning that number down is worth roughly $70,000 a year in better decisions, which is far more than a couple of weeks of tracing past mistakes would cost. Knowing the model's accuracy exactly is worth much less, about $20,000. So I'd spend the first week of measurement on the cost of a wrong decision.
+The summary under the chart adds one more check. It draws all the numbers at random from their ranges, 1,000 times, and counts how often the system comes out ahead. Here it wins in nearly two draws out of three, and most of the doubt traces back to the cost of a wrong decision. Pinning that number down is worth roughly $80,000 a year in better decisions, which is far more than a couple of weeks of tracing past mistakes would cost. Knowing the model's accuracy exactly is worth much less, about $13,000. So I'd spend the first week of measurement on the cost of a wrong decision.
 
 With your own numbers, the input that matters may be a different one, or there may be none. Open "Edit the ranges" under the chart and try it.
 

@@ -32,9 +32,9 @@
   }
 
   // The refund example. Money in dollars per request; times in minutes.
-  var HOURLY = 50, VOLUME = 100000, BUILD = 200000, BUILD_MONTHS = 4;
-  var fixed = { value: 10, s: 12 / 60 * HOURLY, r: 3 / 60 * HOURLY, b: 0.5, d: 1.5, c: 0.9, o: 0.02 };
-  var defaults = { a: 0.8, k: 50, fixMin: 6, kappa: 0.4 };
+  var HOURLY = 50, VOLUME = 100000, BUILD = 250000, BUILD_MONTHS = 6;
+  var fixed = { value: 10, s: 12 / 60 * HOURLY, r: 3 / 60 * HOURLY, b: 0.5, d: 1.5, c: 0.9, o: 0.05 };
+  var defaults = { a: 0.8, k: 50, fixMin: 6, kappa: 0.5 };
   var p = Object.assign({}, defaults);
 
   function usd(x) {
@@ -93,7 +93,7 @@
   resetWrap.appendChild(reset);
   controls.appendChild(resetWrap);
   var cap = document.createElement("figcaption");
-  cap.textContent = "Yearly savings compared with support reps handling all 100,000 requests by hand, as reps check more of the drafts, starting with the ones the model is least sure of. Left edge: no checking. Right edge: every draft checked. The shaded area is more checking than the team has time for. Held at the example's values: $50 an hour, 12 minutes by hand, 3 minutes to confirm a draft, $0.50 per request to run, and a $200,000 build taking four months.";
+  cap.textContent = "Yearly savings compared with support reps handling all 100,000 requests by hand, as reps check more of the drafts, starting with the ones the model is least sure of. Left edge: no checking. Right edge: every draft checked. The shaded area is more checking than the team has time for. Held at the example's values: $50 an hour, 12 minutes by hand, 3 minutes to confirm a draft, $0.50 per request to run, and a $250,000 build taking six months.";
   fig.appendChild(sticky);
   fig.appendChild(table);
   fig.appendChild(controls);
@@ -148,7 +148,7 @@
     ];
     table.innerHTML = rows.map(function (r) {
       return "<tr" + (r[2] ? " class=\"qc-best\"" : "") + "><td>" + r[0] + "</td><td>" + savesOrLoses(r[1]) + " a year</td></tr>";
-    }).join("") + "<tr><td>Wrong decisions that still reach customers, best design</td><td>" + d3.format(".1%")(best.errOut) + "</td></tr>" + "<tr><td>Months for the best design to pay back a $200,000 build, after launch</td><td>" + (bestSave > 0 ? d3.format(".1f")(BUILD / (bestSave / 12)) + " months" : "never") + "</td></tr>";
+    }).join("") + "<tr><td>Wrong decisions that still reach customers, best design</td><td>" + d3.format(".1%")(best.errOut) + "</td></tr>" + "<tr><td>Months for the best design to pay back a $250,000 build, after launch</td><td>" + (bestSave > 0 ? d3.format(".1f")(BUILD / (bestSave / 12)) + " months" : "never") + "</td></tr>";
   }
 
   var pending = false;

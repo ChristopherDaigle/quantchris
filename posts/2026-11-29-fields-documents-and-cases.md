@@ -2,7 +2,7 @@
 title: "Fields, Documents, and Cases"
 subtitle: "Is It Possible, and Is It Worth It? Level 2"
 date: "2026-11-29"
-description: "The framework applied to extraction: every field is a prediction, a document is a bundle of them, and a case can span many documents. How correctness compounds, and where review belongs."
+description: "The framework applied to systems that read documents: every field is a prediction, a document is a bundle of them, and several documents can describe the same thing. How correctness compounds, and where review belongs."
 categories:
   - "Decision-making"
   - "Evaluation"
@@ -12,15 +12,15 @@ draft: false
 
 *Outline. The full piece is in progress.*
 
-The second rung of the ladder from [Is It Possible, and Is It Worth It?](2026-11-29-is-it-possible-and-is-it-worth-it.md). An extraction system makes many predictions for every item it handles: one per field, many per document, more per case. What this level adds is that correctness compounds.
+The second rung of the ladder from [Is It Possible, and Is It Worth It?](2026-11-29-is-it-possible-and-is-it-worth-it.md). A system that reads documents makes many predictions for each one: a value for every field on an invoice, say, and more when several documents describe the same purchase. What this level adds is that correctness compounds.
 
 ## The unit: a field
 
-Every field in a schema is its own prediction, with its own accuracy, its own kinds of error, and its own price for each.
+Every field the system fills in is its own prediction, with its own accuracy, its own kinds of error, and its own price for each.
 
 ## Within one document: correctness compounds
 
-A document is fully right only when every field that matters is right. Thirty fields that are each right 98% of the time make a document that is fully right about 55% of the time, and field errors move together when the document itself is hard to read.
+A document is fully right only when every field that matters is right. Fifty fields that are each right 99% of the time make a document that is fully right only about 60% of the time, and field errors move together when the document itself is hard to read.
 
 ## Kinds of field error
 
@@ -28,7 +28,7 @@ A missing value, a wrong value, a value invented where there was none, and a rig
 
 ## Across many documents: one case
 
-When a case spans several files: values that conflict, deciding which source wins, and linking records that refer to the same thing. Record linkage has treated this as a decision with costs since Fellegi and Sunter (1969), with a clerical-review band that is the reject option under another name.
+When several documents describe the same thing, such as an invoice, a purchase order, and a delivery receipt: values that conflict, deciding which one wins, and linking records that refer to the same thing. Record linkage has treated this as a decision with costs since Fellegi and Sunter (1969), with a clerical-review band that is the reject option under another name.
 
 ## Where review belongs
 
